@@ -275,6 +275,8 @@ def _curses_prompt_choice(question: str, choices: list, default: int = 0, descri
             bruto = input(f"  Escolha o número (1-{len(choices)}), Enter = {default + 1}: ").strip()
         except (KeyboardInterrupt, EOFError):
             return -1
+        import re as _re
+        bruto = _re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", bruto).strip()  # os arrows do terminal
         if not bruto:
             return default
         try:

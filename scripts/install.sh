@@ -205,7 +205,7 @@ print_banner() {
     printf '%s\n' "┌─────────────────────────────────────────────────────────┐"
     printf '%s\n' "│             ☤ Blacktex Agent Installer                    │"
     printf '%s\n' "├─────────────────────────────────────────────────────────┤"
-    printf '%s\n' "│  Blacktex — an autonomous pentest agent by Juan Mathews Rebello Santos (ohackercego).              │"
+    printf '%s\n' "│  Blacktex — autonomous pentest agent (ohackercego)                     │"
     printf '%s\n' "└─────────────────────────────────────────────────────────┘"
     printf '%s\n' "$C_NC"
 }
