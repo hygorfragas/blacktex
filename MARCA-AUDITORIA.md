@@ -23289,3 +23289,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 - `website/static/api/model-catalog.json:210` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"nous": {`
 
 - `website/static/api/model-catalog.json:212` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"display_name": "Nous Portal",`
+# Complemento: mirror dos assets de bootstrap uv (2026-12-27)
+
+- `scripts/install.sh` mantém os seis URLs principais oficiais de Astral uv `0.13.5` e aponta os fallbacks para `ohackercego/blacktex` release `assets-runtime`.
+- Os seis assets foram baixados dos URLs oficiais, conferidos contra os `UV_PIN_SHA256` do instalador e publicados com o SHA-256 como nome do asset. Assim, os bytes continuam fixados pelo mesmo digest durante o fallback.
+- URLs novos: `https://github.com/ohackercego/blacktex/releases/download/assets-runtime/<sha256>`; `UV_PIN_URL` e os valores `UV_PIN_SHA256` não mudaram.
+- Verificação: `scripts/install.sh --stage venv --json --non-interactive` em `HOME`, runtime e `TMPDIR` novos. Um wrapper local de `curl` devolveu erro 6 apenas para o URL oficial do tarball linux-x64; o pedido do mirror foi para a rede. O instalador completo concluiu com exit 0 e `Blacktex Agent install complete`; o estágio `venv` informou `uv ready (uv 0.13.5 (x86_64-unknown-linux-gnu))`. A integridade foi confirmada pelo próprio estágio com o digest pinado `f68d291c75783122dad58ab77def0e13f3233f358731db5d6d7e8715603b928f`. O build opcional das dependências de UI não terminou nesta máquina, mas foi marcado como follow-up e não bloqueou a instalação.
