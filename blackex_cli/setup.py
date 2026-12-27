@@ -34,7 +34,7 @@ from blackex_cli._startup_fast import project_root_str
 
 PROJECT_ROOT = Path(project_root_str())
 
-_DOCS_BASE = "https://blackexagent.com/docs"
+_DOCS_BASE = "https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en"
 _BRACKETED_PASTE_PATTERN = re.compile(r"\x1b\[\s*200~|\x1b\[\s*201~")
 
 

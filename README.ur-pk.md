@@ -1,7 +1,7 @@
 <div dir="rtl">
 
 <p align="center">
-  <a href="https://blackexagent.com/"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
+  <a href="https://github.com/ohackercego/blacktex"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
 </p>
 
 <h1 align="center">ہرمیس ایجنٹ ☤ (Blackex Agent)</h1>
@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://blackexagent.com/">blackexagent.com</a> ·
-  <a href="https://blackexagent.com/docs/">دستاویزات</a> ·
+  <a href="https://github.com/ohackercego/blacktex">GitHub</a> ·
+  <a href="https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en">دستاویزات</a> ·
   <a href="https://discord.gg/NousResearch">Discord</a> ·
   <a href="LICENSE">MIT</a>
 </p>
@@ -48,9 +48,9 @@
 <table dir="ltr">
 <tr>
   <td width="33%" align="center" valign="top">
-    <a href="https://blackexagent.com/desktop#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
     <p dir="auto">macOS، Windows یا Linux پر ایپ چلائیں۔</p>
-    <a href="https://blackexagent.com/desktop#downloads"><strong>ڈیسک ٹاپ ایپ لیں →</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><strong>ڈیسک ٹاپ ایپ لیں →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
     <a href="#blackex-cli"><img src="assets/install-cli.svg" width="32" height="32" alt=""><br><strong>Blackex CLI</strong></a>
@@ -58,9 +58,9 @@
     <a href="#blackex-cli"><strong>CLI انسٹال کریں →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
-    <a href="https://blackexagent.com/mobile#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
     <p dir="auto">آئی فون یا اینڈرائیڈ پر گفتگو جاری رکھیں۔</p>
-    <a href="https://blackexagent.com/mobile#download"><strong>موبائل ایپ لیں →</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><strong>موبائل ایپ لیں →</strong></a>
   </td>
 </tr>
 </table>
@@ -72,7 +72,7 @@
 <div dir="ltr">
 
 ```bash
-curl -fsSL https://blackexagent.com/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.sh | bash
 ```
 
 </div>
@@ -86,7 +86,7 @@ curl -fsSL https://blackexagent.com/install.sh | bash
 <div dir="ltr">
 
 ```powershell
-iex (irm https://blackexagent.com/install.ps1)
+iex (irm https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.ps1)
 ```
 
 </div>
@@ -96,9 +96,9 @@ iex (irm https://blackexagent.com/install.ps1)
 کا تصدیق شدہ آرکائیو ہرمیس کے ٹول اسٹور میں نصب کرتا ہے۔ سسٹم کا Git تبدیل نہیں
 ہوتا۔ MSIX/App Installer ایک الگ پیکیج ہے۔
 
-> **اینڈرائیڈ / ٹرمکس (Android / Termux):** aarch64 آلات کے لیے آزمائشی APT پیکیج دستیاب ہے۔ اس میں Python، Node.js اور TUI شامل ہیں۔ ڈیسک ٹاپ اور سرور کے انسٹالیشن اسکرپٹ کے بجائے [Termux گائیڈ](https://blackexagent.com/docs/getting-started/termux) استعمال کریں۔
+> **اینڈرائیڈ / ٹرمکس (Android / Termux):** aarch64 آلات کے لیے آزمائشی APT پیکیج دستیاب ہے۔ اس میں Python، Node.js اور TUI شامل ہیں۔ ڈیسک ٹاپ اور سرور کے انسٹالیشن اسکرپٹ کے بجائے [Termux گائیڈ](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/termux.md) استعمال کریں۔
 >
-> **ونڈوز (Windows):** مقامی سورس انسٹال کے لیے اوپر دیا گیا PowerShell کمانڈ استعمال کریں۔ WSL2 میں لینکس کمانڈ استعمال ہوتا ہے۔ مقامی ڈیٹا `%LOCALAPPDATA%\blackex` میں اور WSL2 کا ڈیٹا `~/.blackex` میں ہوتا ہے۔ ڈیش بورڈ چیٹ مقامی Windows پر pywinpty/ConPTY استعمال کرتا ہے؛ پلیٹ فارم کی حدود [Windows گائیڈ](https://blackexagent.com/docs/user-guide/windows-native) میں درج ہیں۔
+> **ونڈوز (Windows):** مقامی سورس انسٹال کے لیے اوپر دیا گیا PowerShell کمانڈ استعمال کریں۔ WSL2 میں لینکس کمانڈ استعمال ہوتا ہے۔ مقامی ڈیٹا `%LOCALAPPDATA%\blackex` میں اور WSL2 کا ڈیٹا `~/.blackex` میں ہوتا ہے۔ ڈیش بورڈ چیٹ مقامی Windows پر pywinpty/ConPTY استعمال کرتا ہے؛ پلیٹ فارم کی حدود [Windows گائیڈ](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/windows-native.md) میں درج ہیں۔
 
 انسٹالیشن کے بعد:
 
@@ -131,7 +131,7 @@ blackex doctor       # کسی بھی مسئلے کی تشخیص کریں
 
 </div>
 
-📖 **[مکمل دستاویزات →](https://blackexagent.com/docs/)**
+📖 **[مکمل دستاویزات →](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**
 
 ---
 
@@ -152,7 +152,7 @@ blackex setup --portal
 
 </div>
 
-یہ آپ کو OAuth کے ذریعے لاگ ان کرواتا ہے، Nous کو آپ کا پرووائیڈر مقرر کرتا ہے، اور ٹول گیٹ وے کو آن کر دیتا ہے۔ `blackex portal info` کمانڈ استعمال کر کے آپ کسی بھی وقت چیک کر سکتے ہیں کہ کون کون سی سروسز منسلک ہیں۔ مکمل تفصیلات [Tool Gateway دستاویزات کے صفحے](https://blackexagent.com/docs/user-guide/features/tool-gateway) پر موجود ہیں۔
+یہ آپ کو OAuth کے ذریعے لاگ ان کرواتا ہے، Nous کو آپ کا پرووائیڈر مقرر کرتا ہے، اور ٹول گیٹ وے کو آن کر دیتا ہے۔ `blackex portal info` کمانڈ استعمال کر کے آپ کسی بھی وقت چیک کر سکتے ہیں کہ کون کون سی سروسز منسلک ہیں۔ مکمل تفصیلات [Tool Gateway دستاویزات کے صفحے](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx) پر موجود ہیں۔
 
 آپ اب بھی کسی بھی ٹول کے لیے اپنی مرضی کی API کیز استعمال کر سکتے ہیں — گیٹ وے ہر سروس کے لیے الگ الگ کام کرتا ہے، ایسا نہیں کہ یا تو سب کچھ استعمال کریں یا کچھ بھی نہیں۔
 
@@ -178,33 +178,33 @@ blackex setup --portal
 
 </div>
 
-مکمل کمانڈ لسٹ کے لیے، [CLI گائیڈ](https://blackexagent.com/docs/user-guide/cli) اور [میسجنگ گیٹ وے گائیڈ](https://blackexagent.com/docs/user-guide/messaging) دیکھیں۔
+مکمل کمانڈ لسٹ کے لیے، [CLI گائیڈ](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) اور [میسجنگ گیٹ وے گائیڈ](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md) دیکھیں۔
 
 ---
 
 ## دستاویزات (Documentation)
 
-تمام دستاویزات **[blackexagent.com/docs](https://blackexagent.com/docs/)** پر موجود ہیں:
+تمام دستاویزات **[GitHub repository docs](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)** پر موجود ہیں:
 
 <div dir="ltr">
 
 | سیکشن (Section)                                                                                     | تفصیل (What's Covered)                                     |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [فوری آغاز (Quickstart)](https://blackexagent.com/docs/getting-started/quickstart)     | انسٹالیشن → سیٹ اپ → 2 منٹ میں پہلی بات چیت شروع کریں       |
-| [CLI کا استعمال](https://blackexagent.com/docs/user-guide/cli)                         | کمانڈز، کی بائنڈنگز (keybindings)، پرسنلٹیز (personalities)، سیشنز |
-| [کنفیگریشن (Configuration)](https://blackexagent.com/docs/user-guide/configuration)    | کنفگ فائل، پرووائیڈرز، ماڈلز، اور تمام آپشنز               |
-| [میسجنگ گیٹ وے](https://blackexagent.com/docs/user-guide/messaging)                    | ٹیلی گرام، ڈسکارڈ، سلیک، واٹس ایپ، سگنل، ہوم اسسٹنٹ         |
-| [سیکیورٹی (Security)](https://blackexagent.com/docs/user-guide/security)              | کمانڈ کی منظوری، DM پیئرنگ (pairing)، کنٹینر آئسولیشن       |
-| [ٹولز اور ٹول سیٹس](https://blackexagent.com/docs/user-guide/features/tools)          | 40 سے زائد ٹولز، ٹول سیٹ سسٹم، ٹرمینل بیک اینڈز             |
-| [مہارتوں کا سسٹم (Skills System)](https://blackexagent.com/docs/user-guide/features/skills)| پروسیجرل (Procedural) میموری، سکلز ہب، نئی مہارتیں بنانا    |
-| [میموری (Memory)](https://blackexagent.com/docs/user-guide/features/memory)            | مستقل میموری، یوزر پروفائلز، بہترین طریقہ کار              |
-| [MCP انضمام (Integration)](https://blackexagent.com/docs/user-guide/features/mcp)      | صلاحیتوں کو بڑھانے کے لیے کسی بھی MCP سرور کو جوڑیں        |
-| [کرون (Cron) شیڈیولنگ](https://blackexagent.com/docs/user-guide/features/cron)         | پلیٹ فارم ڈیلیوری کے ساتھ شیڈول کیے گئے کام                 |
-| [کانٹیکسٹ (Context) فائلز](https://blackexagent.com/docs/user-guide/features/context-files)| پروجیکٹ کا سیاق و سباق (context) جو ہر بات چیت پر اثر انداز ہوتا ہے |
-| [آرکیٹیکچر (Architecture)](https://blackexagent.com/docs/developer-guide/architecture) | پروجیکٹ کا ڈھانچہ، ایجنٹ لوپ، اہم کلاسز                    |
-| [تعاون (Contributing)](https://blackexagent.com/docs/developer-guide/contributing)     | ڈیویلپمنٹ سیٹ اپ، PR کا طریقہ کار، کوڈنگ کا انداز          |
-| [CLI حوالہ جات (Reference)](https://blackexagent.com/docs/reference/cli-commands)      | تمام کمانڈز اور فلیگز (flags)                              |
-| [انوائرمنٹ ویری ایبلز](https://blackexagent.com/docs/reference/environment-variables)  | مکمل انوائرمنٹ ویری ایبل حوالہ جات                         |
+| [فوری آغاز (Quickstart)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/quickstart.mdx)     | انسٹالیشن → سیٹ اپ → 2 منٹ میں پہلی بات چیت شروع کریں       |
+| [CLI کا استعمال](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx)                         | کمانڈز، کی بائنڈنگز (keybindings)، پرسنلٹیز (personalities)، سیشنز |
+| [کنفیگریشن (Configuration)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/configuration.mdx)    | کنفگ فائل، پرووائیڈرز، ماڈلز، اور تمام آپشنز               |
+| [میسجنگ گیٹ وے](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md)                    | ٹیلی گرام، ڈسکارڈ، سلیک، واٹس ایپ، سگنل، ہوم اسسٹنٹ         |
+| [سیکیورٹی (Security)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/security.md)              | کمانڈ کی منظوری، DM پیئرنگ (pairing)، کنٹینر آئسولیشن       |
+| [ٹولز اور ٹول سیٹس](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tools.md)          | 40 سے زائد ٹولز، ٹول سیٹ سسٹم، ٹرمینل بیک اینڈز             |
+| [مہارتوں کا سسٹم (Skills System)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/skills.md)| پروسیجرل (Procedural) میموری، سکلز ہب، نئی مہارتیں بنانا    |
+| [میموری (Memory)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/memory.md)            | مستقل میموری، یوزر پروفائلز، بہترین طریقہ کار              |
+| [MCP انضمام (Integration)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/mcp.md)      | صلاحیتوں کو بڑھانے کے لیے کسی بھی MCP سرور کو جوڑیں        |
+| [کرون (Cron) شیڈیولنگ](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/cron.md)         | پلیٹ فارم ڈیلیوری کے ساتھ شیڈول کیے گئے کام                 |
+| [کانٹیکسٹ (Context) فائلز](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/context-files.md)| پروجیکٹ کا سیاق و سباق (context) جو ہر بات چیت پر اثر انداز ہوتا ہے |
+| [آرکیٹیکچر (Architecture)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/architecture.md) | پروجیکٹ کا ڈھانچہ، ایجنٹ لوپ، اہم کلاسز                    |
+| [تعاون (Contributing)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md)     | ڈیویلپمنٹ سیٹ اپ، PR کا طریقہ کار، کوڈنگ کا انداز          |
+| [CLI حوالہ جات (Reference)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/cli-commands.md)      | تمام کمانڈز اور فلیگز (flags)                              |
+| [انوائرمنٹ ویری ایبلز](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/environment-variables.md)  | مکمل انوائرمنٹ ویری ایبل حوالہ جات                         |
 
 </div>
 
@@ -247,7 +247,7 @@ blackex claw migrate --overwrite  # موجودہ متصادم فائلوں کو 
 
 ## تعاون کریں (Contributing)
 
-ہم آپ کے تعاون کا خیرمقدم کرتے ہیں! ڈیویلپمنٹ سیٹ اپ، کوڈ کے انداز اور PR کے طریقہ کار کے لیے براہ کرم ہماری [Contributing گائیڈ](https://blackexagent.com/docs/developer-guide/contributing) دیکھیں۔
+ہم آپ کے تعاون کا خیرمقدم کرتے ہیں! ڈیویلپمنٹ سیٹ اپ، کوڈ کے انداز اور PR کے طریقہ کار کے لیے براہ کرم ہماری [Contributing گائیڈ](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md) دیکھیں۔
 
 PM اور Python 3.14 کے ٹیسٹ ماحول اور تصدیقی کمانڈز کے لیے
 [Development Setup](CONTRIBUTING.md#development-setup) دیکھیں۔

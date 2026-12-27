@@ -22,7 +22,7 @@ See also:
 
 ## Desktop install links [#install-from-the-website]
 
-Skill cards on the [Blackex Marketplace](https://blackexagent.com/marketplace) have an **Install in Blackex**
+Skill cards on the [Blackex Marketplace](https://github.com/ohackercego/blacktex) have an **Install in Blackex**
 button that opens one of these links. Blackex Desktop accepts install links with a URL-encoded, source-qualified skill
 target: `official/...` for optional skills and an
 explicit repository path for bundled skills rather than an ambiguous bare name.
@@ -833,7 +833,7 @@ blackex skills tap add myorg/skills-repo
 [skills.sh schema](https://skills.sh/schemas/skills.sh.schema.json). Its
 `groupings` (each with a `title` and a list of skill names) are read at index
 time and become the category labels shown in the
-[Blackex Marketplace](https://blackexagent.com/marketplace) — instead of a
+[Blackex Marketplace](https://github.com/ohackercego/blacktex) — instead of a
 tag-derived guess. This is generic: any tap that ships the file gets real
 categorization, no Blackex-side changes required.
 

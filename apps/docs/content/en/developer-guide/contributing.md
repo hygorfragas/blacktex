@@ -351,7 +351,7 @@ See [Package management](../reference/package-management.md) for PM commands and
 - **Comments**: Only when explaining non-obvious intent, trade-offs, or API quirks
 - **Error handling**: Catch specific exceptions. Use `logger.warning()`/`logger.error()` with `exc_info=True` for unexpected errors
 - **Cross-platform**: Never assume Unix (see below)
-- **Agent-safe paths**: Never hardcode `~/.blackex` — use `get_blackex_home()` from `blackex_constants` for code paths and `display_blackex_home()` for user-facing messages. See [AGENTS.md](https://github.com/NousResearch/blackex/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
+- **Agent-safe paths**: Never hardcode `~/.blackex` — use `get_blackex_home()` from `blackex_constants` for code paths and `display_blackex_home()` for user-facing messages. See [AGENTS.md](https://github.com/ohackercego/blacktex/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
 
 ## Cross-Platform Compatibility
 
@@ -510,4 +510,4 @@ When you ask Blackex to review a PR in a repository that has `.agents/checks/`, 
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/NousResearch/blackex/blob/main/LICENSE).
+By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/ohackercego/blacktex/blob/main/LICENSE).

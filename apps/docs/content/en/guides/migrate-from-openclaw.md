@@ -6,7 +6,7 @@ description: "Complete guide to migrating your OpenClaw / Clawdbot setup to Blac
 
 # Migrate from OpenClaw
 
-`blackex import-agent openclaw` imports your OpenClaw (or legacy Clawdbot/Moldbot) setup into Blackex. This guide covers exactly what gets migrated, the config key mappings, and what to verify after migration. Deciding between the two first? [Blackex Agent vs OpenClaw](https://blackexagent.com/compare/openclaw) compares licensing, models and hosting with sources.
+`blackex import-agent openclaw` imports your OpenClaw (or legacy Clawdbot/Moldbot) setup into Blackex. This guide covers exactly what gets migrated, the config key mappings, and what to verify after migration. Deciding between the two first? [Blackex Agent vs OpenClaw](https://github.com/ohackercego/blacktex) compares licensing, models and hosting with sources.
 
 The command comes from the official **`agent-importers` plugin** in the [plugin catalog](../user-guide/features/plugins.md), which also imports Claude Code, Codex CLI and Cursor setups ([Import from Other Agents](../user-guide/import-from-other-agents.md)). The older spelling `blackex claw migrate` still works once the plugin is installed and runs the same import.
 

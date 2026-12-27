@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from blackex_cli.dashboard_auth.registry import list_session_entries
 
-DOCS_URL = "https://blackexagent.com/docs/user-guide/features/web-dashboard#one-owner-per-blackex"
+DOCS_URL = "https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/web-dashboard.md#one-owner-per-blackex"
 
 
 def multi_account_providers() -> list[str]:

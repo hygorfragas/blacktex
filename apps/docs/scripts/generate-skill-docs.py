@@ -424,7 +424,7 @@ def render_skill_page(
         compare_line = (
             f"Want the full side-by-side? Read "
             f"[Blackex Agent vs {compare_target}]"
-            f"(https://blackexagent.com/compare/{meta['slug']}).\n\n"
+            "(https://github.com/ohackercego/blacktex).\n\n"
         )
 
     # Frontmatter for Docusaurus

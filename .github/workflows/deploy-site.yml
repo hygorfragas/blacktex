@@ -199,7 +199,7 @@ jobs:
 
           echo "Downloading currently live skills index"
           if curl -fsSL --retry 3 --retry-delay 5 \
-            "https://blackex.nousresearch.com/docs/api/skills-index.json" \
+            "https://blackex-assets.nousresearch.com/api/skills-index.json" \
             -o "$INDEX_PATH" && validate_index; then
             exit 0
           fi
@@ -247,7 +247,7 @@ jobs:
           mkdir -p _site/docs
           cp -r apps/docs/out/* _site/docs/
           # llms.txt / llms-full.txt are also published at the site root
-          # (https://blackex.nousresearch.com/llms.txt) because some
+          # (https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en) because some
           # agents and IDE plugins probe the classic root-level path rather
           # than /docs/llms.txt. Same file, two URLs, one source of truth.
           if [ -f apps/docs/out/llms.txt ]; then

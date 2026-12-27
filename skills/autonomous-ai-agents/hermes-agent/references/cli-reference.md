@@ -1,7 +1,7 @@
 # Blackex CLI Reference
 
 Live sources when anything looks stale: `blackex --help`, `blackex <command> --help`,
-https://blackexagent.com/docs/reference/cli-commands
+https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/cli-commands.md
 
 ### Global Flags
 
@@ -79,7 +79,7 @@ blackex gateway run|install|start|stop|restart|status|setup
 ```
 
 20+ platforms: Telegram, Discord, Slack, WhatsApp (Baileys + Business Cloud API), iMessage (Photon — `blackex photon setup`), Signal, Email, SMS, Matrix, Mattermost, Teams, LINE, SimpleX, ntfy, Google Chat, Home Assistant, DingTalk, Feishu, WeCom, Weixin, API Server, Webhooks. Open WebUI connects via the API Server adapter. Most adapters ship under `plugins/platforms/`.
-Docs: https://blackexagent.com/docs/user-guide/messaging/
+Docs: https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md
 
 ### Sessions
 
@@ -142,10 +142,10 @@ Plugin- and provider-supplied subcommands (e.g. `blackex photon setup`) only app
 
 | Looking for... | Location |
 |---|---|
-| Config options | `blackex config edit` · [Configuration docs](https://blackexagent.com/docs/user-guide/configuration) |
-| Tools / toolsets | `blackex tools list` · [Tools reference](https://blackexagent.com/docs/reference/tools-reference) |
-| Skills catalog | `blackex skills browse` · [Skills catalog](https://blackexagent.com/docs/reference/skills-catalog) |
-| Provider setup | `blackex model` · [Providers guide](https://blackexagent.com/docs/integrations/providers) |
-| Env variables | `blackex config env-path` · [Env vars reference](https://blackexagent.com/docs/reference/environment-variables) |
+| Config options | `blackex config edit` · [Configuration docs](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/configuration.mdx) |
+| Tools / toolsets | `blackex tools list` · [Tools reference](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/tools-reference.md) |
+| Skills catalog | `blackex skills browse` · [Skills catalog](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/skills-catalog.md) |
+| Provider setup | `blackex model` · [Providers guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/integrations/providers.md) |
+| Env variables | `blackex config env-path` · [Env vars reference](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/environment-variables.md) |
 | Gateway logs | `~/.blackex/logs/gateway.log` (or `blackex logs`) |
 | Sessions | `blackex sessions browse` (reads state.db) |

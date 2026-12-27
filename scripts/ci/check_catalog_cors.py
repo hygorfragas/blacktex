@@ -23,7 +23,7 @@ import urllib.request
 from email.message import Message
 from urllib.parse import urljoin
 
-DEFAULT_URL = "https://blackex.nousresearch.com/docs/api/plugins.json"
+DEFAULT_URL = "https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api"
 ORIGIN = "null"
 MAX_HOPS = 5
 TIMEOUT_SECONDS = 20

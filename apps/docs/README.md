@@ -117,10 +117,9 @@ After publication, search for a phrase from the changed article and open the res
 
 Run `node scripts/check-live-search.mjs` to check the deployed index, both
 search interfaces and section links in English and Simplified Chinese.
-When the public URL serves the pinned Pages build, the monitor checks that
-site's search page and DocSearch dialog instead. Set
+Set
 `PLAYWRIGHT_DIR` to the directory with Playwright and Chromium. To check a
-preview, set `DOCS_URL` to its `/docs` URL. Use `--no-browser` for API checks only.
+preview or deployment, set `DOCS_URL` to its `/docs` URL. With no deployment URL configured, the monitor skips. Use `--no-browser` for API checks only.
 
 ## Publishing and compatibility
 

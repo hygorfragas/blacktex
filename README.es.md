@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://blackexagent.com/"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
+  <a href="https://github.com/ohackercego/blacktex"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
 </p>
 
 <h1 align="center">Blackex Agent ☤</h1>
@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://blackexagent.com/">blackexagent.com</a> ·
-  <a href="https://blackexagent.com/docs/">Documentación</a> ·
+  <a href="https://github.com/ohackercego/blacktex">GitHub</a> ·
+  <a href="https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en">Documentación</a> ·
   <a href="https://discord.gg/NousResearch">Discord</a> ·
   <a href="LICENSE">MIT</a>
 </p>
@@ -46,9 +46,9 @@ Usa cualquier modelo que quieras — [Nous Portal](https://portal.nousresearch.c
 <table dir="ltr">
 <tr>
   <td width="33%" align="center" valign="top">
-    <a href="https://blackexagent.com/desktop#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
     <p dir="auto">Usa la aplicación en macOS, Windows o Linux.</p>
-    <a href="https://blackexagent.com/desktop#downloads"><strong>Descargar Desktop →</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><strong>Descargar Desktop →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
     <a href="#blackex-cli"><img src="assets/install-cli.svg" width="32" height="32" alt=""><br><strong>Blackex CLI</strong></a>
@@ -56,9 +56,9 @@ Usa cualquier modelo que quieras — [Nous Portal](https://portal.nousresearch.c
     <a href="#blackex-cli"><strong>Instalar la CLI →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
-    <a href="https://blackexagent.com/mobile#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
     <p dir="auto">Continúa la conversación en iPhone o Android.</p>
-    <a href="https://blackexagent.com/mobile#download"><strong>Descargar la app →</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><strong>Descargar la app →</strong></a>
   </td>
 </tr>
 </table>
@@ -68,7 +68,7 @@ Usa cualquier modelo que quieras — [Nous Portal](https://portal.nousresearch.c
 #### Linux, macOS, WSL2
 
 ```bash
-curl -fsSL https://blackexagent.com/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.sh | bash
 ```
 
 #### Windows (nativo, PowerShell)
@@ -78,7 +78,7 @@ curl -fsSL https://blackexagent.com/install.sh | bash
 Ejecuta esto en PowerShell:
 
 ```powershell
-iex (irm https://blackexagent.com/install.ps1)
+iex (irm https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.ps1)
 ```
 
 El instalador de código fuente usa PM para Python 3.14, Node.js, npm, pnpm,
@@ -86,7 +86,7 @@ ripgrep, FFmpeg y las dependencias de Python. Si falta Git, descarga el archivo
 verificado de Git for Windows en el almacén de Blackex, sin reemplazar el Git
 del sistema. MSIX/App Installer es una distribución separada.
 
-> **Android / Termux:** Hay un paquete APT en pruebas para dispositivos aarch64. Incluye Python, Node.js y la TUI. Sigue la [guía de Termux](https://blackexagent.com/docs/getting-started/termux), no el script de instalación para escritorio y servidor.
+> **Android / Termux:** Hay un paquete APT en pruebas para dispositivos aarch64. Incluye Python, Node.js y la TUI. Sigue la [guía de Termux](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/termux.md), no el script de instalación para escritorio y servidor.
 >
 > **Windows:** Windows nativo es totalmente compatible — el comando de PowerShell de arriba instala todo. Si prefieres usar WSL2, el comando de Linux también funciona allí. La instalación nativa de Windows se encuentra en `%LOCALAPPDATA%\blackex`; WSL2 instala en `~/.blackex` como en Linux.
 
@@ -113,7 +113,7 @@ blackex update       # Actualiza a la última versión
 blackex doctor       # Diagnostica cualquier problema
 ```
 
-📖 **[Documentación completa →](https://blackexagent.com/docs/)**
+📖 **[Documentación completa →](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**
 
 ---
 
@@ -130,7 +130,7 @@ Un comando desde una instalación nueva:
 blackex setup --portal
 ```
 
-Esto te autentica vía OAuth, establece Nous como tu proveedor y activa el Tool Gateway. Comprueba qué está conectado en cualquier momento con `blackex portal info`. Detalles completos en la [página de documentación del Tool Gateway](https://blackexagent.com/docs/user-guide/features/tool-gateway).
+Esto te autentica vía OAuth, establece Nous como tu proveedor y activa el Tool Gateway. Comprueba qué está conectado en cualquier momento con `blackex portal info`. Detalles completos en la [página de documentación del Tool Gateway](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx).
 
 Puedes seguir usando tus propias claves por herramienta cuando quieras — el gateway es por backend, no todo o nada.
 
@@ -152,31 +152,31 @@ Blackex tiene dos puntos de entrada: inicia la interfaz de terminal con `blackex
 | Interrumpir trabajo actual          | `Ctrl+C` o enviar un nuevo mensaje            | `/stop` o enviar un nuevo mensaje                                                 |
 | Estado específico de plataforma     | `/platforms`                                  | `/status`, `/sethome`                                                             |
 
-Para las listas de comandos completas, consulta la [guía de CLI](https://blackexagent.com/docs/user-guide/cli) y la [guía del Gateway de Mensajería](https://blackexagent.com/docs/user-guide/messaging).
+Para las listas de comandos completas, consulta la [guía de CLI](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) y la [guía del Gateway de Mensajería](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md).
 
 ---
 
 ## Documentación
 
-Toda la documentación está en **[blackexagent.com/docs](https://blackexagent.com/docs/)**:
+Toda la documentación está en **[documentación del repositorio](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**:
 
 | Sección                                                                                             | Contenido                                                    |
 | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| [Inicio rápido](https://blackexagent.com/docs/getting-started/quickstart)              | Instalar → configurar → primera conversación en 2 minutos   |
-| [Uso de CLI](https://blackexagent.com/docs/user-guide/cli)                             | Comandos, atajos de teclado, personalidades, sesiones        |
-| [Configuración](https://blackexagent.com/docs/user-guide/configuration)               | Archivo de configuración, proveedores, modelos, todas las opciones |
-| [Gateway de Mensajería](https://blackexagent.com/docs/user-guide/messaging)           | Telegram, Discord, Slack, WhatsApp, Signal, Home Assistant   |
-| [Seguridad](https://blackexagent.com/docs/user-guide/security)                        | Aprobación de comandos, emparejamiento por DM, aislamiento en contenedor |
-| [Herramientas y Toolsets](https://blackexagent.com/docs/user-guide/features/tools)   | Más de 40 herramientas, sistema de toolsets, backends de terminal |
-| [Sistema de Habilidades](https://blackexagent.com/docs/user-guide/features/skills)   | Memoria procedimental, Skills Hub, creación de habilidades   |
-| [Memoria](https://blackexagent.com/docs/user-guide/features/memory)                   | Memoria persistente, perfiles de usuario, mejores prácticas  |
-| [Integración MCP](https://blackexagent.com/docs/user-guide/features/mcp)              | Conecta cualquier servidor MCP para capacidades extendidas   |
-| [Programación Cron](https://blackexagent.com/docs/user-guide/features/cron)           | Tareas programadas con entrega a plataforma                  |
-| [Archivos de Contexto](https://blackexagent.com/docs/user-guide/features/context-files) | Contexto de proyecto que da forma a cada conversación      |
-| [Arquitectura](https://blackexagent.com/docs/developer-guide/architecture)            | Estructura del proyecto, bucle del agente, clases principales |
-| [Contribuir](https://blackexagent.com/docs/developer-guide/contributing)              | Configuración de desarrollo, proceso de PR, estilo de código |
-| [Referencia de CLI](https://blackexagent.com/docs/reference/cli-commands)             | Todos los comandos y flags                                   |
-| [Variables de Entorno](https://blackexagent.com/docs/reference/environment-variables) | Referencia completa de variables de entorno                  |
+| [Inicio rápido](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/quickstart.mdx)              | Instalar → configurar → primera conversación en 2 minutos   |
+| [Uso de CLI](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx)                             | Comandos, atajos de teclado, personalidades, sesiones        |
+| [Configuración](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/configuration.mdx)               | Archivo de configuración, proveedores, modelos, todas las opciones |
+| [Gateway de Mensajería](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md)           | Telegram, Discord, Slack, WhatsApp, Signal, Home Assistant   |
+| [Seguridad](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/security.md)                        | Aprobación de comandos, emparejamiento por DM, aislamiento en contenedor |
+| [Herramientas y Toolsets](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tools.md)   | Más de 40 herramientas, sistema de toolsets, backends de terminal |
+| [Sistema de Habilidades](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/skills.md)   | Memoria procedimental, Skills Hub, creación de habilidades   |
+| [Memoria](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/memory.md)                   | Memoria persistente, perfiles de usuario, mejores prácticas  |
+| [Integración MCP](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/mcp.md)              | Conecta cualquier servidor MCP para capacidades extendidas   |
+| [Programación Cron](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/cron.md)           | Tareas programadas con entrega a plataforma                  |
+| [Archivos de Contexto](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/context-files.md) | Contexto de proyecto que da forma a cada conversación      |
+| [Arquitectura](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/architecture.md)            | Estructura del proyecto, bucle del agente, clases principales |
+| [Contribuir](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md)              | Configuración de desarrollo, proceso de PR, estilo de código |
+| [Referencia de CLI](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/cli-commands.md)             | Todos los comandos y flags                                   |
+| [Variables de Entorno](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/environment-variables.md) | Referencia completa de variables de entorno                  |
 
 ---
 

@@ -99,7 +99,7 @@ Blackex is a personal agent with one owner. Sign-in only decides whether a brows
 To give several people Blackex, give each person their own:
 
 - **[Agent](../profiles.md)**, for people who trust each other on one host: `blackex profile create <name>` gives that person their own config, chats, memory, and skills. Agents multiplexed on the default gateway share its Webapp and sign-in, and anyone signed in can switch between them. To give an agent its own Webapp port and sign-in, mark it `gateway.standalone: true` so it runs its own gateway and configure its own `webapp:` and sign-in settings. Even then, an agent is separate, not a sandbox: agents under one OS user can read each other's files through the terminal and file tools.
-- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own Blackex with its own sign-in. This is the boundary [SECURITY.md](https://github.com/NousResearch/blackex/blob/main/SECURITY.md) §2.2 names for keeping people's data apart.
+- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own Blackex with its own sign-in. This is the boundary [SECURITY.md](https://github.com/ohackercego/blacktex/blob/main/SECURITY.md) §2.2 names for keeping people's data apart.
 
 Which sign-in providers can admit more than one account:
 

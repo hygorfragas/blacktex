@@ -264,7 +264,7 @@ def interactive_setup() -> None:
         "1. Open https://discord.com/developers/applications → New Application",
         "2. Open the Bot page → Reset Token → copy the token",
         "Blackex checks the token, the intents and the invite link for you next.",
-        "Guide: https://blackexagent.com/docs/user-guide/messaging/discord",
+        "Guide: https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/discord.md",
     ):
         print_info(line)
     token, check = _prompt_checked_token(prompt)

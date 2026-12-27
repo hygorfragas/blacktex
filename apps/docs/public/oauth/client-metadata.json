@@ -1,7 +1,7 @@
 {
   "client_id": "https://nousresearch.github.io/blackex/docs/oauth/client-metadata.json",
   "client_name": "Blackex Agent",
-  "client_uri": "https://blackex.nousresearch.com",
+  "client_uri": "https://github.com/ohackercego/blacktex",
   "logo_uri": "https://nousresearch.github.io/blackex/docs/img/logo.png",
   "application_type": "native",
   "grant_types": ["authorization_code", "refresh_token"],

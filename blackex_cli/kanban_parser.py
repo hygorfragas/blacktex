@@ -463,7 +463,7 @@ def build_parser(parent_subparsers: argparse._SubParsersAction) -> argparse.Argu
         description="Durable SQLite-backed task board shared across Blackex profiles. "
                     "Tasks are claimed atomically, can depend on other tasks, and "
                     "are executed by a named profile in an isolated workspace. "
-                    "See https://blackexagent.com/docs/user-guide/features/kanban.",
+                    "See https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/kanban.md.",
     )
     # --board scopes every subcommand to one board's DB; when omitted the
     # resolution is BLACKEX_KANBAN_BOARD, then the persisted current-board

@@ -232,7 +232,7 @@ Requires-Dist: blackex[youtube]; extra == "all"
 Dynamic: license-file
 
 <p align="center">
-  <a href="https://blackexagent.com/"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
+  <a href="https://github.com/ohackercego/blacktex"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
 </p>
 
 <h1 align="center">Blackex Agent ☤</h1>
@@ -242,8 +242,8 @@ Dynamic: license-file
 </p>
 
 <p align="center">
-  <a href="https://blackexagent.com/">blackexagent.com</a> ·
-  <a href="https://blackexagent.com/docs/">Docs</a> ·
+  <a href="https://github.com/ohackercego/blacktex">GitHub</a> ·
+  <a href="https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en">Docs</a> ·
   <a href="https://discord.gg/NousResearch">Discord</a> ·
   <a href="LICENSE">MIT</a>
 </p>
@@ -260,7 +260,7 @@ Blackex remembers your preferences, searches past conversations, and turns compl
 <details>
 <summary><strong>What can Blackex do?</strong></summary>
 
-Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://blackexagent.com/docs/integrations/providers). Switch with `blackex model` — no code changes, no lock-in.
+Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/integrations/providers.md). Switch with `blackex model` — no code changes, no lock-in.
 
 <table>
 <tr><td><b>A real terminal interface</b></td><td>Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.</td></tr>
@@ -279,9 +279,9 @@ Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenR
 <table dir="ltr">
 <tr>
   <td width="33%" align="center" valign="top">
-    <a href="https://blackexagent.com/desktop#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
     <p dir="auto">Use the app on macOS, Windows, or Linux.</p>
-    <a href="https://blackexagent.com/desktop#downloads"><strong>Download Desktop →</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><strong>Download Desktop →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
     <a href="#blackex-cli"><img src="assets/install-cli.svg" width="32" height="32" alt=""><br><strong>Blackex CLI</strong></a>
@@ -289,9 +289,9 @@ Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenR
     <a href="#blackex-cli"><strong>Install the CLI →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
-    <a href="https://blackexagent.com/mobile#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
     <p dir="auto">Continue a conversation on iPhone or Android.</p>
-    <a href="https://blackexagent.com/mobile#download"><strong>Get the app →</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><strong>Get the app →</strong></a>
   </td>
 </tr>
 </table>
@@ -301,7 +301,7 @@ Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenR
 #### Linux, macOS, WSL2
 
 ```bash
-curl -fsSL https://blackexagent.com/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.sh | bash
 ```
 
 #### Windows (native, PowerShell)
@@ -311,16 +311,16 @@ curl -fsSL https://blackexagent.com/install.sh | bash
 Run this in PowerShell:
 
 ```powershell
-iex (irm https://blackexagent.com/install.ps1)
+iex (irm https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.ps1)
 ```
 
 The source installer delegates Python 3.14, Node.js, npm, pnpm, ripgrep, FFmpeg,
 and Python dependencies to PM. If Git is absent, it stages the verified Git
 for Windows archive in Blackex' tool store. It does not replace your system Git.
-See [installation methods](https://blackexagent.com/docs/getting-started/installation)
+See [installation methods](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/installation.md)
 for the separate MSIX/App Installer package and its update ownership.
 
-> **Android / Termux:** A signed APT repository is available for aarch64 devices, with a `stable` channel (tagged releases) and a prerelease `canary` channel. The package includes Python, Node.js, and the TUI. Use the [Termux guide](https://blackexagent.com/docs/getting-started/termux), not the desktop/server installer script.
+> **Android / Termux:** A signed APT repository is available for aarch64 devices, with a `stable` channel (tagged releases) and a prerelease `canary` channel. The package includes Python, Node.js, and the TUI. Use the [Termux guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/termux.md), not the desktop/server installer script.
 >
 > **Windows:** Native Windows is fully supported — the PowerShell one-liner above installs everything. If you'd rather use WSL2, the Linux command works there too. Native Windows install lives under `%LOCALAPPDATA%\blackex`; WSL2 installs under `~/.blackex` as on Linux.
 
@@ -382,7 +382,7 @@ blackex update       # Update to the latest version
 blackex doctor       # Diagnose any issues
 ```
 
-📖 **[Full documentation →](https://blackexagent.com/docs/)**
+📖 **[Full documentation →](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**
 
 ---
 
@@ -399,7 +399,7 @@ One command from a fresh install:
 blackex setup --portal
 ```
 
-That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `blackex portal info`. Full details on the [Tool Gateway docs page](https://blackexagent.com/docs/user-guide/features/tool-gateway).
+That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `blackex portal info`. Full details on the [Tool Gateway docs page](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx).
 
 You can still bring your own keys per-tool whenever you want — the gateway is per-backend, not all-or-nothing.
 
@@ -421,31 +421,31 @@ Blackex has two entry points: start the terminal UI with `blackex`, or run the g
 | Interrupt current work         | `Ctrl+C` or send a new message                | `/stop` or send a new message                                                    |
 | Platform-specific status       | `/platforms`                                  | `/status`, `/sethome`                                                            |
 
-For the full command lists, see the [CLI guide](https://blackexagent.com/docs/user-guide/cli) and the [Messaging Gateway guide](https://blackexagent.com/docs/user-guide/messaging).
+For the full command lists, see the [CLI guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) and the [Messaging Gateway guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md).
 
 ---
 
 ## Documentation
 
-All documentation lives at **[blackexagent.com/docs](https://blackexagent.com/docs/)**:
+All documentation lives at **[GitHub repository docs](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**:
 
 | Section                                                                                             | What's Covered                                             |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [Quickstart](https://blackexagent.com/docs/getting-started/quickstart)                 | Install → setup → first conversation in 2 minutes          |
-| [CLI Usage](https://blackexagent.com/docs/user-guide/cli)                              | Commands, keybindings, personalities, sessions             |
-| [Configuration](https://blackexagent.com/docs/user-guide/configuration)                | Config file, providers, models, all options                |
-| [Messaging Gateway](https://blackexagent.com/docs/user-guide/messaging)                | Telegram, Discord, Slack, WhatsApp, Signal, Home Assistant |
-| [Security](https://blackexagent.com/docs/user-guide/security)                          | Command approval, DM pairing, container isolation          |
-| [Tools & Toolsets](https://blackexagent.com/docs/user-guide/features/tools)            | 40+ tools, toolset system, terminal backends               |
-| [Skills System](https://blackexagent.com/docs/user-guide/features/skills)              | Procedural memory, Skills Hub, creating skills             |
-| [Memory](https://blackexagent.com/docs/user-guide/features/memory)                     | Persistent memory, user profiles, best practices           |
-| [MCP Integration](https://blackexagent.com/docs/user-guide/features/mcp)               | Connect any MCP server for extended capabilities           |
-| [Cron Scheduling](https://blackexagent.com/docs/user-guide/features/cron)              | Scheduled tasks with platform delivery                     |
-| [Context Files](https://blackexagent.com/docs/user-guide/features/context-files)       | Project context that shapes every conversation             |
-| [Architecture](https://blackexagent.com/docs/developer-guide/architecture)             | Project structure, agent loop, key classes                 |
-| [Contributing](https://blackexagent.com/docs/developer-guide/contributing)             | Development setup, PR process, code style                  |
-| [CLI Reference](https://blackexagent.com/docs/reference/cli-commands)                  | All commands and flags                                     |
-| [Environment Variables](https://blackexagent.com/docs/reference/environment-variables) | Complete env var reference                                 |
+| [Quickstart](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/quickstart.mdx)                 | Install → setup → first conversation in 2 minutes          |
+| [CLI Usage](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx)                              | Commands, keybindings, personalities, sessions             |
+| [Configuration](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/configuration.mdx)                | Config file, providers, models, all options                |
+| [Messaging Gateway](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md)                | Telegram, Discord, Slack, WhatsApp, Signal, Home Assistant |
+| [Security](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/security.md)                          | Command approval, DM pairing, container isolation          |
+| [Tools & Toolsets](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tools.md)            | 40+ tools, toolset system, terminal backends               |
+| [Skills System](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/skills.md)              | Procedural memory, Skills Hub, creating skills             |
+| [Memory](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/memory.md)                     | Persistent memory, user profiles, best practices           |
+| [MCP Integration](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/mcp.md)               | Connect any MCP server for extended capabilities           |
+| [Cron Scheduling](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/cron.md)              | Scheduled tasks with platform delivery                     |
+| [Context Files](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/context-files.md)       | Project context that shapes every conversation             |
+| [Architecture](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/architecture.md)             | Project structure, agent loop, key classes                 |
+| [Contributing](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md)             | Development setup, PR process, code style                  |
+| [CLI Reference](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/cli-commands.md)                  | All commands and flags                                     |
+| [Environment Variables](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/environment-variables.md) | Complete env var reference                                 |
 
 ---
 
@@ -476,13 +476,13 @@ What gets imported from OpenClaw:
 - **TTS assets** — workspace audio files
 - **Workspace instructions** — AGENTS.md (with `--workspace-target`)
 
-`blackex claw migrate` still works as the older spelling. See the [OpenClaw migration guide](https://blackexagent.com/docs/guides/migrate-from-openclaw) and [Import from Other Agents](https://blackexagent.com/docs/user-guide/import-from-other-agents).
+`blackex claw migrate` still works as the older spelling. See the [OpenClaw migration guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/guides/migrate-from-openclaw.md) and [Import from Other Agents](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/import-from-other-agents.md).
 
 ---
 
 ## Contributing
 
-We welcome contributions! See the [Contributing Guide](https://blackexagent.com/docs/developer-guide/contributing) for development setup, code style, and PR process.
+We welcome contributions! See the [Contributing Guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md) for development setup, code style, and PR process.
 
 Start with the [PM developer workflow](apps/docs/content/en/reference/package-management.md#developer-workflow)
 for activation, daily use, dependency changes, and leaving the environment.

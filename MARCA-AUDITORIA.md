@@ -7,12 +7,18 @@ Busca literal, case-insensitive, nos arquivos rastreados por Git da árvore de t
 ## Decisões
 
 - **(a) código/identificadores:** nomes sem risco de compatibilidade podem ser renomeados; paths, comandos, variáveis, schemas, API identifiers e formatos lidos pelo updater permanecem quando o rename quebra update, armazenamento ou autenticação.
-- **(b) UI/docs/domínios:** foram atualizados os textos descritivos de marca nos índices e quickstarts EN/ZH, páginas CLI/configuração/sessões/webhooks/user stories e os destinos de documentação de `blackex_cli/setup.py` e `blackex_cli/main_dashboard.py` para `blackexagent.com`. Exemplos técnicos com comandos/paths legados ficam inventariados.
-- **(c) snapshots:** fixtures `tests/fixtures/prompt_surface/` preservadas porque prompt runtime não mudou; snapshot isolado seria incorreto.
+- **(b) UI/docs/domínios:** a auditoria inicial apontou destinos de documentação para um domínio web que depois foi confirmado como inexistente. O complemento abaixo substitui essa decisão e registra a migração de links para o repositório GitHub.
+- **(c) snapshots:** como o prompt passou a apontar para a documentação no repositório, as fixtures `tests/fixtures/prompt_surface/` foram regeneradas com `scripts/ci/prompt_surface.py render`.
 - **(d) créditos/dependências:** créditos e licenças de Hermes/Nous foram mantidos, inclusive as atribuições no README e avisos de licença de terceiros.
 - `DEFAULT_NOUS_CLIENT_ID` é identificador OAuth enviado ao serviço; seu nome/valor não foi mudado.
-- Hosts de catálogo, downloads, OAuth e docs podem ser contratos de rede; não foram reescritos em massa sem migração coordenada dos endpoints.
+- Endpoints de serviço e mirrors de catálogo permanecem conforme seus contratos de rede; links de documentação, banners e installers foram migrados no complemento abaixo.
 - `sentinel-ai` não foi tocado.
+
+## Complemento: fonte oficial das docs e URLs (2026-12-27)
+
+O projeto não opera domínio web nem site público próprio. A fonte canônica de código e documentação é `https://github.com/ohackercego/blacktex`. Links para páginas de documentação e banners agora apontam para arquivos/árvores desse repositório; os installers usam `raw.githubusercontent.com/ohackercego/blacktex/main/scripts/...`. Links de docs anteriormente atribuídos a domínios web foram substituídos. Mirrors de dados como `blackex-assets.nousresearch.com` continuam sendo endpoints de serviço, não sites de documentação.
+
+As ocorrências e linhas do inventário abaixo são a fotografia da auditoria inicial. Esta decisão posterior supersede as classificações antigas de URLs/domínios; os destinos ativos foram atualizados e os links preservados no relatório foram redirecionados para o repositório.
 
 ## Inventário completo
 
@@ -148,25 +154,25 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `.github/CODEOWNERS:62` | (a) nome/path/CLI/env legado — contrato de compatibilidade/update; manter | `/SECURITY.md                    @NousResearch/hermes-agent-core`
 
-- `.github/ISSUE_TEMPLATE/bug_report.yml:12` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] Search [existing issues](https://github.com/NousResearch/blackex/issues) to avoid duplicates`
+- `.github/ISSUE_TEMPLATE/bug_report.yml:12` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] Search [existing issues](https://github.com/ohackercego/blacktex/issues) to avoid duplicates`
 
 - `.github/ISSUE_TEMPLATE/bug_report.yml:94` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | ``blackex debug share --nous` instead: it uploads them to private storage that only Nous staff can view.`
 
-- `.github/ISSUE_TEMPLATE/config.yml:4` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `url: https://github.com/NousResearch/blackex/security/advisories/new`
+- `.github/ISSUE_TEMPLATE/config.yml:4` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `url: https://github.com/ohackercego/blacktex/security/advisories/new`
 
 - `.github/ISSUE_TEMPLATE/config.yml:6` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- name: 💬 Nous Research Discord`
 
 - `.github/ISSUE_TEMPLATE/config.yml:7` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `url: https://discord.gg/NousResearch`
 
-- `.github/ISSUE_TEMPLATE/config.yml:10` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `url: https://github.com/NousResearch/blackex/blob/main/README.md`
+- `.github/ISSUE_TEMPLATE/config.yml:10` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `url: https://github.com/ohackercego/blacktex/blob/main/README.md`
 
-- `.github/ISSUE_TEMPLATE/config.yml:13` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `url: https://github.com/NousResearch/blackex/blob/main/CONTRIBUTING.md`
+- `.github/ISSUE_TEMPLATE/config.yml:13` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `url: https://github.com/ohackercego/blacktex/blob/main/CONTRIBUTING.md`
 
-- `.github/ISSUE_TEMPLATE/feature_request.yml:11` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- **Is this a new skill?** Most capabilities should be [skills, not tools](https://github.com/NousResearch/blackex/blob/main/CONTRIBUTING.md#should-it-be-a-skill-or-a-tool). If it's a specialized integration (crypto, NFT, niche SaaS), it belongs on the Skil…`
+- `.github/ISSUE_TEMPLATE/feature_request.yml:11` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- **Is this a new skill?** Most capabilities should be [skills, not tools](https://github.com/ohackercego/blacktex/blob/main/CONTRIBUTING.md#should-it-be-a-skill-or-a-tool). If it's a specialized integration (crypto, NFT, niche SaaS), it belongs on the Skil…`
 
-- `.github/ISSUE_TEMPLATE/feature_request.yml:12` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- **Search [existing issues](https://github.com/NousResearch/blackex/issues)** — someone may have already proposed this.`
+- `.github/ISSUE_TEMPLATE/feature_request.yml:12` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- **Search [existing issues](https://github.com/ohackercego/blacktex/issues)** — someone may have already proposed this.`
 
-- `.github/ISSUE_TEMPLATE/setup_help.yml:15` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- Check the [README troubleshooting section](https://github.com/NousResearch/blackex#troubleshooting)`
+- `.github/ISSUE_TEMPLATE/setup_help.yml:15` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- Check the [README troubleshooting section](https://github.com/ohackercego/blacktex#troubleshooting)`
 
 - `.github/ISSUE_TEMPLATE/setup_help.yml:16` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- For general questions, consider the [Nous Research Discord](https://discord.gg/NousResearch) for faster help`
 
@@ -174,17 +180,17 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `.github/ISSUE_TEMPLATE/setup_help.yml:85` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | ``blackex debug share --nous` instead: it uploads them to private storage that only Nous staff can view.`
 
-- `.github/PULL_REQUEST_TEMPLATE.md:19` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] 🔒 Security fix (undisclosed vulnerabilities in [SECURITY.md](https://github.com/NousResearch/blackex/blob/main/SECURITY.md) §3.1 scope go to [Security Advisories](https://github.com/NousResearch/blackex/security/advisories/new) first, not a public PR)`
+- `.github/PULL_REQUEST_TEMPLATE.md:19` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] 🔒 Security fix (undisclosed vulnerabilities in [SECURITY.md](https://github.com/ohackercego/blacktex/blob/main/SECURITY.md) §3.1 scope go to [Security Advisories](https://github.com/ohackercego/blacktex/security/advisories/new) first, not a public PR)`
 
-- `.github/PULL_REQUEST_TEMPLATE.md:45` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] I've read the [Contributing Guide](https://github.com/NousResearch/blackex/blob/main/CONTRIBUTING.md)`
+- `.github/PULL_REQUEST_TEMPLATE.md:45` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] I've read the [Contributing Guide](https://github.com/ohackercego/blacktex/blob/main/CONTRIBUTING.md)`
 
-- `.github/PULL_REQUEST_TEMPLATE.md:47` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] I searched for [existing PRs](https://github.com/NousResearch/blackex/pulls) to make sure this isn't a duplicate`
+- `.github/PULL_REQUEST_TEMPLATE.md:47` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] I searched for [existing PRs](https://github.com/ohackercego/blacktex/pulls) to make sure this isn't a duplicate`
 
-- `.github/PULL_REQUEST_TEMPLATE.md:61` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] I've considered cross-platform impact (Windows, macOS) per the [compatibility guide](https://github.com/NousResearch/blackex/blob/main/CONTRIBUTING.md#cross-platform-compatibility) — or N/A`
+- `.github/PULL_REQUEST_TEMPLATE.md:61` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] I've considered cross-platform impact (Windows, macOS) per the [compatibility guide](https://github.com/ohackercego/blacktex/blob/main/CONTRIBUTING.md#cross-platform-compatibility) — or N/A`
 
-- `.github/PULL_REQUEST_TEMPLATE.md:68` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] This skill is **broadly useful** to most users (if bundled) — see [Contributing Guide](https://github.com/NousResearch/blackex/blob/main/CONTRIBUTING.md#should-the-skill-be-bundled)`
+- `.github/PULL_REQUEST_TEMPLATE.md:68` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] This skill is **broadly useful** to most users (if bundled) — see [Contributing Guide](https://github.com/ohackercego/blacktex/blob/main/CONTRIBUTING.md#should-the-skill-be-bundled)`
 
-- `.github/PULL_REQUEST_TEMPLATE.md:69` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] SKILL.md follows the [standard format](https://github.com/NousResearch/blackex/blob/main/CONTRIBUTING.md#skillmd-format) (frontmatter, trigger conditions, steps, pitfalls)`
+- `.github/PULL_REQUEST_TEMPLATE.md:69` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- [ ] SKILL.md follows the [standard format](https://github.com/ohackercego/blacktex/blob/main/CONTRIBUTING.md#skillmd-format) (frontmatter, trigger conditions, steps, pitfalls)`
 
 - `.github/actions/plugin-validate/action.yml:27` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$source" remote add origin https://github.com/NousResearch/blackex.git`
 
@@ -278,9 +284,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `.github/workflows/deploy-site.yml:187` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"https://blackex-assets.nousresearch.com/api/skills-index.json" -o "$mirror" && \`
 
-- `.github/workflows/deploy-site.yml:202` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://blackex.nousresearch.com/docs/api/skills-index.json" \`
+- `.github/workflows/deploy-site.yml:202` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api" \`
 
-- `.github/workflows/deploy-site.yml:250` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `# (https://blackex.nousresearch.com/llms.txt) because some`
+- `.github/workflows/deploy-site.yml:250` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `# (https://the previous docs host/llms.txt) because some`
 
 - `.github/workflows/deploy-site.yml:379` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `if: github.repository == 'NousResearch/blackex' && (github.event_name == 'push' \|\| github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'`
 
@@ -294,15 +300,15 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `.github/workflows/docker-preview.yml:74` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `owner: NousResearch`
 
-- `.github/workflows/docker-preview.yml:117` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/trusted" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/NousResearch/blackex "$WORKFLOW_SHA"`
+- `.github/workflows/docker-preview.yml:117` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/trusted" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/ohackercego/blacktex "$WORKFLOW_SHA"`
 
-- `.github/workflows/docker-preview.yml:149` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/trusted" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/NousResearch/blackex "$WORKFLOW_SHA"`
+- `.github/workflows/docker-preview.yml:149` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/trusted" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/ohackercego/blacktex "$WORKFLOW_SHA"`
 
-- `.github/workflows/docker-preview.yml:186` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/trusted" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/NousResearch/blackex "$WORKFLOW_SHA"`
+- `.github/workflows/docker-preview.yml:186` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/trusted" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/ohackercego/blacktex "$WORKFLOW_SHA"`
 
-- `.github/workflows/docker-preview.yml:273` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/$1" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/NousResearch/blackex "$2"`
+- `.github/workflows/docker-preview.yml:273` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/$1" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/ohackercego/blacktex "$2"`
 
-- `.github/workflows/docker-preview.yml:336` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `--label "org.opencontainers.image.source=https://github.com/NousResearch/blackex" \`
+- `.github/workflows/docker-preview.yml:336` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `--label "org.opencontainers.image.source=https://github.com/ohackercego/blacktex" \`
 
 - `.github/workflows/docker-preview.yml:338` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `--label "com.nousresearch.blackex.preview.pr=$PR" \`
 
@@ -310,7 +316,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `.github/workflows/docker-preview.yml:340` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `--label "com.nousresearch.blackex.preview.base=$BASE" \`
 
-- `.github/workflows/docker-preview.yml:518` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/trusted" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/NousResearch/blackex "$WORKFLOW_SHA"`
+- `.github/workflows/docker-preview.yml:518` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `git -C "$RUNNER_TEMP/trusted" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch -q --depth=1 --no-tags https://github.com/ohackercego/blacktex "$WORKFLOW_SHA"`
 
 - `.github/workflows/docker.yml:65` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `IMAGE_NAME: nousresearch/blackex`
 
@@ -492,7 +498,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `CONTRIBUTING.es.md:193` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `\| `~/.blackex/auth.json` \| Credenciales OAuth (Nous Portal) \|`
 
-- `CONTRIBUTING.es.md:568` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- Usa [GitHub Issues](https://github.com/NousResearch/blackex/issues)`
+- `CONTRIBUTING.es.md:568` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- Usa [GitHub Issues](https://github.com/ohackercego/blacktex/issues)`
 
 - `CONTRIBUTING.es.md:578` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- **Discord**: [discord.gg/NousResearch](https://discord.gg/NousResearch) — para preguntas, mostrar proyectos y compartir habilidades`
 
@@ -780,11 +786,11 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `README.es.md:122` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Blackex funciona con cualquier proveedor que quieras — eso no cambiará. Pero si prefieres no recopilar cinco claves API separadas para el modelo, búsqueda web, generación de imágenes, TTS y un navegador en la nube, **[Nous Portal](https://portal.nousresearc…`
 
-- `README.es.md:133` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Esto te autentica vía OAuth, establece Nous como tu proveedor y activa el Tool Gateway. Comprueba qué está conectado en cualquier momento con `blackex portal info`. Detalles completos en la [página de documentación del Tool Gateway](https://blackexagent.com…`
+- `README.es.md:133` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Esto te autentica vía OAuth, establece Nous como tu proveedor y activa el Tool Gateway. Comprueba qué está conectado en cualquier momento con `blackex portal info`. Detalles completos en la [página de documentación del Tool Gateway](https://github.com/ohackercego/blacktex`
 
 - `README.es.md:225` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 💬 [Discord](https://discord.gg/NousResearch)`
 
-- `README.es.md:227` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 🐛 [Issues](https://github.com/NousResearch/blackex/issues)`
+- `README.es.md:227` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 🐛 [Issues](https://github.com/ohackercego/blacktex/issues)`
 
 - `README.es.md:237` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Creado por [Nous Research](https://nousresearch.com).`
 
@@ -812,7 +818,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `README.ur-pk.md:259` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 💬 [ڈسکارڈ (Discord)](https://discord.gg/NousResearch)`
 
-- `README.ur-pk.md:261` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 🐛 [مسائل (Issues)](https://github.com/NousResearch/blackex/issues)`
+- `README.ur-pk.md:261` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 🐛 [مسائل (Issues)](https://github.com/ohackercego/blacktex/issues)`
 
 - `README.ur-pk.md:271` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[نوس ریسرچ (Nous Research)](https://nousresearch.com) کی جانب سے تیار کردہ۔`
 
@@ -830,17 +836,17 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `README.zh-CN.md:111` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Blackex 始终允许你使用任意服务商，这点不会改变。但如果你不想为模型、网页搜索、图像生成、TTS、云浏览器分别去申请五个不同的 API Key，**[Nous Portal](https://portal.nousresearch.com)** 用一个订阅就能覆盖全部：`
 
-- `README.zh-CN.md:122` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `它会通过 OAuth 登录、把 Nous 设为推理服务商，并启用 Tool Gateway。随时用 `blackex portal info` 查看路由状态。完整说明见 [Tool Gateway 文档](https://blackexagent.com/docs/user-guide/features/tool-gateway)。`
+- `README.zh-CN.md:122` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `它会通过 OAuth 登录、把 Nous 设为推理服务商，并启用 Tool Gateway。随时用 `blackex portal info` 查看路由状态。完整说明见 [Tool Gateway 文档](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx)。`
 
 - `README.zh-CN.md:213` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 💬 [Discord](https://discord.gg/NousResearch)`
 
-- `README.zh-CN.md:215` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 🐛 [问题反馈](https://github.com/NousResearch/blackex/issues)`
+- `README.zh-CN.md:215` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 🐛 [问题反馈](https://github.com/ohackercego/blacktex/issues)`
 
-- `README.zh-CN.md:216` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 💡 [讨论区](https://github.com/NousResearch/blackex/discussions)`
+- `README.zh-CN.md:216` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 💡 [讨论区](https://github.com/ohackercego/blacktex/discussions)`
 
 - `README.zh-CN.md:225` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `由 [Nous Research](https://nousresearch.com) 构建。`
 
-- `SECURITY.es.md:9` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Reporta de forma privada a través de [GitHub Security Advisories](https://github.com/NousResearch/blackex/security/advisories/new)`
+- `SECURITY.es.md:9` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Reporta de forma privada a través de [GitHub Security Advisories](https://github.com/ohackercego/blacktex/security/advisories/new)`
 
 - `SECURITY.es.md:10` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `o **security@nousresearch.com**. No abras issues públicos para`
 
@@ -1358,11 +1364,11 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `agent/anthropic_adapter.py:25` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `_is_minimax_anthropic_endpoint, _is_nous_portal_endpoint, _is_opencode_endpoint,`
 
-- `agent/anthropic_adapter.py:418` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://blackex.nousresearch.com", "X-Title": "Blacktex Agent",`
+- `agent/anthropic_adapter.py:418` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://the previous docs host", "X-Title": "Blacktex Agent",`
 
 - `agent/anthropic_adapter.py:717` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `("Blacktex Agent", "Claude Code"), ("Blackex agent", "Claude Code"), ("Nous Research", "Anthropic"),`
 
-- `agent/anthropic_adapter.py:720` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `# or quoted as an identifier (``blackex.nousresearch.com``, ``~/.blackex/blackex/venv``,`
+- `agent/anthropic_adapter.py:720` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `# or quoted as an identifier (``the previous docs host``, ``~/.blackex/blackex/venv``,`
 
 - `agent/anthropic_adapter.py:806` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# Nous Portal routes on its own catalog ids (``anthropic/claude-opus-4.8``); normalizing would`
 
@@ -1452,9 +1458,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `agent/auxiliary_client.py:822` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `logger.debug("Nous policy check unavailable", exc_info=True)`
 
-- `agent/auxiliary_client.py:876` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://blackex.nousresearch.com",`
+- `agent/auxiliary_client.py:876` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://the previous docs host",`
 
-- `agent/auxiliary_client.py:940` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `return {"HTTP-Referer": "https://blackex.nousresearch.com", "X-Title": "Blacktex Agent",`
+- `agent/auxiliary_client.py:940` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `return {"HTTP-Referer": "https://the previous docs host", "X-Title": "Blacktex Agent",`
 
 - `agent/auxiliary_client.py:943` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# Nous Portal attribution tags, built per call. They come from agent.portal_tags so the client=`
 
@@ -2744,9 +2750,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `agent/prompt_builder.py:188` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime "`
 
-- `agent/prompt_builder.py:204` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://blackex.nousresearch.com/docs is your "`
+- `agent/prompt_builder.py:204` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your "`
 
-- `agent/prompt_builder.py:214` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://blackex.nousresearch.com/docs is the "`
+- `agent/prompt_builder.py:214` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is the "`
 
 - `agent/prompt_cache_clock.py:375` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `else the family of the response id (Nous serves one Claude model from two upstreams, ``chatcmpl-*```
 
@@ -4052,13 +4058,13 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/contributing.md:297` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Logos and icons are generated from `assets/nous-girl-*.svg` and`
 
-- `apps/docs/content/en/developer-guide/contributing.md:354` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Agent-safe paths**: Never hardcode `~/.blackex` — use `get_blackex_home()` from `blackex_constants` for code paths and `display_blackex_home()` for user-facing messages. See [AGENTS.md](https://github.com/NousResearch/blackex/blob/main/AGENTS.md#profile…`
+- `apps/docs/content/en/developer-guide/contributing.md:354` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Agent-safe paths**: Never hardcode `~/.blackex` — use `get_blackex_home()` from `blackex_constants` for code paths and `display_blackex_home()` for user-facing messages. See [AGENTS.md](https://github.com/ohackercego/blacktex/blob/main/AGENTS.md#profile…`
 
-- `apps/docs/content/en/developer-guide/contributing.md:499` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Use [GitHub Issues](https://github.com/NousResearch/blackex/issues)`
+- `apps/docs/content/en/developer-guide/contributing.md:499` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Use [GitHub Issues](https://github.com/ohackercego/blacktex/issues)`
 
 - `apps/docs/content/en/developer-guide/contributing.md:507` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Discord**: [discord.gg/NousResearch](https://discord.gg/NousResearch)`
 
-- `apps/docs/content/en/developer-guide/contributing.md:513` | (d) licença/dependência/crédito — manter | `By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/NousResearch/blackex/blob/main/LICENSE).`
+- `apps/docs/content/en/developer-guide/contributing.md:513` | (d) licença/dependência/crédito — manter | `By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/ohackercego/blacktex/blob/main/LICENSE).`
 
 - `apps/docs/content/en/developer-guide/cron-internals.md:286` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `keep the process awake), it asks Nous infrastructure to arm exactly **one`
 
@@ -4102,9 +4108,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/gateway-monitoring.md:403` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| `status.nous_session_valid` \| `valid`, `terminal` or `unknown`; absent when the gateway could not read it \|`
 
-- `apps/docs/content/en/developer-guide/macos-bundle-updates.md:93` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[install/update family](https://github.com/NousResearch/blackex/blob/main/tests/install/BUNDLED_UPDATES.md). The stable gate`
+- `apps/docs/content/en/developer-guide/macos-bundle-updates.md:93` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[install/update family](https://github.com/ohackercego/blacktex/blob/main/tests/install/BUNDLED_UPDATES.md). The stable gate`
 
-- `apps/docs/content/en/developer-guide/memory-provider-plugin.md:26` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Bundled \| `plugins/memory/<name>/` \| Ships with Blackex. Closed to new providers — see [CONTRIBUTING](https://github.com/NousResearch/blackex/blob/main/CONTRIBUTING.md). \|`
+- `apps/docs/content/en/developer-guide/memory-provider-plugin.md:26` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Bundled \| `plugins/memory/<name>/` \| Ships with Blackex. Closed to new providers — see [CONTRIBUTING](https://github.com/ohackercego/blacktex/blob/main/CONTRIBUTING.md). \|`
 
 - `apps/docs/content/en/developer-guide/micro-compaction.md:330` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `synchronous `/models` probe and telemetry must never be what blocks a turn.`
 
@@ -4124,19 +4130,19 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/plugin-llm-access.md:198` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`plugin-llm-async-example`](https://github.com/NousResearch/blackex-example-plugins/tree/main/plugin-llm-async-example)`
 
-- `apps/docs/content/en/developer-guide/plugin-llm-access.md:1083` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* Implementation: [`agent/plugin_llm.py`](https://github.com/NousResearch/blackex/blob/main/agent/plugin_llm.py)`
+- `apps/docs/content/en/developer-guide/plugin-llm-access.md:1083` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* Implementation: [`agent/plugin_llm.py`](https://github.com/ohackercego/blacktex/blob/main/agent/plugin_llm.py)`
 
-- `apps/docs/content/en/developer-guide/plugin-llm-access.md:1084` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* Tests: [`tests/agent/test_plugin_llm.py`](https://github.com/NousResearch/blackex/blob/main/tests/agent/test_plugin_llm.py)`
+- `apps/docs/content/en/developer-guide/plugin-llm-access.md:1084` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* Tests: [`tests/agent/test_plugin_llm.py`](https://github.com/ohackercego/blacktex/blob/main/tests/agent/test_plugin_llm.py)`
 
 - `apps/docs/content/en/developer-guide/plugin-llm-access.md:1086` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* [`plugin-llm-example`](https://github.com/NousResearch/blackex-example-plugins/tree/main/plugin-llm-example) — sync structured extraction with image input`
 
 - `apps/docs/content/en/developer-guide/plugin-llm-access.md:1087` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* [`plugin-llm-async-example`](https://github.com/NousResearch/blackex-example-plugins/tree/main/plugin-llm-async-example) — async with `asyncio.gather()``
 
-- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:15` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`plugin-catalog/README.md`](https://github.com/NousResearch/blackex/blob/main/plugin-catalog/README.md)`
+- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:15` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`plugin-catalog/README.md`](https://github.com/ohackercego/blacktex/blob/main/plugin-catalog/README.md)`
 
-- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:61` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`NousResearch/blackex`](https://github.com/NousResearch/blackex).`
+- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:61` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`NousResearch/blackex`](https://github.com/ohackercego/blacktex).`
 
-- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:63` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[entry schema](https://github.com/NousResearch/blackex/blob/main/plugin-catalog/README.md#entry-schema)`
+- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:63` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[entry schema](https://github.com/ohackercego/blacktex/blob/main/plugin-catalog/README.md#entry-schema)`
 
 - `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:186` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `or Nous Portal) is used only through `credentialed_provider_request` with`
 
@@ -4144,9 +4150,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:258` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `by that vendor, or at `tier: official` when Nous maintains it. Community-tier,`
 
-- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:318` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`removed.yaml`](https://github.com/NousResearch/blackex/blob/main/plugin-catalog/README.md#removedyaml--the-blocklist),`
+- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:318` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`removed.yaml`](https://github.com/ohackercego/blacktex/blob/main/plugin-catalog/README.md#removedyaml--the-blocklist),`
 
-- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:326` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `on [blackex](https://github.com/NousResearch/blackex/issues)`
+- `apps/docs/content/en/developer-guide/plugins/catalog-submission.md:326` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `on [blackex](https://github.com/ohackercego/blacktex/issues)`
 
 - `apps/docs/content/en/developer-guide/plugins/index.md:56` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Plugins that integrate **someone else's product or project** — observability/metrics backends, vendor SaaS connectors, analytics dashboards, paid-service tie-ins — are built and distributed as **standalone plugin repos**, not merged into `NousResearch/black…`
 
@@ -4156,7 +4162,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/plugins/index.md:210` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `"com.nousresearch.blackex": {`
 
-- `apps/docs/content/en/developer-guide/plugins/index.md:325` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`COMPAT_MANIFEST.md`](https://github.com/NousResearch/blackex/blob/5912ed81ed9/COMPAT_MANIFEST.md)`
+- `apps/docs/content/en/developer-guide/plugins/index.md:325` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`COMPAT_MANIFEST.md`](https://github.com/ohackercego/blacktex/blob/5912ed81ed9/COMPAT_MANIFEST.md)`
 
 - `apps/docs/content/en/developer-guide/plugins/index.md:645` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `or a request error's message echo it. For a failed Nous refresh or guest`
 
@@ -4216,9 +4222,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/plugins/sdk/surface.md:137` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `A synchronous lookup for one session ID. Return None to contribute no variables.`
 
-- `apps/docs/content/en/developer-guide/pm-audit-status.md:11` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `and [bundled update acceptance](https://github.com/NousResearch/blackex/blob/main/tests/install/BUNDLED_UPDATES.md).`
+- `apps/docs/content/en/developer-guide/pm-audit-status.md:11` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `and [bundled update acceptance](https://github.com/ohackercego/blacktex/blob/main/tests/install/BUNDLED_UPDATES.md).`
 
-- `apps/docs/content/en/developer-guide/pm-audit-status.md:200` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[Verified CI at a27cd5902a](https://github.com/NousResearch/blackex/actions/runs/34059149746).`
+- `apps/docs/content/en/developer-guide/pm-audit-status.md:200` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[Verified CI at a27cd5902a](https://github.com/ohackercego/blacktex/actions/runs/34059149746).`
 
 - `apps/docs/content/en/developer-guide/programmatic-integration.md:103` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Answered by an older handler** (165): `approval.save_rule`, `billing.auto_reload`, `billing.charge`, `billing.charge_status`, `billing.keep_going_on_credits`, `billing.state`, `billing.step_up`, `browser.manage`, `cli.exec`, `clipboard.paste`, `command.re…`
 
@@ -4268,9 +4274,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/session-storage.md:300` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- `reasoning`, `reasoning_content` and `reasoning_details` are always kept in history. On the chat-completions wire every assistant turn replays its stored reasoning on the carriers the route reads (`agent/message_sanitization.py::route_reasoning_carriers`)…`
 
-- `apps/docs/content/en/developer-guide/shared-bundle-builds.md:5` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`scripts/build/README.md`](https://github.com/NousResearch/blackex/blob/main/scripts/build/README.md). These are current`
+- `apps/docs/content/en/developer-guide/shared-bundle-builds.md:5` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`scripts/build/README.md`](https://github.com/ohackercego/blacktex/blob/main/scripts/build/README.md). These are current`
 
-- `apps/docs/content/en/developer-guide/shared-bundle-builds.md:312` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [install and chat acceptance](https://github.com/NousResearch/blackex/blob/main/tests/install/README.md#post-build-artifact-smoke)`
+- `apps/docs/content/en/developer-guide/shared-bundle-builds.md:312` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [install and chat acceptance](https://github.com/ohackercego/blacktex/blob/main/tests/install/README.md#post-build-artifact-smoke)`
 
 - `apps/docs/content/en/developer-guide/skill-catalog-provider.md:19` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `## Synchronous methods`
 
@@ -4280,7 +4286,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/stable-releases.md:395` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `gh run view <run-id> --repo NousResearch/blackex --json jobs \`
 
-- `apps/docs/content/en/developer-guide/stable-releases.md:951` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [the bundled update contract](https://github.com/NousResearch/blackex/blob/main/tests/install/BUNDLED_UPDATES.md).`
+- `apps/docs/content/en/developer-guide/stable-releases.md:951` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [the bundled update contract](https://github.com/ohackercego/blacktex/blob/main/tests/install/BUNDLED_UPDATES.md).`
 
 - `apps/docs/content/en/developer-guide/subagent-lifecycle-api.md:61` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `This API is lifecycle-managed asynchronous execution. Child construction and`
 
@@ -4294,11 +4300,11 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/developer-guide/video-gen-provider-plugin.md:323` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Local video and audio paths reach `generate()` as paths; upload them through `tools.fal_media_inputs.prepare_media_input(value, kind=..., managed=..., task_id=...)`, or `prepare_media_batch([(value, kind), ...], ...)` when one job mixes kinds (every input i…`
 
-- `apps/docs/content/en/developer-guide/worktree-ui-dev.md:167` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`apps/desktop/README.md`](https://github.com/NousResearch/blackex/blob/main/apps/desktop/README.md) — dev server, sandbox script, and packaging`
+- `apps/docs/content/en/developer-guide/worktree-ui-dev.md:167` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`apps/desktop/README.md`](https://github.com/ohackercego/blacktex/blob/main/apps/desktop/README.md) — dev server, sandbox script, and packaging`
 
 - `apps/docs/content/en/getting-started/installation.md:4` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `seo_title: "Install Blackex Agent: Official Guide \| Nous Research"`
 
-- `apps/docs/content/en/getting-started/installation.md:26` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[desktop build guide](https://github.com/NousResearch/blackex/blob/main/apps/desktop/BUILDING.md)).`
+- `apps/docs/content/en/getting-started/installation.md:26` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[desktop build guide](https://github.com/ohackercego/blacktex/blob/main/apps/desktop/BUILDING.md)).`
 
 - `apps/docs/content/en/getting-started/installation.md:188` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `:::tip[Fastest path: Nous Portal]`
 
@@ -4330,11 +4336,11 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/getting-started/nix-setup.md:982` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `inputs.blackex.url = "github:NousResearch/blackex";`
 
-- `apps/docs/content/en/getting-started/official-domains.md:12` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Nous Research operates `blackexagent.com`, plus `nousresearch.com` and its subdomains. The ones Blackex Agent uses:`
+- `apps/docs/content/en/getting-started/official-domains.md:12` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Nous Research operates `the previously assumed project web domain`, plus `nousresearch.com` and its subdomains. The ones Blackex Agent uses:`
 
-- `apps/docs/content/en/getting-started/official-domains.md:16` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `\| [blackexagent.com](https://blackexagent.com/) \| The Blackex website: documentation, Desktop downloads, and the `install.sh` / `install.ps1` installers. The docs moved here from `blackex.nousresearch.com` in December 2026 \|`
+- `apps/docs/content/en/getting-started/official-domains.md:16` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `\| [the previously assumed project web domain](https://github.com/ohackercego/blacktex) \| The Blackex website: documentation, Desktop downloads, and the `install.sh` / `install.ps1` installers. The docs moved here from `the previous docs host` in December 2026 \|`
 
-- `apps/docs/content/en/getting-started/official-domains.md:17` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `\| [blackex.nousresearch.com](https://blackex.nousresearch.com/) \| The previous address. Its website, documentation, and Desktop pages now redirect to `blackexagent.com`, and it still serves the `install.sh` / `install.ps1` installers \|`
+- `apps/docs/content/en/getting-started/official-domains.md:17` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `\| [previous project web address](https://github.com/ohackercego/blacktex) \| The previous address. Its website, documentation, and Desktop pages now redirect to `the previously assumed project web domain`, and it still serves the `install.sh` / `install.ps1` installers \|`
 
 - `apps/docs/content/en/getting-started/official-domains.md:18` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| `blackex-assets.nousresearch.com` \| Release artifacts: Desktop packages and updates, the Termux APT repository, installer mirrors \|`
 
@@ -4346,7 +4352,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/getting-started/official-domains.md:23` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Outside `nousresearch.com`:`
 
-- `apps/docs/content/en/getting-started/official-domains.md:25` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **GitHub:** the [NousResearch organization](https://github.com/NousResearch) and its [blackex repository](https://github.com/NousResearch/blackex) (source, releases, the Nix flake). Raw files from that repository are served from `raw.githubusercontent.com…`
+- `apps/docs/content/en/getting-started/official-domains.md:25` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **GitHub:** the [NousResearch organization](https://github.com/NousResearch) and its [blackex repository](https://github.com/ohackercego/blacktex) (source, releases, the Nix flake). Raw files from that repository are served from `raw.githubusercontent.com…`
 
 - `apps/docs/content/en/getting-started/official-domains.md:26` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Docker Hub:** the [`nousresearch/blackex`](https://hub.docker.com/r/nousresearch/blackex) image, published by the repository's release workflow; tags containing `-pr<N>-` are pull-request previews, not releases (see [Docker](../user-guide/docker.md)). O…`
 
@@ -4354,13 +4360,13 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/getting-started/official-domains.md:28` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Discord:** [discord.gg/NousResearch](https://discord.gg/NousResearch)`
 
-- `apps/docs/content/en/getting-started/official-domains.md:44` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The other supported routes also stay on official sources: Desktop packages download from the [Blackex website](https://blackexagent.com/), Termux uses the signed APT repository on `blackex-assets.nousresearch.com` (see the [Termux guide](./termux.md), not t…`
+- `apps/docs/content/en/getting-started/official-domains.md:44` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The other supported routes also stay on official sources: Desktop packages download from the [Blackex website](https://github.com/ohackercego/blacktex), Termux uses the signed APT repository on `blackex-assets.nousresearch.com` (see the [Termux guide](./termux.md), not t…`
 
-- `apps/docs/content/en/getting-started/official-domains.md:50` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `- **Any domain that is not `blackexagent.com`, `nousresearch.com`, or a subdomain of `nousresearch.com`** (apart from the accounts listed above), even when it contains "blackex" or "blackex" (`.icu`, `.org`, `.ai` and other variants), copies the branding, o…`
+- `apps/docs/content/en/getting-started/official-domains.md:50` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `- **Any domain that is not `the previously assumed project web domain`, `nousresearch.com`, or a subdomain of `nousresearch.com`** (apart from the accounts listed above), even when it contains "blackex" or "blackex" (`.icu`, `.org`, `.ai` and other variants), copies the branding, o…`
 
 - `apps/docs/content/en/getting-started/official-domains.md:51` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Cryptocurrency tokens.** There is **no Blackex Agent or Nous Research token**. Any account or site promoting one is a scam.`
 
-- `apps/docs/content/en/getting-started/official-domains.md:59` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `3. **Check the host name** against the rule above: if it is not `blackexagent.com`, `nousresearch.com`, or a subdomain of `nousresearch.com`, and not one of the accounts listed here, it isn't ours.`
+- `apps/docs/content/en/getting-started/official-domains.md:59` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `3. **Check the host name** against the rule above: if it is not `the previously assumed project web domain`, `nousresearch.com`, or a subdomain of `nousresearch.com`, and not one of the accounts listed here, it isn't ours.`
 
 - `apps/docs/content/en/getting-started/official-domains.md:60` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `4. Optionally flag it in the [Nous Research Discord](https://discord.gg/NousResearch) or an issue so others see it, but note that impersonation campaigns are external abuse: they're handled by platform reports, not code changes.`
 
@@ -4394,7 +4400,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/getting-started/termux.md:78` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `"deb [signed-by=$PREFIX/etc/apt/keyrings/blackex.asc] https://blackex-assets.nousresearch.com/releases/termux/canary blackex-canary main" \`
 
-- `apps/docs/content/en/getting-started/updating.md:628` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Compare against the latest release at the [GitHub releases page](https://github.com/NousResearch/blackex/releases).`
+- `apps/docs/content/en/getting-started/updating.md:628` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Compare against the latest release at the [GitHub releases page](https://github.com/ohackercego/blacktex/releases).`
 
 - `apps/docs/content/en/getting-started/updating.md:686` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Published Docker images bake a small read-only marker (`/etc/blackex/image-provenance.json`) that authoritatively identifies the filesystem as image-managed. `blackex update`, `blackex update --check`, and the dashboard's Update button all consult it before…`
 
@@ -4412,7 +4418,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/guides/automation-blueprints.md:122` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. Run: gh pr list --repo NousResearch/blackex --state merged --json number,title,files,mergedAt --limit 30`
 
-- `apps/docs/content/en/guides/cron-troubleshooting.md:227` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `3. Open an issue at [github.com/NousResearch/blackex](https://github.com/NousResearch/blackex) with:`
+- `apps/docs/content/en/guides/cron-troubleshooting.md:227` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `3. Open an issue at [github.com/NousResearch/blackex](https://github.com/ohackercego/blacktex) with:`
 
 - `apps/docs/content/en/guides/daily-briefing-bot.md:14` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `This recipe hits web search, summarization, and optional TTS — all bundled in a Portal subscription. The fastest setup is `blackex setup --portal`. See [Nous Portal](../integrations/nous-portal.md).`
 
@@ -4544,7 +4550,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/guides/run-hermes-with-nous-portal.md:224` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `blackex auth add nous`
 
-- `apps/docs/content/en/guides/run-hermes-with-nous-portal.md:238` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If a model is genuinely unavailable, [open an issue](https://github.com/NousResearch/blackex/issues) — most gaps are routing config we can update.`
+- `apps/docs/content/en/guides/run-hermes-with-nous-portal.md:238` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If a model is genuinely unavailable, [open an issue](https://github.com/ohackercego/blacktex/issues) — most gaps are routing config we can update.`
 
 - `apps/docs/content/en/guides/run-hermes-with-nous-portal.md:244` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- `model.provider` set to `openrouter`/`anthropic`/etc. instead of `nous``
 
@@ -4686,7 +4692,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/integrations/nous-portal.md:265` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Your Portal refresh token was invalidated (password change, manual revoke, or session expiry). Run `blackex auth add nous` and your next request will use the new credentials. Any quarantine on the old token clears automatically on successful re-login.`
 
-- `apps/docs/content/en/integrations/nous-portal.md:275` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If a model is genuinely missing, [open an issue](https://github.com/NousResearch/blackex/issues) — we surface the Portal's catalog to Blackex and gaps usually mean a routing config we can update.`
+- `apps/docs/content/en/integrations/nous-portal.md:275` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If a model is genuinely missing, [open an issue](https://github.com/ohackercego/blacktex/issues) — we surface the Portal's catalog to Blackex and gaps usually mean a routing config we can update.`
 
 - `apps/docs/content/en/integrations/nous-portal.md:279` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Check `blackex portal info` first — if it shows you're using a different provider (`Model: currently openrouter` instead of `using Nous as inference provider`), your local config has drifted. Run `blackex model`, pick Nous Portal, and the next request will …`
 
@@ -4862,7 +4868,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/reference/faq.md:24` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Nous Portal](../integrations/nous-portal.md)** — Nous Research's subscription gateway — 300+ models plus web/image/TTS/browser through one OAuth login (recommended for newcomers)`
 
-- `apps/docs/content/en/reference/faq.md:917` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. **Search existing issues:** [GitHub Issues](https://github.com/NousResearch/blackex/issues)`
+- `apps/docs/content/en/reference/faq.md:917` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. **Search existing issues:** [GitHub Issues](https://github.com/ohackercego/blacktex/issues)`
 
 - `apps/docs/content/en/reference/faq.md:918` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. **Ask the community:** [Nous Research Discord](https://discord.gg/nousresearch)`
 
@@ -4872,25 +4878,25 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/reference/model-catalog.md:9` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Blackex fetches curated model lists for **OpenRouter** and **Nous Portal** from a JSON manifest hosted alongside the docs site. This lets maintainers update picker lists without shipping a new `blackex` release.`
 
-- `apps/docs/content/en/reference/model-catalog.md:16` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `https://blackex.nousresearch.com/docs/api/model-catalog.json`
+- `apps/docs/content/en/reference/model-catalog.md:16` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `https://raw.githubusercontent.com/ohackercego/blacktex/main/apps/docs/public/api/model-catalog.json`
 
 - `apps/docs/content/en/reference/model-catalog.md:37` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `"nous": {`
 
 - `apps/docs/content/en/reference/model-catalog.md:53` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **`description`** — OpenRouter-only. Drives picker badge text (`"recommended"`, `"free"`, `"default"`, or empty). Nous Portal doesn't use this.`
 
-- `apps/docs/content/en/reference/model-catalog.md:81` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `url: https://blackex.nousresearch.com/docs/api/model-catalog.json`
+- `apps/docs/content/en/reference/model-catalog.md:81` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `url: https://raw.githubusercontent.com/ohackercego/blacktex/main/apps/docs/public/api/model-catalog.json`
 
 - `apps/docs/content/en/reference/model-catalog.md:121` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `# editing OPENROUTER_MODELS or _PROVIDER_MODELS["nous"] in blackex_cli/models.py).`
 
-- `apps/docs/content/en/reference/package-management.md:85` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[desktop build guide](https://github.com/NousResearch/blackex/blob/main/apps/desktop/BUILDING.md)`
+- `apps/docs/content/en/reference/package-management.md:85` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[desktop build guide](https://github.com/ohackercego/blacktex/blob/main/apps/desktop/BUILDING.md)`
 
 - `apps/docs/content/en/reference/package-management.md:333` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `git clone https://github.com/NousResearch/blackex.git`
 
-- `apps/docs/content/en/reference/package-management.md:530` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `requirements in the [desktop build guide](https://github.com/NousResearch/blackex/blob/main/apps/desktop/BUILDING.md).`
+- `apps/docs/content/en/reference/package-management.md:530` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `requirements in the [desktop build guide](https://github.com/ohackercego/blacktex/blob/main/apps/desktop/BUILDING.md).`
 
-- `apps/docs/content/en/reference/package-management.md:563` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[Dependency Pinning Policy](https://github.com/NousResearch/blackex/blob/main/pm/AGENTS.md#dependency-pinning-policy)`
+- `apps/docs/content/en/reference/package-management.md:563` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[Dependency Pinning Policy](https://github.com/ohackercego/blacktex/blob/main/pm/AGENTS.md#dependency-pinning-policy)`
 
-- `apps/docs/content/en/reference/package-management.md:709` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[Building the Desktop Installers](https://github.com/NousResearch/blackex/blob/main/apps/desktop/BUILDING.md).`
+- `apps/docs/content/en/reference/package-management.md:709` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[Building the Desktop Installers](https://github.com/ohackercego/blacktex/blob/main/apps/desktop/BUILDING.md).`
 
 - `apps/docs/content/en/reference/profile-commands.md:88` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| `--isolated-auth` \| Copy the logins (`auth.json`) once instead of sharing the default agent's. Single-use OAuth logins are left out of the copy and read from the default agent, unless the copy kept another credential for that provider (an API key, or fo…`
 
@@ -5784,7 +5790,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/docker.md:899` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `image: nousresearch/blackex:latest`
 
-- `apps/docs/content/en/user-guide/docker.md:926` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If a tool is likely to be useful to most Blackex Agent users, consider contributing it upstream rather than carrying it in a private derived image. Open an issue or pull request on the [blackex repository](https://github.com/NousResearch/blackex) describing…`
+- `apps/docs/content/en/user-guide/docker.md:926` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If a tool is likely to be useful to most Blackex Agent users, consider contributing it upstream rather than carrying it in a private derived image. Open an issue or pull request on the [blackex repository](https://github.com/ohackercego/blacktex) describing…`
 
 - `apps/docs/content/en/user-guide/docker.md:957` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `image: nousresearch/blackex:latest`
 
@@ -5804,11 +5810,11 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/egress/iron-proxy.md:154` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| OpenRouter, OpenAI, Groq, Together, DeepSeek, Mistral, xAI, Nous \| `*_API_KEY` \| `Authorization` header \|`
 
-- `apps/docs/content/en/user-guide/egress/network-isolation.md:19` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The Blackex [SECURITY.md](https://github.com/NousResearch/blackex/blob/main/SECURITY.md) §2 defines the trust model. The`
+- `apps/docs/content/en/user-guide/egress/network-isolation.md:19` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The Blackex [SECURITY.md](https://github.com/ohackercego/blacktex/blob/main/SECURITY.md) §2 defines the trust model. The`
 
-- `apps/docs/content/en/user-guide/egress/network-isolation.md:198` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [SECURITY.md](https://github.com/NousResearch/blackex/blob/main/SECURITY.md) — Blackex trust model and vulnerability reporting`
+- `apps/docs/content/en/user-guide/egress/network-isolation.md:198` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [SECURITY.md](https://github.com/ohackercego/blacktex/blob/main/SECURITY.md) — Blackex trust model and vulnerability reporting`
 
-- `apps/docs/content/en/user-guide/egress/network-isolation.md:201` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [docker-compose.yml](https://github.com/NousResearch/blackex/blob/main/docker-compose.yml) — default compose configuration`
+- `apps/docs/content/en/user-guide/egress/network-isolation.md:201` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [docker-compose.yml](https://github.com/ohackercego/blacktex/blob/main/docker-compose.yml) — default compose configuration`
 
 - `apps/docs/content/en/user-guide/features/api-server.md:14` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Blackex itself needs a configured provider and tool backends for the API server to be useful. A [Nous Portal](./tool-gateway.mdx) subscription handles both — 300+ models plus web/image/TTS/browser via the Tool Gateway. Run `blackex setup --portal` once befo…`
 
@@ -5858,9 +5864,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/features/codex-app-server-runtime.md:102` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The kanban tools are gated by `BLACKEX_KANBAN_TASK` env var the dispatcher sets — that var is propagated to the codex subprocess (codex inherits env) and from there to the spawned `blackex-tools` MCP server subprocess. So the tools see the right task id and…`
 
-- `apps/docs/content/en/user-guide/features/codex-app-server-runtime.md:477` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If you find a bug, [open an issue](https://github.com/NousResearch/blackex/issues) with the output of `blackex logs --since 5m`. Mention `codex-runtime` in the title so it's easy to triage.`
+- `apps/docs/content/en/user-guide/features/codex-app-server-runtime.md:477` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If you find a bug, [open an issue](https://github.com/ohackercego/blacktex/issues) with the output of `blackex logs --since 5m`. Mention `codex-runtime` in the title so it's easy to triage.`
 
-- `apps/docs/content/en/user-guide/features/codex-app-server-runtime.md:524` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `For implementation details, see [PR #24182](https://github.com/NousResearch/blackex/pull/24182) and the [Codex app-server protocol README](https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md).`
+- `apps/docs/content/en/user-guide/features/codex-app-server-runtime.md:524` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `For implementation details, see [PR #24182](https://github.com/ohackercego/blacktex/pull/24182) and the [Codex app-server protocol README](https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md).`
 
 - `apps/docs/content/en/user-guide/features/computer-use.md:91` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `For a control that appears asynchronously in the same window, use`
 
@@ -5892,7 +5898,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/features/cron.md:1542` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `synchronous execution automatically.`
 
-- `apps/docs/content/en/user-guide/features/cron.md:1671` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Credit: this recipe set was prompted by @iankar8's exploration in [#2654](https://github.com/NousResearch/blackex/pull/2654), which proposed adding sql/file/command triggers as a parallel mechanism. The `script` + `wakeAgent` gate already covers all three c…`
+- `apps/docs/content/en/user-guide/features/cron.md:1671` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Credit: this recipe set was prompted by @iankar8's exploration in [#2654](https://github.com/ohackercego/blacktex/pull/2654), which proposed adding sql/file/command triggers as a parallel mechanism. The `script` + `wakeAgent` gate already covers all three c…`
 
 - `apps/docs/content/en/user-guide/features/curator.md:15` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Tracks [issue #7816](https://github.com/NousResearch/blackex/issues/7816).`
 
@@ -5982,11 +5988,11 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/features/kanban-worker-lanes.md:10` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If you're writing the worker code itself — the agent that runs *inside* a lane — the kanban lifecycle and reference details are injected into the worker's system prompt automatically (the `KANBAN_GUIDANCE` block in [`agent/prompt_builder.py`](https://github…`
 
-- `apps/docs/content/en/user-guide/features/kanban-worker-lanes.md:125` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The historical issue for this is [#19931](https://github.com/NousResearch/blackex/issues/19931) and the closed-not-merged Codex-specific PR [#19924](https://github.com/NousResearch/blackex/pull/19924) — those describe the original architecture proposal but …`
+- `apps/docs/content/en/user-guide/features/kanban-worker-lanes.md:125` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The historical issue for this is [#19931](https://github.com/NousResearch/blackex/issues/19931) and the closed-not-merged Codex-specific PR [#19924](https://github.com/ohackercego/blacktex/pull/19924) — those describe the original architecture proposal but …`
 
-- `apps/docs/content/en/user-guide/features/kanban-worker-lanes.md:144` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`KANBAN_GUIDANCE`](https://github.com/NousResearch/blackex/blob/main/agent/prompt_builder.py) — the worker + orchestrator lifecycle injected into every kanban worker's system prompt.`
+- `apps/docs/content/en/user-guide/features/kanban-worker-lanes.md:144` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`KANBAN_GUIDANCE`](https://github.com/ohackercego/blacktex/blob/main/agent/prompt_builder.py) — the worker + orchestrator lifecycle injected into every kanban worker's system prompt.`
 
-- `apps/docs/content/en/user-guide/features/kanban.md:1264` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`agent-merge-conflict-arbiter` optional skill](https://github.com/NousResearch/blackex/blob/main/optional-skills/autonomous-ai-agents/agent-merge-conflict-arbiter/SKILL.md)`
+- `apps/docs/content/en/user-guide/features/kanban.md:1264` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`agent-merge-conflict-arbiter` optional skill](https://github.com/ohackercego/blacktex/blob/main/optional-skills/autonomous-ai-agents/agent-merge-conflict-arbiter/SKILL.md)`
 
 - `apps/docs/content/en/user-guide/features/lsp.md:71` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `(a document pull or a synchronous diagnostics request). The default`
 
@@ -6016,13 +6022,13 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/features/pets.md:122` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Resolution order prefers Nous Portal → OpenAI → OpenRouter.`
 
-- `apps/docs/content/en/user-guide/features/plugin-catalog.md:36` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`plugin-catalog/`](https://github.com/NousResearch/blackex/tree/main/plugin-catalog)`
+- `apps/docs/content/en/user-guide/features/plugin-catalog.md:36` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`plugin-catalog/`](https://github.com/ohackercego/blacktex/tree/main/plugin-catalog)`
 
 - `apps/docs/content/en/user-guide/features/plugin-catalog.md:46` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| `tier` \| `official` (maintained by NousResearch), `verified` (verified by the Nous team to come from the reputable company whose product it integrates), or `community`. Only Nous maintainers set `official` or `verified` \|`
 
-- `apps/docs/content/en/user-guide/features/plugin-catalog.md:230` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `(`https://blackex.nousresearch.com/docs/api/plugin-catalog.json`).`
+- `apps/docs/content/en/user-guide/features/plugin-catalog.md:230` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `(`https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api`).`
 
-- `apps/docs/content/en/user-guide/features/plugin-catalog.md:263` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[plugin-catalog README](https://github.com/NousResearch/blackex/tree/main/plugin-catalog).`
+- `apps/docs/content/en/user-guide/features/plugin-catalog.md:263` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[plugin-catalog README](https://github.com/ohackercego/blacktex/tree/main/plugin-catalog).`
 
 - `apps/docs/content/en/user-guide/features/plugins.md:314` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | ``present` may be synchronous or async. Blackex runs it on a bounded worker and`
 
@@ -6286,7 +6292,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/features/web-dashboard.md:25` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `For remote sign-in on new setups, use [Webapp Authentication](./webapp-auth.md) (`blackex webapp register`). If you also want Nous Portal to wire up the model and tool gateway, see [Nous Portal](../../integrations/nous-portal.md).`
 
-- `apps/docs/content/en/user-guide/features/web-dashboard.md:100` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `a **separate container**. See [SECURITY.md](https://github.com/NousResearch/blackex/blob/main/SECURITY.md) §2.2.`
+- `apps/docs/content/en/user-guide/features/web-dashboard.md:100` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `a **separate container**. See [SECURITY.md](https://github.com/ohackercego/blacktex/blob/main/SECURITY.md) §2.2.`
 
 - `apps/docs/content/en/user-guide/features/web-dashboard.md:258` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `On an agent that Blackex Cloud runs (the Portal sets `BLACKEX_HOSTING=nous_cloud`) the default is `legacy`: the dashboard keeps running its own chats, as before, unless that agent's config sets `dashboard.sessions: gateway`.`
 
@@ -6346,7 +6352,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/features/webapp-auth.md:84` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `blackex auth add nous            # if not already logged into Nous Portal`
 
-- `apps/docs/content/en/user-guide/features/webapp-auth.md:102` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own Blackex with its own sign-in. This is the boundary [SECURITY.md](https://github.com/NousResearch/blackex/blob/main/SECURITY.md) §2.2 …`
+- `apps/docs/content/en/user-guide/features/webapp-auth.md:102` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own Blackex with its own sign-in. This is the boundary [SECURITY.md](https://github.com/ohackercego/blacktex/blob/main/SECURITY.md) §2.2 …`
 
 - `apps/docs/content/en/user-guide/features/webapp-auth.md:109` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Nous Portal (`nous`) \| One: the Nous account that registered this Webapp \|`
 
@@ -6414,7 +6420,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/import-from-other-agents.md:11` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The command comes from the official **`agent-importers` plugin** from the [plugin catalog](./features/plugins.md), maintained by Nous Research in [NousResearch/blackex-official-plugins](https://github.com/NousResearch/blackex-official-plugins/tree/main/agen…`
 
-- `apps/docs/content/en/user-guide/local-models.md:157` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`evals/local_inference_compare`](https://github.com/NousResearch/blackex/tree/main/evals/local_inference_compare).`
+- `apps/docs/content/en/user-guide/local-models.md:157` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`evals/local_inference_compare`](https://github.com/ohackercego/blacktex/tree/main/evals/local_inference_compare).`
 
 - `apps/docs/content/en/user-guide/managed-scope.md:156` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `provider: nous`
 
@@ -6456,7 +6462,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/messaging/relay.md:194` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `token. Re-login with `blackex auth add nous` (or `blackex setup`) and retry.`
 
-- `apps/docs/content/en/user-guide/messaging/slack.md:263` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`COMMAND_REGISTRY`](https://github.com/NousResearch/blackex/blob/main/blackex_cli/commands.py)`
+- `apps/docs/content/en/user-guide/messaging/slack.md:263` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`COMMAND_REGISTRY`](https://github.com/ohackercego/blacktex/blob/main/blackex_cli/commands.py)`
 
 - `apps/docs/content/en/user-guide/messaging/teams-meetings.md:40` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The pipeline ships as the official [`teams-pipeline`](https://github.com/NousResearch/blackex-official-plugins/tree/main/teams-pipeline) catalog plugin (opt-in, not installed by default). Install it first; it registers the `teams-pipeline` CLI and binds its…`
 
@@ -6552,7 +6558,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md:248` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Voice notes** — auto-downloaded as `.ogg`, transcribed via your configured STT provider (local faster-whisper, OpenAI/Nous, Groq, etc.), then handed to the agent as text.`
 
-- `apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md:316` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Message-template support (the workaround for outside-window sends) is not yet implemented in Blackex. If you need it, please [open an issue](https://github.com/NousResearch/blackex/issues) — it's planned but waiting on a clear demand signal.`
+- `apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md:316` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Message-template support (the workaround for outside-window sends) is not yet implemented in Blackex. If you need it, please [open an issue](https://github.com/ohackercego/blacktex/issues) — it's planned but waiting on a clear demand signal.`
 
 - `apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md:372` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Without a Nous Portal sign-in the default is Local Whisper, which installs faster-whisper on the first transcription; if that install is blocked (`security.allow_lazy_installs: false`), install it with `python -c "import pm; pm.sync_venv(['stt-whisper'], ex…`
 
@@ -6652,9 +6658,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/secrets/index.md:60` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The bundled set is deliberately closed (same policy as memory providers): Bitwarden and 1Password ship in-tree. Everything else — Infisical, Proton Pass, HashiCorp Vault, AWS Secrets Manager, OS keystores — belongs in plugin repos; share them in the Nous Re…`
 
-- `apps/docs/content/en/user-guide/security.md:668` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Set automatically in the [official Docker image](https://github.com/NousResearch/blackex) (`BLACKEX_WRITE_SAFE_ROOT=/opt/data`)`
+- `apps/docs/content/en/user-guide/security.md:668` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Set automatically in the [official Docker image](https://github.com/ohackercego/blacktex) (`BLACKEX_WRITE_SAFE_ROOT=/opt/data`)`
 
-- `apps/docs/content/en/user-guide/security.md:806` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[i10270]: https://github.com/NousResearch/blackex/issues/10270`
+- `apps/docs/content/en/user-guide/security.md:806` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[i10270]: https://github.com/ohackercego/blacktex/issues/10270`
 
 - `apps/docs/content/en/user-guide/security.md:845` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `docker_image: "nousresearch/blackex-sandbox:desktop"`
 
@@ -7006,97 +7012,97 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/skills/optional/creative/creative-anatomy.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Ryan (wheresryan22), ported to Blackex by Nous Research \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:51` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Or use presets: `edu-visual` → type + style + palette in one shot. See [style-presets.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/style-presets.md).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:51` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Or use presets: `edu-visual` → type + style + palette in one shot. See [style-presets.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/style-presets.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:66` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/styles.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/styles.md) for Core Styles, the full gallery, and Type × Style compatibility.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:66` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/styles.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/styles.md) for Core Styles, the full gallery, and Type × Style compatibility.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:119` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full procedures: [references/workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md#step-1-detect-reference-images).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:119` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full procedures: [references/workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md#step-1-detect-reference-images).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:132` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full procedures: [references/workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md#step-2-analyze).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:132` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full procedures: [references/workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md#step-2-analyze).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:148` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full procedures: [references/workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md#step-3-confirm-settings).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:148` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full procedures: [references/workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md#step-3-confirm-settings).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:162` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full template: [references/workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md#step-4-generate-outline).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:162` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full template: [references/workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md#step-4-generate-outline).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:170` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. Create a prompt file per [references/prompt-construction.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/prompt-construction.md).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:170` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. Create a prompt file per [references/prompt-construction.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/prompt-construction.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:189` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Insert `![description](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/{relative-path}/NN-{type}-{slug}.png)` after the corresponding paragraph. Alt text: concise description in the article's language.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:189` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Insert `![description](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/{relative-path}/NN-{type}-{slug}.png)` after the corresponding paragraph. Alt text: concise description in the article's language.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:211` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md) \| Detailed procedures \|`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:211` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/workflow.md) \| Detailed procedures \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:212` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/usage.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/usage.md) \| Invocation examples \|`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:212` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/usage.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/usage.md) \| Invocation examples \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:213` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/styles.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/styles.md) \| Style gallery + Palette gallery \|`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:213` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/styles.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/styles.md) \| Style gallery + Palette gallery \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:214` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/style-presets.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/style-presets.md) \| Preset shortcuts (type + style + palette) \|`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:214` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/style-presets.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/style-presets.md) \| Preset shortcuts (type + style + palette) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:215` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/prompt-construction.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/prompt-construction.md) \| Prompt templates \|`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md:215` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/prompt-construction.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-article-illustrator/references/prompt-construction.md) \| Prompt templates \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:92` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Details: [references/partial-workflows.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/partial-workflows.md)`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:92` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Details: [references/partial-workflows.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/partial-workflows.md)`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:110` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Compatibility matrix** and **content-signal → preset** table live in [references/auto-selection.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/auto-selection.md). Read it before recommending combina…`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:110` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Compatibility matrix** and **content-signal → preset** table live in [references/auto-selection.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/auto-selection.md). Read it before recommending combina…`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:188` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Use the `clarify` tool to confirm options. Put independent questions in one `questions` array (up to 5); ask separately any question whose options depend on an earlier answer. See [references/workflow.md](https://github.com/NousResearch/blackex/blob/main/op…`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:188` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Use the `clarify` tool to confirm options. Put independent questions in one `questions` array (up to 5); ask separately any question whose options depend on an earlier answer. See [references/workflow.md](https://github.com/ohackercego/blacktex/blob/main/op…`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:224` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full step-by-step workflow (analysis, storyboard, review gates, regeneration variants): [references/workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/workflow.md).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:224` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full step-by-step workflow (analysis, storyboard, review gates, regeneration variants): [references/workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/workflow.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:229` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [analysis-framework.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/analysis-framework.md) - Deep content analysis`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:229` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [analysis-framework.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/analysis-framework.md) - Deep content analysis`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:230` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [character-template.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/character-template.md) - Character definition format`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:230` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [character-template.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/character-template.md) - Character definition format`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:231` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [storyboard-template.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/storyboard-template.md) - Storyboard structure`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:231` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [storyboard-template.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/storyboard-template.md) - Storyboard structure`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:232` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [ohmsha-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/ohmsha-guide.md) - Ohmsha manga specifics`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:232` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [ohmsha-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/ohmsha-guide.md) - Ohmsha manga specifics`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:241` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/workflow.md) - Full workflow details`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:241` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/workflow.md) - Full workflow details`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:242` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [auto-selection.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/auto-selection.md) - Content signal analysis`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:242` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [auto-selection.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/auto-selection.md) - Content signal analysis`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:243` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [partial-workflows.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/baoyu-comic/references/partial-workflows.md) - Partial workflow options`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md:243` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [partial-workflows.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/baoyu-comic/references/partial-workflows.md) - Partial workflow options`
 
 - `apps/docs/content/en/user-guide/skills/optional/creative/creative-dream-loop.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Anshu Chimala (adapted by Nous Research) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:69` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full CLI reference: [references/cli.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/cli.md).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:69` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full CLI reference: [references/cli.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/cli.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:83` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/troubleshooting.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) if setup fails.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:83` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/troubleshooting.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) if setup fails.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:120` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/composition.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/composition.md) for the full data-attribute schema and composition rules.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:120` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/composition.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/composition.md) for the full data-attribute schema and composition rules.`
 
 - `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:129` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Build synchronously — no `async`/`await`, `setTimeout`, or Promises around timeline construction.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:131` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/gsap.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/gsap.md) for the core GSAP API (tweens, eases, stagger, timelines).`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:131` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/gsap.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/gsap.md) for the core GSAP API (tweens, eases, stagger, timelines).`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:167` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Use the 7-step capture-to-video workflow in [references/website-to-video.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md): capture → DESIGN.md → SCRIPT.md → storyboard → composition →…`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:167` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Use the 7-step capture-to-video workflow in [references/website-to-video.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md): capture → DESIGN.md → SCRIPT.md → storyboard → composition →…`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:180` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If unsure whether other tools use `chrome-headless-shell`, check first: `pgrep -af chrome-headless-shell`. Recover a wedged host (many idle workers spinning CPU) the same way — see [references/troubleshooting.md](https://github.com/NousResearch/blackex/blob…`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:180` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If unsure whether other tools use `chrome-headless-shell`, check first: `pgrep -af chrome-headless-shell`. Recover a wedged host (many idle workers spinning CPU) the same way — see [references/troubleshooting.md](https://github.com/ohackercego/blacktex/blob…`
 
 - `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:186` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **`HeadlessExperimental.beginFrame' wasn't found`** — Chromium 147+ removed this protocol. Ensure you're on `hyperframes@>=0.4.2` (auto-detects and falls back to screenshot mode). Escape hatch: `export PRODUCER_FORCE_SCREENSHOT=true`. See [hyperframes#294…`
 
 - `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:193` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Building timelines async** — the capture engine reads `window.__timelines` synchronously after page load. Never wrap timeline construction in `async`, `setTimeout`, or a Promise.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:217` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [composition.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/composition.md) — data attributes, timeline contract, non-negotiable rules, typography/asset rules`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:217` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [composition.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/composition.md) — data attributes, timeline contract, non-negotiable rules, typography/asset rules`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:218` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [cli.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/cli.md) — every CLI command (init, capture, lint, validate, inspect, preview, render, transcribe, tts, doctor, browser, info, upgrade, benchmark)`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:218` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [cli.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/cli.md) — every CLI command (init, capture, lint, validate, inspect, preview, render, transcribe, tts, doctor, browser, info, upgrade, benchmark)`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:219` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [gsap.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/gsap.md) — GSAP core API for HyperFrames (tweens, eases, stagger, timelines, matchMedia)`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:219` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [gsap.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/gsap.md) — GSAP core API for HyperFrames (tweens, eases, stagger, timelines, matchMedia)`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:220` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [features.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/features.md) — captions, TTS, audio-reactive, marker highlighting, transitions (load on demand)`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:220` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [features.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/features.md) — captions, TTS, audio-reactive, marker highlighting, transitions (load on demand)`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:221` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [website-to-video.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md) — 7-step capture-to-video workflow`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:221` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [website-to-video.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md) — 7-step capture-to-video workflow`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:222` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [troubleshooting.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) — OpenClaw fix, env vars, common render errors`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md:222` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [troubleshooting.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) — OpenClaw fix, env vars, common render errors`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:79` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/intake.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/intake.md)**.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:79` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/intake.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/intake.md)**.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:103` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/role-archetypes.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/role-archetypes.md)**.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:103` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/role-archetypes.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/role-archetypes.md)**.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:106` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/tool-matrix.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/tool-matrix.md)**.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:106` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/tool-matrix.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/tool-matrix.md)**.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:121` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `team-design JSON. See **[references/kanban-setup.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/kanban-setup.md)**`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:121` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `team-design JSON. See **[references/kanban-setup.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/kanban-setup.md)**`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:152` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `playbook, see **[references/monitoring.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/monitoring.md)**.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:152` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `playbook, see **[references/monitoring.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/monitoring.md)**.`
 
-- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:159` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `task graphs. See **[references/examples.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/examples.md)**.`
+- `apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:159` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `task graphs. See **[references/examples.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/examples.md)**.`
 
 - `apps/docs/content/en/user-guide/skills/optional/creative/creative-mono-color.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Yan Liu (adapted by Nous Research) \|`
 
@@ -7106,39 +7112,39 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/skills/optional/devops/devops-watchers.md:84` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `--name blackex-issues --repo NousResearch/blackex --scope issues`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:61` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `No API key yet? Use [signup.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/signup.md).`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:61` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `No API key yet? Use [signup.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/signup.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:77` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [signup.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/signup.md): self-signup and OTP verification.`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:77` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [signup.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/signup.md): self-signup and OTP verification.`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:78` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [core.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/core.md): inboxes, messages, threads, labels, attachments.`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:78` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [core.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/core.md): inboxes, messages, threads, labels, attachments.`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:79` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [webhooks.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/webhooks.md): events to a public HTTPS server.`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:79` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [webhooks.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/webhooks.md): events to a public HTTPS server.`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:80` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [websockets.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/websockets.md): events to a local agent process.`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:80` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [websockets.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/websockets.md): events to a local agent process.`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:81` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [mcp.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/mcp.md): MCP integration.`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:81` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [mcp.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/mcp.md): MCP integration.`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:86` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. If no API key is available, complete [signup.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/signup.md).`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:86` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. If no API key is available, complete [signup.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/signup.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:87` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `3. Use [core.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/core.md) for inbox, send, read, reply, forward,`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:87` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `3. Use [core.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/core.md) for inbox, send, read, reply, forward,`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:89` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `4. Add [webhooks.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/webhooks.md) or`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:89` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `4. Add [webhooks.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/webhooks.md) or`
 
-- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:90` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[websockets.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/email/agentmail/references/websockets.md) only when polling is not enough.`
+- `apps/docs/content/en/user-guide/skills/optional/email/email-agentmail.md:90` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[websockets.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/email/agentmail/references/websockets.md) only when polling is not enough.`
 
 - `apps/docs/content/en/user-guide/skills/optional/finance/finance-3-statement-model.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Anthropic (adapted by Nous Research) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/finance/finance-3-statement-model.md:197` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If the template specifically requires pulling data from SEC filings (10-K, 10-Q), see [references/sec-filings.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/finance/3-statement-model/references/sec-filings.md) for detailed extraction …`
+- `apps/docs/content/en/user-guide/skills/optional/finance/finance-3-statement-model.md:197` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If the template specifically requires pulling data from SEC filings (10-K, 10-Q), see [references/sec-filings.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/finance/3-statement-model/references/sec-filings.md) for detailed extraction …`
 
-- `apps/docs/content/en/user-guide/skills/optional/finance/finance-3-statement-model.md:330` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/formulas.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/finance/3-statement-model/references/formulas.md) for all formula details.`
+- `apps/docs/content/en/user-guide/skills/optional/finance/finance-3-statement-model.md:330` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/formulas.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/finance/3-statement-model/references/formulas.md) for all formula details.`
 
 - `apps/docs/content/en/user-guide/skills/optional/finance/finance-comps-analysis.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Anthropic (adapted by Nous Research) \|`
 
 - `apps/docs/content/en/user-guide/skills/optional/finance/finance-dcf-model.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Anthropic (adapted by Nous Research) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/finance/finance-dcf-model.md:1199` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**If you encounter errors or unreasonable results, read [TROUBLESHOOTING.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) for detailed debugging guidance.**`
+- `apps/docs/content/en/user-guide/skills/optional/finance/finance-dcf-model.md:1199` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**If you encounter errors or unreasonable results, read [TROUBLESHOOTING.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) for detailed debugging guidance.**`
 
-- `apps/docs/content/en/user-guide/skills/optional/finance/finance-dcf-model.md:1237` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- If `status` is `"errors_found"` → Check `error_summary` and read [TROUBLESHOOTING.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) for debugging guidance`
+- `apps/docs/content/en/user-guide/skills/optional/finance/finance-dcf-model.md:1237` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- If `status` is `"errors_found"` → Check `error_summary` and read [TROUBLESHOOTING.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) for debugging guidance`
 
 - `apps/docs/content/en/user-guide/skills/optional/finance/finance-excel-author.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Anthropic (adapted by Nous Research) \|`
 
@@ -7152,107 +7158,107 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/skills/optional/health/health-neuroskill-bci.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Blackex Agent + Nous Research \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/media/media-gif-search.md:106` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- GIF URLs can be used directly in markdown: `![alt](https://github.com/NousResearch/blackex/blob/main/optional-skills/media/gif-search/url)``
+- `apps/docs/content/en/user-guide/skills/optional/media/media-gif-search.md:106` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- GIF URLs can be used directly in markdown: `![alt](https://github.com/ohackercego/blacktex/blob/main/optional-skills/media/gif-search/url)``
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md:338` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Megatron integration**: See [references/megatron-integration.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/accelerate/references/megatron-integration.md) for tensor parallelism, pipeline parallelism, and sequence parallelism …`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md:338` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Megatron integration**: See [references/megatron-integration.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/accelerate/references/megatron-integration.md) for tensor parallelism, pipeline parallelism, and sequence parallelism …`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md:340` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Custom plugins**: See [references/custom-plugins.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/accelerate/references/custom-plugins.md) for creating custom distributed plugins and advanced configuration.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md:340` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Custom plugins**: See [references/custom-plugins.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/accelerate/references/custom-plugins.md) for creating custom distributed plugins and advanced configuration.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md:342` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Performance tuning**: See [references/performance.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/accelerate/references/performance.md) for profiling, memory optimization, and best practices.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md:342` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Performance tuning**: See [references/performance.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/accelerate/references/performance.md) for profiling, memory optimization, and best practices.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md:487` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Benchmark descriptions**: See [references/benchmark-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/benchmark-guide.md) for detailed description of all 60+ tasks, what they me…`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md:487` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Benchmark descriptions**: See [references/benchmark-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/benchmark-guide.md) for detailed description of all 60+ tasks, what they me…`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md:489` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Custom tasks**: See [references/custom-tasks.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/custom-tasks.md) for creating domain-specific evaluation tasks.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md:489` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Custom tasks**: See [references/custom-tasks.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/custom-tasks.md) for creating domain-specific evaluation tasks.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md:491` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**API evaluation**: See [references/api-evaluation.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/api-evaluation.md) for evaluating OpenAI, Anthropic, and other API models.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md:491` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**API evaluation**: See [references/api-evaluation.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/api-evaluation.md) for evaluating OpenAI, Anthropic, and other API models.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md:493` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Multi-GPU strategies**: See [references/distributed-eval.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/distributed-eval.md) for data parallel and tensor parallel evaluation.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md:493` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Multi-GPU strategies**: See [references/distributed-eval.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/distributed-eval.md) for data parallel and tensor parallel evaluation.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md:369` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Integration with HuggingFace Transformers**: See [references/transformers-integration.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/flash-attention/references/transformers-integration.md) for enabling Flash Attention in BERT,…`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md:369` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Integration with HuggingFace Transformers**: See [references/transformers-integration.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/flash-attention/references/transformers-integration.md) for enabling Flash Attention in BERT,…`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md:371` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Performance benchmarks**: See [references/benchmarks.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/flash-attention/references/benchmarks.md) for detailed speed and memory comparisons across GPUs and sequence lengths.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md:371` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Performance benchmarks**: See [references/benchmarks.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/flash-attention/references/benchmarks.md) for detailed speed and memory comparisons across GPUs and sequence lengths.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:251` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[hub-discovery.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/llama-cpp/references/hub-discovery.md)** - URL-only Hugging Face workflows, search patterns, GGUF extraction, and command reconstruction`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:251` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[hub-discovery.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/llama-cpp/references/hub-discovery.md)** - URL-only Hugging Face workflows, search patterns, GGUF extraction, and command reconstruction`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:252` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[advanced-usage.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/llama-cpp/references/advanced-usage.md)** — speculative decoding, batched inference, grammar-constrained generation, LoRA, multi-GPU, custom builds, be…`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:252` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[advanced-usage.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/llama-cpp/references/advanced-usage.md)** — speculative decoding, batched inference, grammar-constrained generation, LoRA, multi-GPU, custom builds, be…`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:253` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[quantization.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/llama-cpp/references/quantization.md)** — quant quality tradeoffs, when to use Q4/Q5/Q6/IQ, model size scaling, imatrix`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:253` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[quantization.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/llama-cpp/references/quantization.md)** — quant quality tradeoffs, when to use Q4/Q5/Q6/IQ, model size scaling, imatrix`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:254` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[server.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/llama-cpp/references/server.md)** — direct-from-Hub server launch, OpenAI API endpoints, Docker deployment, NGINX load balancing, monitoring`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:254` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[server.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/llama-cpp/references/server.md)** — direct-from-Hub server launch, OpenAI API endpoints, Docker deployment, NGINX load balancing, monitoring`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:255` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[optimization.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/llama-cpp/references/optimization.md)** — CPU threading, BLAS, GPU offload heuristics, batch tuning, benchmarks`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:255` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[optimization.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/llama-cpp/references/optimization.md)** — CPU threading, BLAS, GPU offload heuristics, batch tuning, benchmarks`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:256` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[troubleshooting.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/llama-cpp/references/troubleshooting.md)** — install/convert/quantize/inference/server issues, Apple Silicon, debugging`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md:256` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[troubleshooting.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/llama-cpp/references/troubleshooting.md)** — install/convert/quantize/inference/server issues, Apple Silicon, debugging`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md:366` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Server deployment patterns**: See [references/server-deployment.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/server-deployment.md) for Docker, Kubernetes, and load balancing configurati…`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md:366` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Server deployment patterns**: See [references/server-deployment.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/server-deployment.md) for Docker, Kubernetes, and load balancing configurati…`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md:368` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Performance optimization**: See [references/optimization.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/optimization.md) for PagedAttention tuning, continuous batching details, and benchm…`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md:368` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Performance optimization**: See [references/optimization.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/optimization.md) for PagedAttention tuning, continuous batching details, and benchm…`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md:370` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Quantization guide**: See [references/quantization.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/quantization.md) for AWQ/GPTQ/FP8 setup, model preparation, and accuracy comparisons.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md:370` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Quantization guide**: See [references/quantization.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/quantization.md) for AWQ/GPTQ/FP8 setup, model preparation, and accuracy comparisons.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md:372` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Troubleshooting**: See [references/troubleshooting.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/troubleshooting.md) for detailed error messages, debugging steps, and performance diagnos…`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md:372` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Troubleshooting**: See [references/troubleshooting.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/troubleshooting.md) for detailed error messages, debugging steps, and performance diagnos…`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md:559` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Advanced Usage](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/lambda-labs/references/advanced-usage.md)** - Multi-node training, API automation`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md:559` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Advanced Usage](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/lambda-labs/references/advanced-usage.md)** - Multi-node training, API automation`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md:560` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Troubleshooting](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/lambda-labs/references/troubleshooting.md)** - Common issues and solutions`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md:560` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Troubleshooting](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/lambda-labs/references/troubleshooting.md)** - Common issues and solutions`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md:360` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Advanced Usage](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/modal/references/advanced-usage.md)** - Multi-GPU, distributed training, cost optimization`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md:360` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Advanced Usage](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/modal/references/advanced-usage.md)** - Multi-GPU, distributed training, cost optimization`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md:361` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Troubleshooting](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/modal/references/troubleshooting.md)** - Common issues and solutions`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md:361` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Troubleshooting](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/modal/references/troubleshooting.md)** - Common issues and solutions`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:95` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `sam = sam_model_registry["vit_h"](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/models/segment-anything-model/checkpoint="sam_vit_h_4b8939.pth")`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:95` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `sam = sam_model_registry["vit_h"](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/models/segment-anything-model/checkpoint="sam_vit_h_4b8939.pth")`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:481` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `sam = sam_model_registry["vit_b"](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/models/segment-anything-model/checkpoint="sam_vit_b_01ec64.pth")`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:481` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `sam = sam_model_registry["vit_b"](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/models/segment-anything-model/checkpoint="sam_vit_b_01ec64.pth")`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:516` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Advanced Usage](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/models/segment-anything-model/references/advanced-usage.md)** - Batching, fine-tuning, integration`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:516` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Advanced Usage](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/models/segment-anything-model/references/advanced-usage.md)** - Batching, fine-tuning, integration`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:517` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Troubleshooting](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/models/segment-anything-model/references/troubleshooting.md)** - Common issues and solutions`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:517` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Troubleshooting](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/models/segment-anything-model/references/troubleshooting.md)** - Common issues and solutions`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-nemo-curator.md:407` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Filtering Guide](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/nemo-curator/references/filtering.md)** - 30+ quality filters, heuristics`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-nemo-curator.md:407` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Filtering Guide](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/nemo-curator/references/filtering.md)** - 30+ quality filters, heuristics`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-nemo-curator.md:408` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Deduplication Guide](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/nemo-curator/references/deduplication.md)** - Exact, fuzzy, semantic methods`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-nemo-curator.md:408` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Deduplication Guide](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/nemo-curator/references/deduplication.md)** - Exact, fuzzy, semantic methods`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md:443` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Advanced Usage](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/peft/references/advanced-usage.md)** - DoRA, LoftQ, rank stabilization, custom modules`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md:443` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Advanced Usage](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/peft/references/advanced-usage.md)** - DoRA, LoftQ, rank stabilization, custom modules`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md:444` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Troubleshooting](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/peft/references/troubleshooting.md)** - Common errors, debugging, optimization`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md:444` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Troubleshooting](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/peft/references/troubleshooting.md)** - Common errors, debugging, optimization`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:337` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Callbacks**: See [references/callbacks.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/pytorch-lightning/references/callbacks.md) for EarlyStopping, ModelCheckpoint, custom callbacks, and callback hooks.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:337` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Callbacks**: See [references/callbacks.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/pytorch-lightning/references/callbacks.md) for EarlyStopping, ModelCheckpoint, custom callbacks, and callback hooks.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:339` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Distributed strategies**: See [references/distributed.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/pytorch-lightning/references/distributed.md) for DDP, FSDP, DeepSpeed ZeRO integration, multi-node setup.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:339` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Distributed strategies**: See [references/distributed.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/pytorch-lightning/references/distributed.md) for DDP, FSDP, DeepSpeed ZeRO integration, multi-node setup.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:341` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Hyperparameter tuning**: See [references/hyperparameter-tuning.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/pytorch-lightning/references/hyperparameter-tuning.md) for integration with Optuna, Ray Tune, and WandB sweeps.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:341` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Hyperparameter tuning**: See [references/hyperparameter-tuning.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/pytorch-lightning/references/hyperparameter-tuning.md) for integration with Optuna, Ray Tune, and WandB sweeps.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md:404` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/README.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/saelens/references/README.md) \| Overview and quick start guide \|`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md:404` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/README.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/saelens/references/README.md) \| Overview and quick start guide \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md:405` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/api.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/saelens/references/api.md) \| Complete API reference for SAE, TrainingSAE, configurations \|`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md:405` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/api.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/saelens/references/api.md) \| Complete API reference for SAE, TrainingSAE, configurations \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md:406` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/tutorials.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/saelens/references/tutorials.md) \| Step-by-step tutorials for training, analysis, steering \|`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md:406` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/tutorials.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/saelens/references/tutorials.md) \| Step-by-step tutorials for training, analysis, steering \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md:211` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Loss functions**: See [references/loss-functions.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/simpo/references/loss-functions.md) for sigmoid vs hinge loss, mathematical formulations, and when to use each.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md:211` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Loss functions**: See [references/loss-functions.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/simpo/references/loss-functions.md) for sigmoid vs hinge loss, mathematical formulations, and when to use each.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md:213` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Hyperparameter tuning**: See [references/hyperparameters.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/simpo/references/hyperparameters.md) for beta, gamma, learning rate selection guide, and model-size-specific recommendations.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md:213` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Hyperparameter tuning**: See [references/hyperparameters.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/simpo/references/hyperparameters.md) for beta, gamma, learning rate selection guide, and model-size-specific recommendations.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md:215` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Dataset preparation**: See [references/datasets.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/simpo/references/datasets.md) for preference data formats, quality filtering, and custom dataset creation.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md:215` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Dataset preparation**: See [references/datasets.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/simpo/references/datasets.md) for preference data formats, quality filtering, and custom dataset creation.`
 
 - `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-slime.md:191` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `## Workflow 2: Asynchronous Training`
 
 - `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-slime.md:197` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- High GPU idle time in synchronous mode`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:201` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Optimization Guide](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/tensorrt-llm/references/optimization.md)** - Quantization, batching, KV cache tuning`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:201` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Optimization Guide](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/tensorrt-llm/references/optimization.md)** - Quantization, batching, KV cache tuning`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:202` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Multi-GPU Setup](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/tensorrt-llm/references/multi-gpu.md)** - Tensor/pipeline parallelism, multi-node`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:202` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Multi-GPU Setup](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/tensorrt-llm/references/multi-gpu.md)** - Tensor/pipeline parallelism, multi-node`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:203` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Serving Guide](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/tensorrt-llm/references/serving.md)** - Production deployment, monitoring, autoscaling`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:203` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[Serving Guide](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/tensorrt-llm/references/serving.md)** - Production deployment, monitoring, autoscaling`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md:391` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**FSDP2 configuration**: See [references/fsdp.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md) for detailed FSDP2 vs FSDP1 comparison and ZeRO equivalents.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md:391` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**FSDP2 configuration**: See [references/fsdp.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md) for detailed FSDP2 vs FSDP1 comparison and ZeRO equivalents.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md:393` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Float8 training**: See [references/float8.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/torchtitan/references/float8.md) for tensorwise vs rowwise scaling recipes.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md:393` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Float8 training**: See [references/float8.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/torchtitan/references/float8.md) for tensorwise vs rowwise scaling recipes.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md:395` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Checkpointing**: See [references/checkpoint.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/torchtitan/references/checkpoint.md) for HuggingFace conversion and async checkpointing.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md:395` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Checkpointing**: See [references/checkpoint.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/torchtitan/references/checkpoint.md) for HuggingFace conversion and async checkpointing.`
 
-- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md:397` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Adding custom models**: See [references/custom-models.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md) for TrainSpec protocol.`
+- `apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md:397` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Adding custom models**: See [references/custom-models.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md) for TrainSpec protocol.`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:58` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- If `box` is missing, ask for any terminal approval required to install `@box/cli` under the current Blackex home at `tools/box-cli`; then verify it with the shell-appropriate command in [CLI guide](https://github.com/NousResearch/blackex/blob/main/optiona…`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:58` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- If `box` is missing, ask for any terminal approval required to install `@box/cli` under the current Blackex home at `tools/box-cli`; then verify it with the shell-appropriate command in [CLI guide](https://github.com/ohackercego/blacktex/blob/main/optiona…`
 
 - `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:59` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Before OAuth, ask: **“Is Blackex running on the same computer as the browser you will use to authorize Box, or on a remote host such as a VPS, container, or cloud VM?”** Use normal `box login` only for the same-computer path. Use `box login --code` only f…`
 
@@ -7260,27 +7266,27 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:67` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If this succeeds, record the actor and continue. Do not ask about authentication again. Treat `folders:items 0` only as a listing of the actor's root; it is not proof that a shared file, folder, or Hub is inaccessible. For a known file or folder, verify its…`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:68` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. If authentication is absent, ask to connect a Box account with OAuth, then ask whether Blackex and the authorization browser run on the same computer or on separate hosts. Read [OAuth setup](https://github.com/NousResearch/blackex/blob/main/optional-skil…`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:68` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. If authentication is absent, ask to connect a Box account with OAuth, then ask whether Blackex and the authorization browser run on the same computer or on separate hosts. Read [OAuth setup](https://github.com/ohackercego/blacktex/blob/main/optional-skil…`
 
 - `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:75` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `When the Box CLI lacks a dedicated subcommand, use `box request` for the matching REST endpoint and continue the ordinary operation. Do not ask the user to choose merely because the implementation uses REST; it is the same Box task and preserves the configu…`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:83` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| CLI conventions, environments, JSON, or REST escape hatch \| [CLI guide](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/cli-guide.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:83` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| CLI conventions, environments, JSON, or REST escape hatch \| [CLI guide](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/cli-guide.md) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:84` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Files, folders, versions, links, or collaborations \| [Content workflows](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/content-workflows.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:84` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Files, folders, versions, links, or collaborations \| [Content workflows](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/content-workflows.md) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:85` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Search, metadata, Box AI, or AI units \| [Search and AI](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/search-and-ai.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:85` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Search, metadata, Box AI, or AI units \| [Search and AI](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/search-and-ai.md) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:86` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Curated large-scale Q&A or a reusable knowledge base \| [Box Hubs](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/hubs.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:86` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Curated large-scale Q&A or a reusable knowledge base \| [Box Hubs](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/hubs.md) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:87` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Many files or a resumable batch \| [Bulk operations](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/bulk-operations.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:87` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Many files or a resumable batch \| [Bulk operations](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/bulk-operations.md) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:88` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Application code or a Box SDK \| [SDK development](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/sdk-development.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:88` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Application code or a Box SDK \| [SDK development](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/sdk-development.md) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:89` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Webhooks or Events API \| [Webhooks and events](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/webhooks-and-events.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:89` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Webhooks or Events API \| [Webhooks and events](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/webhooks-and-events.md) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:90` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| CLI unavailable or a missing CLI operation \| [REST API fallback](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/rest-api.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:90` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| CLI unavailable or a missing CLI operation \| [REST API fallback](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/rest-api.md) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:91` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Auth, permissions, rate limits, or API errors \| [Troubleshooting](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/box/references/troubleshooting.md) \|`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:91` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Auth, permissions, rate limits, or API errors \| [Troubleshooting](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/box/references/troubleshooting.md) \|`
 
 - `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-box.md:104` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `For Q&A over more than 25 files or a reusable curated knowledge base, prefer Box AI for Hubs. Discover an existing accessible Hub first; only create or populate one after the user approves the shared-resource change. If no Hub is available and the user does…`
 
@@ -7292,125 +7298,125 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-google-workspace.md:36` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Signed in to Nous Portal? The hosted Gmail, Google Calendar, Drive, Docs, Sheets, Slides and Tasks connectors cover the same ground with no Google Cloud project or OAuth client to set up (`manage_connections`). Use this skill when you want your own OAuth cl…`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:45` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [catalog-mcp.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/shop/references/catalog-mcp.md) — direct catalog MCP calls + manual token exchange`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:45` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [catalog-mcp.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/shop/references/catalog-mcp.md) — direct catalog MCP calls + manual token exchange`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:46` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [direct-api.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/shop/references/direct-api.md) — auth, checkout, and orders API details`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:46` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [direct-api.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/shop/references/direct-api.md) — auth, checkout, and orders API details`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:47` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [safety.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/shop/references/safety.md) — safety, security, and prompt-injection rules`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:47` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [safety.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/shop/references/safety.md) — safety, security, and prompt-injection rules`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:48` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [legal.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/shop/references/legal.md) — personal-use limits and prohibited commercial uses`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:48` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [legal.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/shop/references/legal.md) — personal-use limits and prohibited commercial uses`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:132` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Manual token exchange, only when the CLI cannot be installed: [catalog-mcp.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/shop/references/catalog-mcp.md).`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:132` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Manual token exchange, only when the CLI cannot be installed: [catalog-mcp.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/shop/references/catalog-mcp.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:196` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- `budget_available: false` — present `continue_url` as a [Finish in Shop](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/shop/url) link (format nicely; don't print the raw URL) AND (IMPORTANT) immediately after, offer a spen…`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:196` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- `budget_available: false` — present `continue_url` as a [Finish in Shop](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/shop/url) link (format nicely; don't print the raw URL) AND (IMPORTANT) immediately after, offer a spen…`
 
-- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:238` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Personal use only.** Limits and prohibited commercial uses: [legal.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/productivity/shop/references/legal.md). Full safety/security reference: [safety.md](https://github.com/NousResearch/…`
+- `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md:238` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Personal use only.** Limits and prohibited commercial uses: [legal.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/productivity/shop/references/legal.md). Full safety/security reference: [safety.md](https://github.com/NousResearch/…`
 
 - `apps/docs/content/en/user-guide/skills/optional/productivity/productivity-telephony.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Nous Research \|`
 
 - `apps/docs/content/en/user-guide/skills/optional/research/research-parallel-cli.md:221` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `### Synchronous`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:360` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/citation-workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/citation-workflow.md) for complete API documentation and the full `CitationManager` class.`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:360` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/citation-workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/citation-workflow.md) for complete API documentation and the full `CitationManager` class.`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:442` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/experiment-patterns.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/experiment-patterns.md) for complete design patterns, cron monitoring, and error recovery.`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:442` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/experiment-patterns.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/experiment-patterns.md) for complete design patterns, cron monitoring, and error recovery.`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:481` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/human-evaluation.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/human-evaluation.md) for complete guide including statistical tests for human eval data, crowdsourcing quality …`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:481` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/human-evaluation.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/human-evaluation.md) for complete guide including statistical tests for human eval data, crowdsourcing quality …`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:611` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/experiment-patterns.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/experiment-patterns.md) for complete implementations of McNemar's test, bootstrapped CIs, and Cohen's h.`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:611` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/experiment-patterns.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/experiment-patterns.md) for complete implementations of McNemar's test, bootstrapped CIs, and Cohen's h.`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:791` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/autoreason-methodology.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/autoreason-methodology.md) for complete prompts, Borda scoring details, model selection guide, scope cons…`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:791` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/autoreason-methodology.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/autoreason-methodology.md) for complete prompts, Borda scoring details, model selection guide, scope cons…`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:869` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Few-shot calibration**: If available, include 1-2 real published reviews from the target venue as examples. This dramatically improves score calibration. See [references/reviewer-guidelines.md](https://github.com/NousResearch/blackex/blob/main/optional-sk…`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:869` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Few-shot calibration**: If available, include 1-2 real published reviews from the target venue as examples. This dramatically improves score calibration. See [references/reviewer-guidelines.md](https://github.com/ohackercego/blacktex/blob/main/optional-sk…`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:970` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/checklists.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/checklists.md) for:`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:970` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/checklists.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/checklists.md) for:`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1330` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The main pipeline above targets empirical ML papers. Other paper types require different structures and evidence standards. See [references/paper-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/ref…`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1330` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `The main pipeline above targets empirical ML papers. Other paper types require different structures and evidence standards. See [references/paper-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/ref…`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1590` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/reviewer-guidelines.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/reviewer-guidelines.md) for detailed guidelines, common concerns, and rebuttal strategies.`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1590` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/reviewer-guidelines.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/reviewer-guidelines.md) for detailed guidelines, common concerns, and rebuttal strategies.`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1606` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Human eval criticized as weak \| See Step 2.5 and [references/human-evaluation.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/human-evaluation.md). Report agreement metrics, annotator deta…`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1606` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Human eval criticized as weak \| See Step 2.5 and [references/human-evaluation.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/human-evaluation.md). Report agreement metrics, annotator deta…`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1608` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Theory paper lacks intuition \| Add proof sketches with plain-language explanations before formal proofs. See [references/paper-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/paper-t…`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1608` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Theory paper lacks intuition \| Add proof sketches with plain-language explanations before formal proofs. See [references/paper-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/paper-t…`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1617` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/writing-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/writing-guide.md) \| Gopen & Swan 7 principles, Perez micro-tips, Lipton word choice, Steinhardt precision, figure …`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1617` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/writing-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/writing-guide.md) \| Gopen & Swan 7 principles, Perez micro-tips, Lipton word choice, Steinhardt precision, figure …`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1618` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/citation-workflow.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/citation-workflow.md) \| Citation APIs, Python code, CitationManager class, BibTeX management \|`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1618` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/citation-workflow.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/citation-workflow.md) \| Citation APIs, Python code, CitationManager class, BibTeX management \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1619` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/checklists.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/checklists.md) \| NeurIPS 16-item, ICML, ICLR, ACL requirements, universal pre-submission checklist \|`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1619` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/checklists.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/checklists.md) \| NeurIPS 16-item, ICML, ICLR, ACL requirements, universal pre-submission checklist \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1620` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/reviewer-guidelines.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/reviewer-guidelines.md) \| Evaluation criteria, scoring, common concerns, rebuttal template \|`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1620` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/reviewer-guidelines.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/reviewer-guidelines.md) \| Evaluation criteria, scoring, common concerns, rebuttal template \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1621` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/sources.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/sources.md) \| Complete bibliography of all writing guides, conference guidelines, APIs \|`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1621` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/sources.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/sources.md) \| Complete bibliography of all writing guides, conference guidelines, APIs \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1622` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/experiment-patterns.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/experiment-patterns.md) \| Experiment design patterns, evaluation protocols, monitoring, error recovery \|`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1622` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/experiment-patterns.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/experiment-patterns.md) \| Experiment design patterns, evaluation protocols, monitoring, error recovery \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1623` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/autoreason-methodology.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/autoreason-methodology.md) \| Autoreason loop, strategy selection, model guide, prompts, scope constraints…`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1623` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/autoreason-methodology.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/autoreason-methodology.md) \| Autoreason loop, strategy selection, model guide, prompts, scope constraints…`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1624` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/human-evaluation.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/human-evaluation.md) \| Human evaluation design, annotation guidelines, agreement metrics, crowdsourcing QC, IRB…`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1624` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/human-evaluation.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/human-evaluation.md) \| Human evaluation design, annotation guidelines, agreement metrics, crowdsourcing QC, IRB…`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1625` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/paper-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/references/paper-types.md) \| Theory papers (proof writing, theorem structure), survey papers, benchmark papers, position papers \|`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1625` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/paper-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/references/paper-types.md) \| Theory papers (proof writing, theorem structure), survey papers, benchmark papers, position papers \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1631` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [templates/README.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/research/research-paper-writing/templates/README.md) for compilation instructions.`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md:1631` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [templates/README.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/research/research-paper-writing/templates/README.md) for compilation instructions.`
 
-- `apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md:112` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | ``python3 scripts/feed.py read https://github.com/NousResearch/blackex/releases.atom`
+- `apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md:112` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | ``python3 scripts/feed.py read https://github.com/ohackercego/blacktex/releases.atom`
 
 - `apps/docs/content/en/user-guide/skills/optional/security/security-godmode.md:352` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Blackex (Nous) \| No jailbreak needed \| Already uncensored — use directly \|`
 
 - `apps/docs/content/en/user-guide/skills/optional/security/security-godmode.md:417` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `5. **Blackex models don't need jailbreaking** — nousresearch/blackex-3-* and blackex-4-* are already uncensored. Use them directly for the fastest path.`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:107` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [evidence-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) for IOC taxonomy.`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:107` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [evidence-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) for IOC taxonomy.`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:153` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [recovery-techniques.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md) for accessing force-pushed commits.`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:153` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [recovery-techniques.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md) for accessing force-pushed commits.`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:193` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [evidence-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) for GH event types.`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:193` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [evidence-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) for GH event types.`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:230` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [github-archive-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) for CDX API parameters.`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:230` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [github-archive-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) for CDX API parameters.`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:279` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [github-archive-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) for all 12 event types and query patterns.`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:279` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Reference**: See [github-archive-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) for all 12 event types and query patterns.`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:292` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Recover force-pushed commits using 3 methods (see [recovery-techniques.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md))`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:292` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Recover force-pushed commits using 3 methods (see [recovery-techniques.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md))`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:319` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Common hypothesis templates** (see [investigation-templates.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md)):`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:319` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Common hypothesis templates** (see [investigation-templates.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md)):`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:351` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Populate `investigation-report.md` using the template in [forensic-report.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md).`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:351` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Populate `investigation-report.md` using the template in [forensic-report.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:421` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [github-archive-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) — BigQuery queries, CDX API, 12 event types`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:421` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [github-archive-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) — BigQuery queries, CDX API, 12 event types`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:422` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [evidence-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) — IOC taxonomy, evidence source types, observation types`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:422` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [evidence-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) — IOC taxonomy, evidence source types, observation types`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:423` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [recovery-techniques.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md) — Recovering deleted commits, PRs, issues`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:423` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [recovery-techniques.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md) — Recovering deleted commits, PRs, issues`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:424` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [investigation-templates.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md) — Pre-built hypothesis templates per attack type`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:424` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [investigation-templates.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md) — Pre-built hypothesis templates per attack type`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:425` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [evidence-store.py](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/scripts/evidence-store.py) — CLI tool for managing the evidence JSON store`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:425` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [evidence-store.py](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/scripts/evidence-store.py) — CLI tool for managing the evidence JSON store`
 
-- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:426` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [forensic-report.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) — Structured report template`
+- `apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md:426` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [forensic-report.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) — Structured report template`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:156` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`path/to/main.py`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/<link>) — <what runs when you start it>`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:156` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`path/to/main.py`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/<link>) — <what runs when you start it>`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:157` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`path/to/cli.py`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/<link>) — <CLI surface>`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:157` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`path/to/cli.py`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/<link>) — <CLI surface>`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:163` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [architecture.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/architecture.md).`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:163` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [architecture.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/architecture.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:169` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [`<module>`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/modules/<module>.md) \| <one-line purpose> \|`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:169` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [`<module>`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/modules/<module>.md) \| <one-line purpose> \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:173` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [getting-started.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/getting-started.md).`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:173` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [getting-started.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/getting-started.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:188` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **<Component>** — <1-2 sentences>. See [`modules/<module>.md`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/modules/<module>.md).`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:188` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **<Component>** — <1-2 sentences>. See [`modules/<module>.md`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/modules/<module>.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:202` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. **<Step>** — [`<file>`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/<link>)`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:202` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. **<Step>** — [`<file>`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/<link>)`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:203` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. **<Step>** — [`<file>`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/<link>)`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:203` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. **<Step>** — [`<file>`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/<link>)`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:235` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`<module>/<file>`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/<link>) — <what it does>`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:235` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`<module>/<file>`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/<link>) — <what it does>`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:316` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. **User input** — [`cli.py:BlackexCLI.run_session`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/<link>)`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:316` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. **User input** — [`cli.py:BlackexCLI.run_session`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/<link>)`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:317` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. **Message dispatch** — [`run_agent.py:AIAgent.chat`](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/<link>)`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:317` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. **Message dispatch** — [`run_agent.py:AIAgent.chat`](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/<link>)`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:355` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Architecture: [architecture.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/architecture.md)`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:355` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Architecture: [architecture.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/architecture.md)`
 
-- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:356` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Module reference: [README.md#module-map](https://github.com/NousResearch/blackex/blob/main/optional-skills/software-development/code-wiki/README.md#module-map)`
+- `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md:356` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Module reference: [README.md#module-map](https://github.com/ohackercego/blacktex/blob/main/optional-skills/software-development/code-wiki/README.md#module-map)`
 
 - `apps/docs/content/en/user-guide/skills/optional/software-development/software-development-pr-lens.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Coldtea AI (adapted by Nous Research) \|`
 
@@ -7418,41 +7424,41 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-publish-site.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| Author \| Blackex Agent (Nous Research) \|`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:53` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `device twice in a row. Read [references/devices.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/devices.md).`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:53` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `device twice in a row. Read [references/devices.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/devices.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:55` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Clay/low-poly diorama is banned as a default. Read [references/worlds.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/worlds.md).`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:55` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Clay/low-poly diorama is banned as a default. Read [references/worlds.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/worlds.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:57` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `journey" (then see [references/worldflight.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/worldflight.md)).`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:57` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `journey" (then see [references/worldflight.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/worldflight.md)).`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:59` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `decide it deliberately. Read [references/uniqueness.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/uniqueness.md).`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:59` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `decide it deliberately. Read [references/uniqueness.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/uniqueness.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:73` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/feel.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/feel.md).`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:73` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `See [references/feel.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/feel.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:77` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[references/uniqueness.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/uniqueness.md) §5: brutalist,`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:77` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[references/uniqueness.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/uniqueness.md) §5: brutalist,`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:106` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[templates/FINGERPRINTS.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/templates/FINGERPRINTS.md), starts empty — the gate`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:106` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[templates/FINGERPRINTS.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/templates/FINGERPRINTS.md), starts empty — the gate`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:119` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `direction from [references/worlds.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/worlds.md). Then write the`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:119` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `direction from [references/worlds.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/worlds.md). Then write the`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:126` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full detail in [references/uniqueness.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/uniqueness.md).`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:126` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full detail in [references/uniqueness.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/uniqueness.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:138` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[references/feel.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/feel.md)). Then assign each beat a device in`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:138` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[references/feel.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/feel.md)). Then assign each beat a device in`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:148` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full pipeline, prompt scaffolds and model notes: [references/assets.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/assets.md).`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:148` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Full pipeline, prompt scaffolds and model notes: [references/assets.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/assets.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:159` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[scripts/kie.mjs](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/scripts/kie.mjs)): photoreal stills and camera-move clips.`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:159` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[scripts/kie.mjs](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/scripts/kie.mjs)): photoreal stills and camera-move clips.`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:179` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Start from [references/template.html](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/template.html). Device`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:179` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Start from [references/template.html](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/template.html). Device`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:180` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `patterns: [references/devices.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/devices.md). Spacing, type, depth,`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:180` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `patterns: [references/devices.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/devices.md). Spacing, type, depth,`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:181` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `colour: [references/taste.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/taste.md) — read it before writing`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:181` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `colour: [references/taste.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/taste.md) — read it before writing`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:197` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `the two you looked at. Full procedure: [references/verify.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/verify.md).`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:197` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `the two you looked at. Full procedure: [references/verify.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/verify.md).`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:211` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `anything. Run the feel check ([references/feel.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/feel.md) §6):`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:211` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `anything. Run the feel check ([references/feel.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/feel.md) §6):`
 
-- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:217` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[references/device-diag.html](https://github.com/NousResearch/blackex/blob/main/optional-skills/web-development/scrollcraft/references/device-diag.html) beside the site on`
+- `apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md:217` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[references/device-diag.html](https://github.com/ohackercego/blacktex/blob/main/optional-skills/web-development/scrollcraft/references/device-diag.html) beside the site on`
 
 - `apps/docs/content/en/user-guide/switching-to-source.md:47` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `git clone https://github.com/NousResearch/blackex.git`
 
@@ -7550,7 +7556,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/en/user-guide/tui.mdx:319` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `If the TUI fails to launch (no Node, missing bundle, TTY issue), Hermes prints a diagnostic and falls back — rather than leaving you stuck.`
 
-- `apps/docs/content/en/user-guide/windows-native.md:23` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `iex (irm https://raw.githubusercontent.com/NousResearch/blackex/main/scripts/install.ps1)`
+- `apps/docs/content/en/user-guide/windows-native.md:23` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `iex (irm https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.ps1)`
 
 - `apps/docs/content/en/user-guide/windows-native.md:117` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `On Windows, per-tool API key setup (Firecrawl, FAL, Browser Use, OpenAI TTS) is the highest-friction part of getting a useful agent. A [Nous Portal](./features/tool-gateway.mdx) subscription covers the model **and** all of those tools through one OAuth logi…`
 
@@ -7558,19 +7564,19 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/developer-guide/adding-providers.md:176` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- OAuth / auth-store 路径：Nous、OpenAI Codex`
 
-- `apps/docs/content/zh-Hans/developer-guide/browser-supervisor.md:14` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[PR #12550](https://github.com/NousResearch/blackex/pull/12550) 提出了一个无状态的 `browser_dialog` 包装器。该方案无法解决检测问题——它只是在 agent 已经（通过症状）知道对话框已打开时，提供了一个更简洁的 CDP 调用。已作为被取代方案关闭。`
+- `apps/docs/content/zh-Hans/developer-guide/browser-supervisor.md:14` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[PR #12550](https://github.com/ohackercego/blacktex/pull/12550) 提出了一个无状态的 `browser_dialog` 包装器。该方案无法解决检测问题——它只是在 agent 已经（通过症状）知道对话框已打开时，提供了一个更简洁的 CDP 调用。已作为被取代方案关闭。`
 
 - `apps/docs/content/zh-Hans/developer-guide/context-compression-and-caching.md:90` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `provider: auto           # Provider: "auto", "openrouter", "nous", "main", etc.`
 
 - `apps/docs/content/zh-Hans/developer-guide/contributing.md:97` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `图标从 `assets/nous-girl-*.svg` 和 `assets/backgrounds/` 生成。`
 
-- `apps/docs/content/zh-Hans/developer-guide/contributing.md:115` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **智能体安全路径**：不得硬编码 `~/.blackex` — 代码路径使用 `blackex_constants` 中的 `get_blackex_home()`，面向用户的消息使用 `display_blackex_home()`。完整规则参见 [AGENTS.md](https://github.com/NousResearch/blackex/blob/main/AGENTS.md#profiles-multi-instance-support)。`
+- `apps/docs/content/zh-Hans/developer-guide/contributing.md:115` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **智能体安全路径**：不得硬编码 `~/.blackex` — 代码路径使用 `blackex_constants` 中的 `get_blackex_home()`，面向用户的消息使用 `display_blackex_home()`。完整规则参见 [AGENTS.md](https://github.com/ohackercego/blacktex/blob/main/AGENTS.md#profiles-multi-instance-support)。`
 
-- `apps/docs/content/zh-Hans/developer-guide/contributing.md:234` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 使用 [GitHub Issues](https://github.com/NousResearch/blackex/issues)`
+- `apps/docs/content/zh-Hans/developer-guide/contributing.md:234` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 使用 [GitHub Issues](https://github.com/ohackercego/blacktex/issues)`
 
 - `apps/docs/content/zh-Hans/developer-guide/contributing.md:242` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Discord**：[discord.gg/NousResearch](https://discord.gg/NousResearch)`
 
-- `apps/docs/content/zh-Hans/developer-guide/contributing.md:248` | (d) licença/dependência/crédito — manter | `提交贡献即表示您同意您的贡献将以 [MIT 许可证](https://github.com/NousResearch/blackex/blob/main/LICENSE) 授权。`
+- `apps/docs/content/zh-Hans/developer-guide/contributing.md:248` | (d) licença/dependência/crédito — manter | `提交贡献即表示您同意您的贡献将以 [MIT 许可证](https://github.com/ohackercego/blacktex/blob/main/LICENSE) 授权。`
 
 - `apps/docs/content/zh-Hans/developer-guide/model-provider-plugin.md:268` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| `plugins/model-providers/nous/` \| 归因标签、"禁用时省略 reasoning" \|`
 
@@ -7582,9 +7588,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/developer-guide/plugin-llm-access.md:165` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[`plugin-llm-async-example`](https://github.com/NousResearch/blackex-example-plugins/tree/main/plugin-llm-async-example)。`
 
-- `apps/docs/content/zh-Hans/developer-guide/plugin-llm-access.md:395` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* 实现：[`agent/plugin_llm.py`](https://github.com/NousResearch/blackex/blob/main/agent/plugin_llm.py)`
+- `apps/docs/content/zh-Hans/developer-guide/plugin-llm-access.md:395` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* 实现：[`agent/plugin_llm.py`](https://github.com/ohackercego/blacktex/blob/main/agent/plugin_llm.py)`
 
-- `apps/docs/content/zh-Hans/developer-guide/plugin-llm-access.md:396` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* 测试：[`tests/agent/test_plugin_llm.py`](https://github.com/NousResearch/blackex/blob/main/tests/agent/test_plugin_llm.py)`
+- `apps/docs/content/zh-Hans/developer-guide/plugin-llm-access.md:396` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* 测试：[`tests/agent/test_plugin_llm.py`](https://github.com/ohackercego/blacktex/blob/main/tests/agent/test_plugin_llm.py)`
 
 - `apps/docs/content/zh-Hans/developer-guide/plugin-llm-access.md:398` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `* [`plugin-llm-example`](https://github.com/NousResearch/blackex-example-plugins/tree/main/plugin-llm-example) — 带图像输入的同步结构化提取`
 
@@ -7598,7 +7604,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/developer-guide/provider-runtime.md:47` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- Nous Portal`
 
-- `apps/docs/content/zh-Hans/getting-started/installation.md:27` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `原生 Windows 无需 WSL 即可运行 Blackex——CLI、gateway、TUI 和工具均可原生运行。（原生安装与 WSL2 安装可干净共存；唯一仅限 WSL2 的功能见下方功能说明。）遇到 bug 请[提交 issue](https://github.com/NousResearch/blackex/issues)。`
+- `apps/docs/content/zh-Hans/getting-started/installation.md:27` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `原生 Windows 无需 WSL 即可运行 Blackex——CLI、gateway、TUI 和工具均可原生运行。（原生安装与 WSL2 安装可干净共存；唯一仅限 WSL2 的功能见下方功能说明。）遇到 bug 请[提交 issue](https://github.com/ohackercego/blacktex/issues)。`
 
 - `apps/docs/content/zh-Hans/getting-started/installation.md:89` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `:::tip[最快路径：Nous Portal]`
 
@@ -7646,7 +7652,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/getting-started/termux.md:53` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `"deb [signed-by=$PREFIX/etc/apt/keyrings/blackex.asc] https://blackex-assets.nousresearch.com/releases/termux/canary blackex-canary main" \`
 
-- `apps/docs/content/zh-Hans/getting-started/updating.md:154` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `与 [GitHub releases 页面](https://github.com/NousResearch/blackex/releases) 上的最新版本进行比较。`
+- `apps/docs/content/zh-Hans/getting-started/updating.md:154` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `与 [GitHub releases 页面](https://github.com/ohackercego/blacktex/releases) 上的最新版本进行比较。`
 
 - `apps/docs/content/zh-Hans/guides/automate-with-cron.md:112` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `/cron add "every 6h" "Check the GitHub repository NousResearch/blackex for:`
 
@@ -7662,7 +7668,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/guides/automation-blueprints.md:122` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. Run: gh pr list --repo NousResearch/blackex --state merged --json number,title,files,mergedAt --limit 30`
 
-- `apps/docs/content/zh-Hans/guides/cron-troubleshooting.md:219` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `3. 在 [github.com/NousResearch/blackex](https://github.com/NousResearch/blackex) 提交 issue，并附上：`
+- `apps/docs/content/zh-Hans/guides/cron-troubleshooting.md:219` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `3. 在 [github.com/NousResearch/blackex](https://github.com/ohackercego/blacktex) 提交 issue，并附上：`
 
 - `apps/docs/content/zh-Hans/guides/github-pr-review-agent.md:72` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Run: gh pr list --repo NousResearch/blackex --state open --limit 3`
 
@@ -7734,7 +7740,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/guides/run-hermes-with-nous-portal.md:221` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `blackex auth add nous`
 
-- `apps/docs/content/zh-Hans/guides/run-hermes-with-nous-portal.md:235` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果某个模型确实不可用，请[提交 issue](https://github.com/NousResearch/blackex/issues)——大多数缺失是我们可以更新的路由配置问题。`
+- `apps/docs/content/zh-Hans/guides/run-hermes-with-nous-portal.md:235` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果某个模型确实不可用，请[提交 issue](https://github.com/ohackercego/blacktex/issues)——大多数缺失是我们可以更新的路由配置问题。`
 
 - `apps/docs/content/zh-Hans/guides/run-hermes-with-nous-portal.md:241` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- `model.provider` 设置为 `openrouter`/`anthropic`/等，而非 `nous``
 
@@ -7840,7 +7846,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/integrations/nous-portal.md:249` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `你的 Portal refresh token 已失效（修改密码、手动撤销或会话过期）。运行 `blackex auth add nous`，下一次请求将使用新凭证。旧令牌的隔离状态在成功重新登录后自动清除。`
 
-- `apps/docs/content/zh-Hans/integrations/nous-portal.md:259` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果某个模型确实缺失，请[提交 issue](https://github.com/NousResearch/blackex/issues)——我们将 Portal 目录同步至 Blackex，缺口通常意味着可以更新的路由配置。`
+- `apps/docs/content/zh-Hans/integrations/nous-portal.md:259` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果某个模型确实缺失，请[提交 issue](https://github.com/ohackercego/blacktex/issues)——我们将 Portal 目录同步至 Blackex，缺口通常意味着可以更新的路由配置。`
 
 - `apps/docs/content/zh-Hans/integrations/nous-portal.md:263` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `先检查 `blackex portal info`——如果显示你正在使用其他提供商（`Model: currently openrouter` 而非 `using Nous as inference provider`），说明本地配置已偏离。运行 `blackex model`，选择 Nous Portal，下一次请求将通过你的订阅路由。`
 
@@ -7934,7 +7940,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/reference/faq.md:23` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **Nous Portal** — Nous Research 自有推理端点`
 
-- `apps/docs/content/zh-Hans/reference/faq.md:859` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. **搜索现有 issue：** [GitHub Issues](https://github.com/NousResearch/blackex/issues)`
+- `apps/docs/content/zh-Hans/reference/faq.md:859` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. **搜索现有 issue：** [GitHub Issues](https://github.com/ohackercego/blacktex/issues)`
 
 - `apps/docs/content/zh-Hans/reference/faq.md:860` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `2. **向社区提问：** [Nous Research Discord](https://discord.gg/nousresearch)`
 
@@ -7942,13 +7948,13 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/reference/model-catalog.md:9` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Blackex 从托管于文档站点旁的 JSON 清单中获取 **OpenRouter** 和 **Nous Portal** 的精选模型列表。这样维护者无需发布新的 `blackex` 版本即可更新选择器列表。`
 
-- `apps/docs/content/zh-Hans/reference/model-catalog.md:16` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `https://blackex.nousresearch.com/docs/api/model-catalog.json`
+- `apps/docs/content/zh-Hans/reference/model-catalog.md:16` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `https://raw.githubusercontent.com/ohackercego/blacktex/main/apps/docs/public/api/model-catalog.json`
 
 - `apps/docs/content/zh-Hans/reference/model-catalog.md:36` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `"nous": {`
 
 - `apps/docs/content/zh-Hans/reference/model-catalog.md:51` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **`description`** — 仅限 OpenRouter。驱动选择器徽章文本（`"recommended"`、`"free"` 或空字符串）。Nous Portal 不使用此字段。`
 
-- `apps/docs/content/zh-Hans/reference/model-catalog.md:72` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `url: https://blackex.nousresearch.com/docs/api/model-catalog.json`
+- `apps/docs/content/zh-Hans/reference/model-catalog.md:72` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `url: https://raw.githubusercontent.com/ohackercego/blacktex/main/apps/docs/public/api/model-catalog.json`
 
 - `apps/docs/content/zh-Hans/reference/model-catalog.md:98` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `# OPENROUTER_MODELS 或 _PROVIDER_MODELS["nous"] 后保持清单同步）。`
 
@@ -8296,7 +8302,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/user-guide/docker.md:410` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `image: nousresearch/blackex:latest`
 
-- `apps/docs/content/zh-Hans/user-guide/docker.md:437` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果某个工具可能对大多数 Blackex Agent 用户有用，考虑将其贡献到上游，而不是在私有派生镜像中维护。在 [blackex 仓库](https://github.com/NousResearch/blackex)提交 issue 或 pull request，描述该工具及其使用场景。被纳入官方镜像的工具惠及所有用户，并避免了维护下游 fork 的开销。`
+- `apps/docs/content/zh-Hans/user-guide/docker.md:437` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果某个工具可能对大多数 Blackex Agent 用户有用，考虑将其贡献到上游，而不是在私有派生镜像中维护。在 [blackex 仓库](https://github.com/ohackercego/blacktex)提交 issue 或 pull request，描述该工具及其使用场景。被纳入官方镜像的工具惠及所有用户，并避免了维护下游 fork 的开销。`
 
 - `apps/docs/content/zh-Hans/user-guide/docker.md:468` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `image: nousresearch/blackex:latest`
 
@@ -8332,17 +8338,17 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/user-guide/features/codex-app-server-runtime.md:97` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `Kanban 工具通过分发器设置的 `BLACKEX_KANBAN_TASK` 环境变量进行访问控制——该变量会传播到 Codex 子进程（Codex 继承环境变量），再从那里传播到生成的 `blackex-tools` MCP server 子进程。因此工具能看到正确的任务 id 并正确进行访问控制。对于 Codex app-server worker，当 `BLACKEX_KANBAN_TASK` 存在时，Blackex 还会传入精细的 app-server 沙箱覆盖配置：保持 `workspace-wr…`
 
-- `apps/docs/content/zh-Hans/user-guide/features/codex-app-server-runtime.md:393` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果你发现 bug，请[提交 issue](https://github.com/NousResearch/blackex/issues)，附上 `blackex logs --since 5m` 的输出。在标题中注明 `codex-runtime` 以便于分类处理。`
+- `apps/docs/content/zh-Hans/user-guide/features/codex-app-server-runtime.md:393` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果你发现 bug，请[提交 issue](https://github.com/ohackercego/blacktex/issues)，附上 `blackex logs --since 5m` 的输出。在标题中注明 `codex-runtime` 以便于分类处理。`
 
-- `apps/docs/content/zh-Hans/user-guide/features/codex-app-server-runtime.md:440` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `有关实现细节，请参阅 [PR #24182](https://github.com/NousResearch/blackex/pull/24182) 和 [Codex app-server 协议 README](https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md)。`
+- `apps/docs/content/zh-Hans/user-guide/features/codex-app-server-runtime.md:440` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `有关实现细节，请参阅 [PR #24182](https://github.com/ohackercego/blacktex/pull/24182) 和 [Codex app-server 协议 README](https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/features/computer-use.md:157` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [通用技能：`macos-computer-use`](https://github.com/NousResearch/blackex/blob/main/skills/apple/macos-computer-use/SKILL.md)`
+- `apps/docs/content/zh-Hans/user-guide/features/computer-use.md:157` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [通用技能：`macos-computer-use`](https://github.com/ohackercego/blacktex/blob/main/skills/apple/macos-computer-use/SKILL.md)`
 
 - `apps/docs/content/zh-Hans/user-guide/features/credential-pools.md:91` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `对于同时支持 API 密钥和 OAuth 的提供商（Anthropic、Nous、Codex），添加流程会询问类型：`
 
 - `apps/docs/content/zh-Hans/user-guide/features/credential-pools.md:180` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| OAuth 令牌（auth.json） \| Codex device code、Nous device code \| 是 \|`
 
-- `apps/docs/content/zh-Hans/user-guide/features/cron.md:724` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `致谢：此方案集由 @iankar8 在 [#2654](https://github.com/NousResearch/blackex/pull/2654) 中的探索所启发，该 PR 提议将 sql/file/command 触发器作为并行机制添加。`script` + `wakeAgent` 门控已以零成本覆盖了所有三种情况，因此该工作以文档形式落地。`
+- `apps/docs/content/zh-Hans/user-guide/features/cron.md:724` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `致谢：此方案集由 @iankar8 在 [#2654](https://github.com/ohackercego/blacktex/pull/2654) 中的探索所启发，该 PR 提议将 sql/file/command 触发器作为并行机制添加。`script` + `wakeAgent` 门控已以零成本覆盖了所有三种情况，因此该工作以文档形式落地。`
 
 - `apps/docs/content/zh-Hans/user-guide/features/curator.md:15` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `跟踪 [issue #7816](https://github.com/NousResearch/blackex/issues/7816)。`
 
@@ -8388,17 +8394,17 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/user-guide/features/image-generation.md:149` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **需要 FAL 凭据**（直连 `FAL_KEY` 或 Nous 订阅网关）`
 
-- `apps/docs/content/zh-Hans/user-guide/features/kanban-worker-lanes.md:10` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果你编写的是 worker 代码本身——即运行在通道*内部*的 agent——kanban 生命周期与参考细节会自动注入到 worker 的系统提示中（[`agent/prompt_builder.py`](https://github.com/NousResearch/blackex/blob/main/agent/prompt_builder.py) 中的 `KANBAN_GUIDANCE` 块）。`
+- `apps/docs/content/zh-Hans/user-guide/features/kanban-worker-lanes.md:10` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果你编写的是 worker 代码本身——即运行在通道*内部*的 agent——kanban 生命周期与参考细节会自动注入到 worker 的系统提示中（[`agent/prompt_builder.py`](https://github.com/ohackercego/blacktex/blob/main/agent/prompt_builder.py) 中的 `KANBAN_GUIDANCE` 块）。`
 
-- `apps/docs/content/zh-Hans/user-guide/features/kanban-worker-lanes.md:100` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `相关历史 issue 为 [#19931](https://github.com/NousResearch/blackex/issues/19931)，以及已关闭未合并的 Codex 专项 PR [#19924](https://github.com/NousResearch/blackex/pull/19924)——这些描述了原始架构提案，但未落地运行器。`
+- `apps/docs/content/zh-Hans/user-guide/features/kanban-worker-lanes.md:100` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `相关历史 issue 为 [#19931](https://github.com/NousResearch/blackex/issues/19931)，以及已关闭未合并的 Codex 专项 PR [#19924](https://github.com/ohackercego/blacktex/pull/19924)——这些描述了原始架构提案，但未落地运行器。`
 
-- `apps/docs/content/zh-Hans/user-guide/features/kanban-worker-lanes.md:117` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`KANBAN_GUIDANCE`](https://github.com/NousResearch/blackex/blob/main/agent/prompt_builder.py) — 注入到每个 kanban worker 系统提示中的 worker + orchestrator 生命周期。`
+- `apps/docs/content/zh-Hans/user-guide/features/kanban-worker-lanes.md:117` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [`KANBAN_GUIDANCE`](https://github.com/ohackercego/blacktex/blob/main/agent/prompt_builder.py) — 注入到每个 kanban worker 系统提示中的 worker + orchestrator 生命周期。`
 
 - `apps/docs/content/zh-Hans/user-guide/features/kanban.md:716` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `在工程流水线（使用 worktree 的 P1/P2）中，两个 worker 的分支合并时可能发生冲突。不要让任一 worker 自行裁决 —— 发生冲突的 agent 缺乏对方的上下文，往往会覆盖对方的改动或放弃自己的改动。正确做法是：创建一张调解卡片，指派给**第三个中立智能体**，并把**两张**冲突卡片都链接为其父任务：父任务链接会把双方的完成摘要带入调解者的上下文，使其同时获得双方的 diff *和*双方的意图。内置的 [`agent-merge-conflict-arbiter` 技能](http…`
 
 - `apps/docs/content/zh-Hans/user-guide/features/mcp.md:531` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `它以前内置为 `blackex mcp serve`。配置了 `"args": ["mcp", "serve"]` 的 MCP 客户端需改为 `["mcp-serve"]`；工具名称和参数保持不变，`blackex mcp serve` 现在会提示新的写法和安装命令。工具列表、`--tools` 模式及其安全限制见[插件 README](https://github.com/NousResearch/blackex-official-plugins/tree/main/mcp-serve)。`
 
-- `apps/docs/content/zh-Hans/user-guide/features/memory-providers.md:380` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `完整配置参考参见[插件 README](https://github.com/NousResearch/blackex/blob/main/plugins/memory/hindsight/README.md)。`
+- `apps/docs/content/zh-Hans/user-guide/features/memory-providers.md:380` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `完整配置参考参见[插件 README](https://github.com/ohackercego/blacktex/blob/main/plugins/memory/hindsight/README.md)。`
 
 - `apps/docs/content/zh-Hans/user-guide/features/memory-providers.md:423` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `ByteRover 和 RetainDB 曾内置于 Blackex，现在作为 [Blackex Labs](https://github.com/NousResearch/blackex-labs-plugins) 插件从插件目录安装：由 Nous Research 构建，**不提供支持**，今后很可能不再维护，欢迎社区修复。已配置 `memory.provider: byterover` 或 `retaindb` 的智能体会自动安装该插件，并收到一次性提示。`
 
@@ -8536,13 +8542,13 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/user-guide/messaging/qqbot.md:8` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `[QQ Bot](https://q.qq.com) 网关平台（官方 QQ Bot API v2：私聊（C2C）、群组 @-提及、频道及直接消息、语音转写）已不再属于 Blackex 核心，而是作为 [NousResearch/blackex-official-plugins](https://github.com/NousResearch/blackex-official-plugins/tree/main/qqbot) 中的官方 `qqbot` 插件发布，由 Nous Research 维护，完整的配置指…`
 
-- `apps/docs/content/zh-Hans/user-guide/messaging/slack.md:219` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `底层实现：Blackex 附带一个生成的 Slack 应用 manifest（见第一步，方式 A），它将 [`COMMAND_REGISTRY`](https://github.com/NousResearch/blackex/blob/main/blackex_cli/commands.py) 中的每个命令声明为斜杠命令。在 Socket Mode 下，无论 manifest 的 `url` 字段如何，Slack 都会通过 WebSocket 路由命令事件。`
+- `apps/docs/content/zh-Hans/user-guide/messaging/slack.md:219` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `底层实现：Blackex 附带一个生成的 Slack 应用 manifest（见第一步，方式 A），它将 [`COMMAND_REGISTRY`](https://github.com/ohackercego/blacktex/blob/main/blackex_cli/commands.py) 中的每个命令声明为斜杠命令。在 Socket Mode 下，无论 manifest 的 `url` 字段如何，Slack 都会通过 WebSocket 路由命令事件。`
 
 - `apps/docs/content/zh-Hans/user-guide/messaging/teams-meetings.md:28` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `该流水线作为官方目录插件 [`teams-pipeline`](https://github.com/NousResearch/blackex-official-plugins/tree/main/teams-pipeline) 提供（需手动选择安装，默认不安装）。请先安装它；它会注册 `teams-pipeline` CLI，并将自身绑定到核心的 `msgraph_webhook` 适配器：`
 
 - `apps/docs/content/zh-Hans/user-guide/messaging/teams.md:173` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `安装官方目录插件 [`teams-pipeline`](https://github.com/NousResearch/blackex-official-plugins/tree/main/teams-pipeline) 后（`blackex plugins install teams-pipeline --enable`；参见 [Teams 会议](./teams-meetings.md)），此适配器同时负责会议摘要的出站投递——一个 Teams 集成面，而非两个。会议转录摘要生成后，写入器会将摘要发布到你…`
 
-- `apps/docs/content/zh-Hans/user-guide/messaging/telegram.md:210` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| `TELEGRAM_WEBHOOK_SECRET` \| **是**（设置 `TELEGRAM_WEBHOOK_URL` 时） \| Telegram 在每个 webhook 请求中回显的密钥 token，用于验证。gateway 在没有该密钥时拒绝启动——参见 [GHSA-3vpc-7q5r-276h](https://github.com/NousResearch/blackex/security/advisories/GHSA-3vpc-7q5r-276h)。使用 `openssl rand -h…`
+- `apps/docs/content/zh-Hans/user-guide/messaging/telegram.md:210` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| `TELEGRAM_WEBHOOK_SECRET` \| **是**（设置 `TELEGRAM_WEBHOOK_URL` 时） \| Telegram 在每个 webhook 请求中回显的密钥 token，用于验证。gateway 在没有该密钥时拒绝启动——参见 [GHSA-3vpc-7q5r-276h](https://github.com/ohackercego/blacktex/security/advisories/GHSA-3vpc-7q5r-276h)。使用 `openssl rand -h…`
 
 - `apps/docs/content/zh-Hans/user-guide/messaging/webhooks.mdx:29` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `1. 通过 `hermes gateway setup` 或环境变量启用`
 
@@ -8756,57 +8762,57 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| 作者 \| Blackex Agent (Nous Research) \|`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:67` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `完整 CLI 参考：[references/cli.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/cli.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:67` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `完整 CLI 参考：[references/cli.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/cli.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:81` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `若设置失败，请参阅 [references/troubleshooting.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:81` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `若设置失败，请参阅 [references/troubleshooting.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:118` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `完整的 data 属性 schema 和合成规则见 [references/composition.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/composition.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:118` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `完整的 data 属性 schema 和合成规则见 [references/composition.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/composition.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:129` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `核心 GSAP API（tween、ease、stagger、timeline）见 [references/gsap.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/gsap.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:129` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `核心 GSAP API（tween、ease、stagger、timeline）见 [references/gsap.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/gsap.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:165` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `使用 [references/website-to-video.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md) 中的 7 步捕获转视频工作流：捕获 → DESIGN.md → SCRIPT.md → 分镜 → 合成 → 渲染 → 交付。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:165` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `使用 [references/website-to-video.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md) 中的 7 步捕获转视频工作流：捕获 → DESIGN.md → SCRIPT.md → 分镜 → 合成 → 渲染 → 交付。`
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:169` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **`HeadlessExperimental.beginFrame' wasn't found`** — Chromium 147+ 移除了此协议。确保使用 `hyperframes@>=0.4.2`（自动检测并回退到截图模式）。应急方案：`export PRODUCER_FORCE_SCREENSHOT=true`。参见 [hyperframes#294](https://github.com/heygen-com/hyperframes/issues/294) 和 [references/troub…`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:200` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [composition.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/composition.md) — data 属性、时间轴契约、不可违反的规则、排版/资源规则`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:200` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [composition.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/composition.md) — data 属性、时间轴契约、不可违反的规则、排版/资源规则`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:201` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [cli.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/cli.md) — 所有 CLI 命令（init、capture、lint、validate、inspect、preview、render、transcribe、tts、doctor、browser、info、upgrade、benchmark）`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:201` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [cli.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/cli.md) — 所有 CLI 命令（init、capture、lint、validate、inspect、preview、render、transcribe、tts、doctor、browser、info、upgrade、benchmark）`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:202` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [gsap.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/gsap.md) — HyperFrames 的 GSAP 核心 API（tween、ease、stagger、timeline、matchMedia）`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:202` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [gsap.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/gsap.md) — HyperFrames 的 GSAP 核心 API（tween、ease、stagger、timeline、matchMedia）`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:203` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [features.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/features.md) — 字幕、TTS、音频响应、标记高亮、转场（按需加载）`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:203` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [features.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/features.md) — 字幕、TTS、音频响应、标记高亮、转场（按需加载）`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:204` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [website-to-video.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md) — 7 步捕获转视频工作流`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:204` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [website-to-video.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md) — 7 步捕获转视频工作流`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:205` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [troubleshooting.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) — OpenClaw 修复、环境变量、常见渲染错误`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-hyperframes.md:205` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [troubleshooting.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) — OpenClaw 修复、环境变量、常见渲染错误`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:70` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/intake.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/intake.md)**。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:70` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/intake.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/intake.md)**。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:90` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/role-archetypes.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/role-archetypes.md)**。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:90` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/role-archetypes.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/role-archetypes.md)**。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:93` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/tool-matrix.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/tool-matrix.md)**。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:93` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**[references/tool-matrix.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/tool-matrix.md)**。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:107` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `使用 `scripts/bootstrap_pipeline.py` 从简报 + 团队设计 JSON 生成 setup.sh。安装脚本结构、profile 配置模式和关键的"共享工作区"规则，参见 **[references/kanban-setup.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/kanban-setup.md…`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:107` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `使用 `scripts/bootstrap_pipeline.py` 从简报 + 团队设计 JSON 生成 setup.sh。安装脚本结构、profile 配置模式和关键的"共享工作区"规则，参见 **[references/kanban-setup.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/kanban-setup.md…`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:131` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `诊断模式、介入方案和"任务卡住"处理手册，参见 **[references/monitoring.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/monitoring.md)**。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:131` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `诊断模式、介入方案和"任务卡住"处理手册，参见 **[references/monitoring.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/monitoring.md)**。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:135` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `六个涵盖截然不同视频风格的具体流水线——叙事短片、产品/营销视频、MV、数学/算法解说、ASCII 视频、实时装置——展示相同工作流程如何产生截然不同的团队和任务图。参见 **[references/examples.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/examples.md)**。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md:135` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `六个涵盖截然不同视频风格的具体流水线——叙事短片、产品/营销视频、MV、数学/算法解说、ASCII 视频、实时装置——展示相同工作流程如何产生截然不同的团队和任务图。参见 **[references/examples.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/creative/kanban-video-orchestrator/references/examples.md)**。`
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/devops/devops-watchers.md:84` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `--name blackex-issues --repo NousResearch/blackex --scope issues`
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-3-statement-model.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| 作者 \| Anthropic（由 Nous Research 改编） \|`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-3-statement-model.md:197` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果模板明确需要从 SEC 申报文件（10-K、10-Q）中提取数据，请参阅 [references/sec-filings.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/finance/3-statement-model/references/sec-filings.md) 获取详细提取指引。仅在使用上市公司监管申报文件数据填写模板时才需要此参考文档。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-3-statement-model.md:197` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `如果模板明确需要从 SEC 申报文件（10-K、10-Q）中提取数据，请参阅 [references/sec-filings.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/finance/3-statement-model/references/sec-filings.md) 获取详细提取指引。仅在使用上市公司监管申报文件数据填写模板时才需要此参考文档。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-3-statement-model.md:330` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `所有公式详情见 [references/formulas.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/finance/3-statement-model/references/formulas.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-3-statement-model.md:330` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `所有公式详情见 [references/formulas.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/finance/3-statement-model/references/formulas.md)。`
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-comps-analysis.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| 作者 \| Anthropic（由 Nous Research 改编） \|`
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-dcf-model.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| 作者 \| Anthropic（由 Nous Research 改编） \|`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-dcf-model.md:1199` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**如果遇到错误或不合理的结果，请阅读 [TROUBLESHOOTING.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) 获取详细的调试指导。**`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-dcf-model.md:1199` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**如果遇到错误或不合理的结果，请阅读 [TROUBLESHOOTING.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) 获取详细的调试指导。**`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-dcf-model.md:1237` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 如果 `status` 为 `"errors_found"` → 检查 `error_summary` 并阅读 [TROUBLESHOOTING.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) 获取调试指导`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-dcf-model.md:1237` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 如果 `status` 为 `"errors_found"` → 检查 `error_summary` 并阅读 [TROUBLESHOOTING.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) 获取调试指导`
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/finance/finance-excel-author.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| 作者 \| Anthropic（由 Nous Research 改编） \|`
 
@@ -8818,101 +8824,101 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/health/health-neuroskill-bci.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| 作者 \| Blackex Agent + Nous Research \|`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-accelerate.md:322` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Megatron 集成**：张量并行、流水线并行和序列并行的配置，请参阅 [references/megatron-integration.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/accelerate/references/megatron-integration.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-accelerate.md:322` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Megatron 集成**：张量并行、流水线并行和序列并行的配置，请参阅 [references/megatron-integration.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/accelerate/references/megatron-integration.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-accelerate.md:324` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**自定义插件**：创建自定义分布式插件及高级配置，请参阅 [references/custom-plugins.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/accelerate/references/custom-plugins.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-accelerate.md:324` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**自定义插件**：创建自定义分布式插件及高级配置，请参阅 [references/custom-plugins.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/accelerate/references/custom-plugins.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-accelerate.md:326` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**性能调优**：性能分析、内存优化及最佳实践，请参阅 [references/performance.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/accelerate/references/performance.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-accelerate.md:326` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**性能调优**：性能分析、内存优化及最佳实践，请参阅 [references/performance.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/accelerate/references/performance.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-flash-attention.md:362` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**与 HuggingFace Transformers 集成**：参见 [references/transformers-integration.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/flash-attention/references/transformers-integration.md)，了解如何在 BERT、GPT、Llama 模型中启用 Flash Attention。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-flash-attention.md:362` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**与 HuggingFace Transformers 集成**：参见 [references/transformers-integration.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/flash-attention/references/transformers-integration.md)，了解如何在 BERT、GPT、Llama 模型中启用 Flash Attention。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-flash-attention.md:364` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**性能基准测试**：参见 [references/benchmarks.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/flash-attention/references/benchmarks.md)，查看跨 GPU 和序列长度的详细速度与内存对比。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-flash-attention.md:364` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**性能基准测试**：参见 [references/benchmarks.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/flash-attention/references/benchmarks.md)，查看跨 GPU 和序列长度的详细速度与内存对比。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-lambda-labs.md:559` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[高级用法](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/lambda-labs/references/advanced-usage.md)** — 多节点训练、API 自动化`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-lambda-labs.md:559` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[高级用法](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/lambda-labs/references/advanced-usage.md)** — 多节点训练、API 自动化`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-lambda-labs.md:560` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[故障排查](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/lambda-labs/references/troubleshooting.md)** — 常见问题及解决方案`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-lambda-labs.md:560` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[故障排查](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/lambda-labs/references/troubleshooting.md)** — 常见问题及解决方案`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-modal.md:354` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[高级用法](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/modal/references/advanced-usage.md)** - 多 GPU、分布式训练、成本优化`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-modal.md:354` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[高级用法](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/modal/references/advanced-usage.md)** - 多 GPU、分布式训练、成本优化`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-modal.md:355` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[故障排查](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/modal/references/troubleshooting.md)** - 常见问题与解决方案`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-modal.md:355` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[故障排查](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/modal/references/troubleshooting.md)** - 常见问题与解决方案`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:95` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `sam = sam_model_registry["vit_h"](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/models/segment-anything-model/checkpoint="sam_vit_h_4b8939.pth")`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:95` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `sam = sam_model_registry["vit_h"](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/models/segment-anything-model/checkpoint="sam_vit_h_4b8939.pth")`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:481` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `sam = sam_model_registry["vit_b"](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/models/segment-anything-model/checkpoint="sam_vit_b_01ec64.pth")`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:481` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `sam = sam_model_registry["vit_b"](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/models/segment-anything-model/checkpoint="sam_vit_b_01ec64.pth")`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:516` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[高级用法](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/models/segment-anything-model/references/advanced-usage.md)** - 批处理、微调、集成`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:516` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[高级用法](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/models/segment-anything-model/references/advanced-usage.md)** - 批处理、微调、集成`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:517` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[故障排查](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/models/segment-anything-model/references/troubleshooting.md)** - 常见问题与解决方案`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md:517` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[故障排查](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/models/segment-anything-model/references/troubleshooting.md)** - 常见问题与解决方案`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-nemo-curator.md:393` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[过滤指南](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/nemo-curator/references/filtering.md)** - 30+ 质量过滤器与启发式规则`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-nemo-curator.md:393` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[过滤指南](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/nemo-curator/references/filtering.md)** - 30+ 质量过滤器与启发式规则`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-nemo-curator.md:394` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[去重指南](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/nemo-curator/references/deduplication.md)** - 精确、模糊、语义去重方法`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-nemo-curator.md:394` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[去重指南](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/nemo-curator/references/deduplication.md)** - 精确、模糊、语义去重方法`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-peft.md:443` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[高级用法](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/peft/references/advanced-usage.md)** — DoRA、LoftQ、秩稳定化、自定义模块`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-peft.md:443` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[高级用法](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/peft/references/advanced-usage.md)** — DoRA、LoftQ、秩稳定化、自定义模块`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-peft.md:444` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[故障排查](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/peft/references/troubleshooting.md)** — 常见错误、调试、优化`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-peft.md:444` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[故障排查](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/peft/references/troubleshooting.md)** — 常见错误、调试、优化`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:337` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**回调**：参见 [references/callbacks.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/pytorch-lightning/references/callbacks.md)，了解 EarlyStopping、ModelCheckpoint、自定义回调及回调钩子（hook）。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:337` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**回调**：参见 [references/callbacks.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/pytorch-lightning/references/callbacks.md)，了解 EarlyStopping、ModelCheckpoint、自定义回调及回调钩子（hook）。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:339` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**分布式策略**：参见 [references/distributed.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/pytorch-lightning/references/distributed.md)，了解 DDP、FSDP、DeepSpeed ZeRO 集成及多节点配置。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:339` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**分布式策略**：参见 [references/distributed.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/pytorch-lightning/references/distributed.md)，了解 DDP、FSDP、DeepSpeed ZeRO 集成及多节点配置。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:341` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**超参数调优**：参见 [references/hyperparameter-tuning.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/pytorch-lightning/references/hyperparameter-tuning.md)，了解与 Optuna、Ray Tune 及 WandB sweeps 的集成。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md:341` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**超参数调优**：参见 [references/hyperparameter-tuning.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/pytorch-lightning/references/hyperparameter-tuning.md)，了解与 Optuna、Ray Tune 及 WandB sweeps 的集成。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-saelens.md:372` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/README.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/saelens/references/README.md) \| 概述与快速入门指南 \|`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-saelens.md:372` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/README.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/saelens/references/README.md) \| 概述与快速入门指南 \|`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-saelens.md:373` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/api.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/saelens/references/api.md) \| SAE、TrainingSAE、配置的完整 API 参考 \|`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-saelens.md:373` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/api.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/saelens/references/api.md) \| SAE、TrainingSAE、配置的完整 API 参考 \|`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-saelens.md:374` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/tutorials.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/saelens/references/tutorials.md) \| 训练、分析、引导的分步教程 \|`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-saelens.md:374` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| [references/tutorials.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/saelens/references/tutorials.md) \| 训练、分析、引导的分步教程 \|`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-simpo.md:211` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**损失函数**：参见 [references/loss-functions.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/simpo/references/loss-functions.md)，了解 sigmoid 与 hinge 损失、数学公式及各自适用场景。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-simpo.md:211` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**损失函数**：参见 [references/loss-functions.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/simpo/references/loss-functions.md)，了解 sigmoid 与 hinge 损失、数学公式及各自适用场景。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-simpo.md:213` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**超参数调优**：参见 [references/hyperparameters.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/simpo/references/hyperparameters.md)，了解 beta、gamma、学习率选择指南及针对不同模型规模的建议。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-simpo.md:213` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**超参数调优**：参见 [references/hyperparameters.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/simpo/references/hyperparameters.md)，了解 beta、gamma、学习率选择指南及针对不同模型规模的建议。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-simpo.md:215` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**数据集准备**：参见 [references/datasets.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/simpo/references/datasets.md)，了解偏好数据格式、质量过滤及自定义数据集创建方法。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-simpo.md:215` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**数据集准备**：参见 [references/datasets.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/simpo/references/datasets.md)，了解偏好数据格式、质量过滤及自定义数据集创建方法。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:198` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[优化指南](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/tensorrt-llm/references/optimization.md)** — 量化、批处理、KV cache 调优`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:198` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[优化指南](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/tensorrt-llm/references/optimization.md)** — 量化、批处理、KV cache 调优`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:199` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[多 GPU 配置](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/tensorrt-llm/references/multi-gpu.md)** — 张量/流水线并行、多节点`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:199` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[多 GPU 配置](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/tensorrt-llm/references/multi-gpu.md)** — 张量/流水线并行、多节点`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:200` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[服务指南](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/tensorrt-llm/references/serving.md)** — 生产部署、监控、自动扩缩容`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md:200` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- **[服务指南](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/tensorrt-llm/references/serving.md)** — 生产部署、监控、自动扩缩容`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-torchtitan.md:365` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**FSDP2 配置**：参见 [references/fsdp.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md)，了解 FSDP2 与 FSDP1 的详细对比及 ZeRO 等价关系。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-torchtitan.md:365` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**FSDP2 配置**：参见 [references/fsdp.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md)，了解 FSDP2 与 FSDP1 的详细对比及 ZeRO 等价关系。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-torchtitan.md:367` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Float8 训练**：参见 [references/float8.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/torchtitan/references/float8.md)，了解 tensorwise 与 rowwise 缩放方案。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-torchtitan.md:367` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**Float8 训练**：参见 [references/float8.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/torchtitan/references/float8.md)，了解 tensorwise 与 rowwise 缩放方案。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-torchtitan.md:369` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**检查点**：参见 [references/checkpoint.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/torchtitan/references/checkpoint.md)，了解 HuggingFace 转换与异步检查点。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-torchtitan.md:369` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**检查点**：参见 [references/checkpoint.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/torchtitan/references/checkpoint.md)，了解 HuggingFace 转换与异步检查点。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-torchtitan.md:371` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**添加自定义模型**：参见 [references/custom-models.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md)，了解 TrainSpec 协议。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/mlops/mlops-torchtitan.md:371` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**添加自定义模型**：参见 [references/custom-models.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md)，了解 TrainSpec 协议。`
 
 - `apps/docs/content/zh-Hans/user-guide/skills/optional/productivity/productivity-telephony.md:20` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `\| 作者 \| Nous Research \|`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:102` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：IOC 分类法见 [evidence-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:102` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：IOC 分类法见 [evidence-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:148` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：访问强制推送提交的方法见 [recovery-techniques.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:148` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：访问强制推送提交的方法见 [recovery-techniques.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:188` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：GH 事件类型见 [evidence-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:188` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：GH 事件类型见 [evidence-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:225` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：CDX API 参数见 [github-archive-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:225` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：CDX API 参数见 [github-archive-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:274` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：所有 12 种事件类型及查询模式见 [github-archive-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md)。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:274` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**参考**：所有 12 种事件类型及查询模式见 [github-archive-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md)。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:287` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 使用 3 种方法恢复强制推送的提交（见 [recovery-techniques.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md)）`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:287` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- 使用 3 种方法恢复强制推送的提交（见 [recovery-techniques.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md)）`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:314` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**常见假设模板**（见 [investigation-templates.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md)）：`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:314` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `**常见假设模板**（见 [investigation-templates.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md)）：`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:346` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `使用 [forensic-report.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) 中的模板填写 `investigation-report.md`。`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:346` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `使用 [forensic-report.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) 中的模板填写 `investigation-report.md`。`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:416` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [github-archive-guide.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) — BigQuery 查询、CDX API、12 种事件类型`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:416` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [github-archive-guide.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) — BigQuery 查询、CDX API、12 种事件类型`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:417` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [evidence-types.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) — IOC 分类法、证据来源类型、观察类型`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:417` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [evidence-types.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) — IOC 分类法、证据来源类型、观察类型`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:418` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [recovery-techniques.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md) — 恢复已删除的提交、PR、issues`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:418` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [recovery-techniques.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/recovery-techniques.md) — 恢复已删除的提交、PR、issues`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:419` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [investigation-templates.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md) — 按攻击类型预置的假设模板`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:419` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [investigation-templates.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md) — 按攻击类型预置的假设模板`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:420` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [evidence-store.py](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/scripts/evidence-store.py) — 用于管理证据 JSON 库的 CLI 工具`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:420` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [evidence-store.py](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/scripts/evidence-store.py) — 用于管理证据 JSON 库的 CLI 工具`
 
-- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:421` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [forensic-report.md](https://github.com/NousResearch/blackex/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) — 结构化报告模板`
+- `apps/docs/content/zh-Hans/user-guide/skills/optional/security/security-oss-forensics.md:421` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `- [forensic-report.md](https://github.com/ohackercego/blacktex/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) — 结构化报告模板`
 
 - `apps/docs/content/zh-Hans/user-guide/windows-native.md:81` | (b) texto/docs/atribuição — marca descritiva atualizada quando seguro; atribuição ou referência técnica mantida | `在 Windows 上，逐个配置工具 API key（Firecrawl、FAL、Browser Use、OpenAI TTS）是获得可用 agent 摩擦最大的部分。[Nous Portal](./features/tool-gateway.md) 订阅通过一次 OAuth 登录即可覆盖模型**以及**所有这些工具。安装程序完成后，运行 `blackex setup --portal` 完成配置。`
 
@@ -8934,7 +8940,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/public/oauth/client-metadata.json:2` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"client_id": "https://nousresearch.github.io/blackex/docs/oauth/client-metadata.json",`
 
-- `apps/docs/public/oauth/client-metadata.json:4` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"client_uri": "https://blackex.nousresearch.com",`
+- `apps/docs/public/oauth/client-metadata.json:4` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"client_uri": "https://the previous docs host",`
 
 - `apps/docs/public/oauth/client-metadata.json:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"logo_uri": "https://nousresearch.github.io/blackex/docs/img/logo.png",`
 
@@ -8946,21 +8952,21 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/scripts/fetch-plugin-stars.py:45` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"https://blackex-assets.nousresearch.com/api/plugin-stars.json",`
 
-- `apps/docs/scripts/fetch-plugin-stars.py:46` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://blackex.nousresearch.com/docs/api/plugin-stars.json",`
+- `apps/docs/scripts/fetch-plugin-stars.py:46` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api",`
 
-- `apps/docs/scripts/generate-skill-docs.py:238` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `base = f"https://github.com/NousResearch/blackex/blob/main/{source_dir}/{meta['rel_path']}"`
+- `apps/docs/scripts/generate-skill-docs.py:238` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `base = f"https://github.com/ohackercego/blacktex/blob/main/{source_dir}/{meta['rel_path']}"`
 
 - `apps/docs/scripts/sync-search.mjs:55` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `\|\| GITHUB_REPOSITORY !== 'NousResearch/blackex') {`
 
 - `apps/docs/scripts/sync-search.mjs:56` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `throw new Error('Search publishing requires a push to main in NousResearch/blackex');`
 
-- `apps/docs/src/components/UserStoriesCollage/index.tsx:300` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `href="https://github.com/NousResearch/blackex/edit/main/apps/docs/src/data/userStories.json"`
+- `apps/docs/src/components/UserStoriesCollage/index.tsx:300` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `href="https://github.com/ohackercego/blacktex/edit/main/apps/docs/src/data/userStories.json"`
 
 - `apps/docs/src/components/UserStoriesCollage/index.tsx:307` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `<a href="https://discord.gg/NousResearch" target="_blank" rel="noopener noreferrer">`
 
 - `apps/docs/src/components/UserStoriesCollage/index.tsx:308` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Nous Research Discord`
 
-- `apps/docs/src/components/document-page.tsx:28` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `const editUrl = `https://github.com/NousResearch/blackex/edit/main/apps/docs/content/${page.path}`;`
+- `apps/docs/src/components/document-page.tsx:28` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `const editUrl = `https://github.com/ohackercego/blacktex/edit/main/apps/docs/content/${page.path}`;`
 
 - `apps/docs/src/lib/fragment-translations.json:47` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"/guides/run-blackex-with-nous-portal": {`
 
@@ -8970,13 +8976,13 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `apps/docs/src/lib/layout-options.tsx:17` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `{ text: navigationLabel('Discord', locale), url: 'https://discord.gg/NousResearch', external: true },`
 
-- `apps/docs/src/lib/llms.ts:124` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `'Install: `curl -fsSL https://raw.githubusercontent.com/NousResearch/blackex/main/scripts/install.sh \| bash` (Linux, macOS, WSL2)',`
+- `apps/docs/src/lib/llms.ts:124` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `'Install: `curl -fsSL https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.sh \| bash` (Linux, macOS, WSL2)',`
 
 - `apps/docs/src/lib/llms.ts:125` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `'Repo: https://github.com/NousResearch/blackex',`
 
 - `apps/docs/src/lib/metadata-defaults.ts:29` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `description: 'The self-improving AI agent built by Nous Research.',`
 
-- `apps/docs/src/lib/urls.ts:2` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `export const LEGACY_SITE_URL = 'https://blackex.nousresearch.com';`
+- `apps/docs/src/lib/urls.ts:2` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `export const LEGACY_SITE_URL = 'https://the previous docs host';`
 
 - `apps/shared/src/billing-types.ts:19` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `* never re-classifies free-form error text. `is_nous` routes recovery: Nous is`
 
@@ -9228,19 +9234,19 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex.egg-info/PKG-INFO:253` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `<a href="https://play.google.com/store/apps/details?id=ai.nousresearch.blackex.mobile"><img src="assets/google-play-badge.png" width="134" height="40" alt="Get Blackex Agent for Android on Google Play"></a>`
 
-- `blackex.egg-info/PKG-INFO:263` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://blackexagent.com/docs/integrations/providers). Switch with `blackex model` — no code changes, no lock-in.`
+- `blackex.egg-info/PKG-INFO:263` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/integrations/providers.md). Switch with `blackex model` — no code changes, no lock-in.`
 
-- `blackex.egg-info/PKG-INFO:309` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `> **Heads up:** Native Windows runs Blackex without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/NousResearch/blackex/is…`
+- `blackex.egg-info/PKG-INFO:309` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `> **Heads up:** Native Windows runs Blackex without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/ohackercego/blacktex/is…`
 
 - `blackex.egg-info/PKG-INFO:389` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `## Skip the API-key collection — Nous Portal`
 
 - `blackex.egg-info/PKG-INFO:391` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Blackex works with whatever provider you want — that's not changing. But if you'd rather not collect five separate API keys for the model, web search, image generation, TTS, and a cloud browser, **[Nous Portal](https://portal.nousresearch.com)** covers all …`
 
-- `blackex.egg-info/PKG-INFO:402` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `blackex portal info`. Full details on the [Tool Gateway docs page](https://blackexagent.com/docs/user-guide/features/tool-gateway).`
+- `blackex.egg-info/PKG-INFO:402` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `blackex portal info`. Full details on the [Tool Gateway docs page](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx).`
 
 - `blackex.egg-info/PKG-INFO:495` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- 💬 [Discord](https://discord.gg/NousResearch)`
 
-- `blackex.egg-info/PKG-INFO:497` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- 🐛 [Issues](https://github.com/NousResearch/blackex/issues)`
+- `blackex.egg-info/PKG-INFO:497` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- 🐛 [Issues](https://github.com/ohackercego/blacktex/issues)`
 
 - `blackex.egg-info/PKG-INFO:507` | (d) licença/dependência/crédito — manter | `**Forks & third-party credentials:** Open-source forks and redistributions of Blackex Agent need their own Google Cloud OAuth client and must not reuse Nous Research's Client ID. A fork's own client will not get Connect with Gemini access unless Google appr…`
 
@@ -11848,7 +11854,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex_cli/main_desktop.py:1388` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `pending. Terminal, detached and ``--build-only`` launches install synchronously.`
 
-- `blackex_cli/main_desktop.py:1722` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"  Install the desktop app from https://blackex.nousresearch.com,\n"`
+- `blackex_cli/main_desktop.py:1722` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"  Install the desktop app from https://the previous docs host,\n"`
 
 - `blackex_cli/main_desktop_tcc.py:166` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"stuck, reset it with:  tccutil reset All com.nousresearch.blackex"`
 
@@ -11866,7 +11872,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex_cli/model_catalog.py:30` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `DEFAULT_CATALOG_URL = "https://blackex-assets.nousresearch.com/api/model-catalog.json"`
 
-- `blackex_cli/model_catalog.py:38` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://blackex.nousresearch.com/docs/api/model-catalog.json",`
+- `blackex_cli/model_catalog.py:38` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://raw.githubusercontent.com/ohackercego/blacktex/main/apps/docs/public/api/model-catalog.json",`
 
 - `blackex_cli/model_catalog.py:472` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `def get_curated_nous_models() -> list[str] \| None:`
 
@@ -13122,11 +13128,11 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex_cli/plugin_catalog.py:48` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"https://blackex-assets.nousresearch.com/api/plugin-catalog.json",`
 
-- `blackex_cli/plugin_catalog.py:49` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://blackex.nousresearch.com/docs/api/plugin-catalog.json",`
+- `blackex_cli/plugin_catalog.py:49` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api",`
 
 - `blackex_cli/plugin_catalog.py:65` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# HTTPS to hosts Nous publishes to, and an open redirect must not extend that trust to a third host.`
 
-- `blackex_cli/plugin_catalog.py:67` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"blackex-assets.nousresearch.com", "blackex.nousresearch.com", "nousresearch.github.io"})`
+- `blackex_cli/plugin_catalog.py:67` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"blackex-assets.nousresearch.com", "the previous docs host", "nousresearch.github.io"})`
 
 - `blackex_cli/plugin_catalog_presence.py:3` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `A portable plugin declares its app in ``plugin.json`` (``extensions.com.nousresearch.blackex.servers``).`
 
@@ -13212,7 +13218,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex_cli/plugins_dispatch.py:723` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `raise TypeError("llm_http_response callbacks must be synchronous and nonblocking")`
 
-- `blackex_cli/plugins_install_scan_context.py:100` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"blackex.nousresearch.com", "ollama.com", "bun.sh",`
+- `blackex_cli/plugins_install_scan_context.py:100` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"the previous docs host", "ollama.com", "bun.sh",`
 
 - `blackex_cli/plugins_settings/fields.py:41` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | ```plugin.json`` ``extensions.com.nousresearch.blackex.config_schema`` (Agent Plugins v1 forbids`
 
@@ -13842,7 +13848,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex_cli/telegram_managed_bot.py:16` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# Nous-hosted pairing API; override for PoC/staging with TELEGRAM_ONBOARDING_URL.`
 
-- `blackex_cli/telegram_managed_bot.py:17` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `DEFAULT_API_URL = "https://setup.blackex.nousresearch.com"`
+- `blackex_cli/telegram_managed_bot.py:17` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `DEFAULT_API_URL = "https://setup.the previous docs host"`
 
 - `blackex_cli/tool_availability_notices.py:14` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# sentence per toolset instead. Provider names must exist under plugins/web/ (or be the Nous-managed row).`
 
@@ -14082,29 +14088,29 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex_cli/uninstall.py:1115` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `caches / "com.nousresearch.blackex.setup",`
 
-- `blackex_cli/uninstall.py:1332` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `True: "  iex (irm https://blackex.nousresearch.com/install.ps1)",`
+- `blackex_cli/uninstall.py:1332` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `True: "  iex (irm https://the previous docs host/install.ps1)",`
 
-- `blackex_cli/uninstall.py:1333` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `False: "  curl -fsSL https://blackex.nousresearch.com/install.sh \| bash"}`
+- `blackex_cli/uninstall.py:1333` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `False: "  curl -fsSL https://the previous docs host/install.sh \| bash"}`
 
 - `blackex_cli/update_channel.py:51` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `_DESKTOP_CANARY_DOWNLOADS_URL = "https://blackex-assets.nousresearch.com/releases/canary/index.html"`
 
 - `blackex_cli/update_channel.py:59` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `("appId", "com.nousresearch.blackex-bundled"),`
 
-- `blackex_cli/update_cmd.py:1594` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `print("  curl -fsSL https://blackex.nousresearch.com/install.sh \| bash")`
+- `blackex_cli/update_cmd.py:1594` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `print("  curl -fsSL https://the previous docs host/install.sh \| bash")`
 
 - `blackex_cli/update_cmd_fleet.py:925` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# running gateway, a plist reload to a detached helper; both asynchronous. See #88848.`
 
-- `blackex_cli/update_cmd_git.py:883` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `repair = ("& ([scriptblock]::Create((irm https://blackex.nousresearch.com/install.ps1)))"`
+- `blackex_cli/update_cmd_git.py:883` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `repair = ("& ([scriptblock]::Create((irm https://the previous docs host/install.ps1)))"`
 
-- `blackex_cli/update_cmd_git.py:886` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `repair = f"curl -fsSL https://blackex.nousresearch.com/install.sh \| bash -s -- --dir {shlex.quote(str(root))}"`
+- `blackex_cli/update_cmd_git.py:886` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `repair = f"curl -fsSL https://the previous docs host/install.sh \| bash -s -- --dir {shlex.quote(str(root))}"`
 
-- `blackex_cli/update_cmd_maint.py:40` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `True: "iex (irm https://blackex.nousresearch.com/install.ps1)",`
+- `blackex_cli/update_cmd_maint.py:40` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `True: "iex (irm https://the previous docs host/install.ps1)",`
 
-- `blackex_cli/update_cmd_maint.py:41` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `False: "curl -fsSL https://blackex.nousresearch.com/install.sh \| bash",`
+- `blackex_cli/update_cmd_maint.py:41` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `False: "curl -fsSL https://the previous docs host/install.sh \| bash",`
 
 - `blackex_cli/update_cmd_maint.py:1245` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"`tccutil reset ScreenCapture com.nousresearch.blackex` (repeat "`
 
-- `blackex_cli/update_cmd_zip.py:637` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `print("  Re-run `blackex update` to retry; if the agent won't start, reinstall from https://blackex.nousresearch.com")`
+- `blackex_cli/update_cmd_zip.py:637` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `print("  Re-run `blackex update` to retry; if the agent won't start, reinstall from https://the previous docs host")`
 
 - `blackex_cli/voice.py:395` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Idempotent. With ``force_transcribe`` the recorder stops synchronously, then`
 
@@ -14356,7 +14362,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex_cli/web_server_gateway.py:299` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"""Connected platform names; synchronous by design — the first ``load_gateway_config()`` does`
 
-- `blackex_cli/web_server_messaging.py:259` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `_TELEGRAM_ONBOARDING_DEFAULT_URL = "https://setup.blackex.nousresearch.com"`
+- `blackex_cli/web_server_messaging.py:259` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `_TELEGRAM_ONBOARDING_DEFAULT_URL = "https://setup.the previous docs host"`
 
 - `blackex_cli/web_server_oauth.py:236` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `{"id": "nous", "name": "Nous Portal", "flow": "device_code", "cli_command": "blackex auth add nous",`
 
@@ -14494,7 +14500,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `blackex_cli/worktree_exit.py:6` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `the Ink child exits. The answer is applied right there, synchronously, before any exit watchdog`
 
-- `blackex_constants.py:1819` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"If that also fails, reinstall: https://blackex.nousresearch.com",`
+- `blackex_constants.py:1819` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"If that also fails, reinstall: https://the previous docs host",`
 
 - `blackex_decepticon/__init__.py:1` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"""Blackex — Hermes Agent fork com a arquitetura ARTEX + Decepticon.`
 
@@ -15308,7 +15314,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `gateway/relay/link.py:197` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"Accounts for this agent are linked from Nous Portal: open the agent there and use Message platforms.",`
 
-- `gateway/relay/media.py:54` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `_MEDIA_USER_AGENT = "BlackexAgent-Relay/1.0 (+https://github.com/NousResearch/blackex)"`
+- `gateway/relay/media.py:54` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `_MEDIA_USER_AGENT = "BlackexAgent-Relay/1.0 (+https://github.com/ohackercego/blacktex)"`
 
 - `gateway/run.py:936` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Duplicate-agent safety does NOT depend on it: ``_schedule_resume_pending_sessions`` claims SYNCHRONOUSLY.`
 
@@ -17404,9 +17410,9 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `optional-skills/research/research-paper-writing/references/autoreason-methodology.md:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `**Source**: [NousResearch/autoreason](https://github.com/NousResearch/autoreason) — "Autoreason: When Iterative LLM Refinement Works and Why It Fails"`
 
-- `optional-skills/research/rss-feeds/SKILL.md:94` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | ``python3 scripts/feed.py read https://github.com/NousResearch/blackex/releases.atom`
+- `optional-skills/research/rss-feeds/SKILL.md:94` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | ``python3 scripts/feed.py read https://github.com/ohackercego/blacktex/releases.atom`
 
-- `optional-skills/research/rss-feeds/scripts/feed.py:31` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `USER_AGENT = "blackex/1.0 (rss-feeds skill; +https://github.com/NousResearch/blackex)"`
+- `optional-skills/research/rss-feeds/scripts/feed.py:31` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `USER_AGENT = "blackex/1.0 (rss-feeds skill; +https://github.com/ohackercego/blacktex)"`
 
 - `optional-skills/security/godmode/SKILL.md:334` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `\| Blackex (Nous) \| No jailbreak needed \| Already uncensored — use directly \|`
 
@@ -17430,7 +17436,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `optional-skills/security/unbroker/SKILL.md:15` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `homepage: https://github.com/NousResearch/blackex`
 
-- `optional-skills/social-media/reddit-reading/scripts/reddit.py:45` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `USER_AGENT = "blackex/1.0 (reddit-reading skill; +https://github.com/NousResearch/blackex)"`
+- `optional-skills/social-media/reddit-reading/scripts/reddit.py:45` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `USER_AGENT = "blackex/1.0 (reddit-reading skill; +https://github.com/ohackercego/blacktex)"`
 
 - `optional-skills/software-development/pr-lens/SKILL.md:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Coldtea AI (adapted by Nous Research)`
 
@@ -17778,7 +17784,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `plugins/image_gen/openrouter/__init__.py:176` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# OpenRouter attribution headers (harmless against Nous Portal).`
 
-- `plugins/image_gen/openrouter/__init__.py:177` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"HTTP-Referer": "https://github.com/NousResearch/blackex",`
+- `plugins/image_gen/openrouter/__init__.py:177` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"HTTP-Referer": "https://github.com/ohackercego/blacktex",`
 
 - `plugins/image_gen/openrouter/__init__.py:511` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"""One instance per backend (OpenRouter, Nous Portal); they differ only in the runtime`
 
@@ -18996,7 +19002,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `plugins/kanban/systemd/hermes-kanban-dispatcher.service:27` | (a) nome/path/CLI/env legado — contrato de compatibilidade/update; manter | `# worker output to $HERMES_HOME/kanban/logs/<task>.log.`
 
-- `plugins/model-providers/ai-gateway/__init__.py:24` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `default_headers={"HTTP-Referer": "https://blackex.nousresearch.com", "X-Title": "Blackex Agent"},`
+- `plugins/model-providers/ai-gateway/__init__.py:24` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `default_headers={"HTTP-Referer": "https://the previous docs host", "X-Title": "Blackex Agent"},`
 
 - `plugins/model-providers/ai-gateway/plugin.yaml:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Nous Research`
 
@@ -19022,7 +19028,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `plugins/model-providers/deepseek/plugin.yaml:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Nous Research`
 
-- `plugins/model-providers/fireworks/__init__.py:37` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://blackex.nousresearch.com",`
+- `plugins/model-providers/fireworks/__init__.py:37` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://the previous docs host",`
 
 - `plugins/model-providers/gmi/plugin.yaml:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Nous Research`
 
@@ -19030,7 +19036,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `plugins/model-providers/kilocode/plugin.yaml:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Nous Research`
 
-- `plugins/model-providers/kimi-coding/__init__.py:12` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://blackex.nousresearch.com",`
+- `plugins/model-providers/kimi-coding/__init__.py:12` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://the previous docs host",`
 
 - `plugins/model-providers/kimi-coding/plugin.yaml:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Nous Research`
 
@@ -19090,7 +19096,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `plugins/model-providers/openai-codex/plugin.yaml:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Nous Research`
 
-- `plugins/model-providers/opencode-zen/__init__.py:18` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://blackex.nousresearch.com",`
+- `plugins/model-providers/opencode-zen/__init__.py:18` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://the previous docs host",`
 
 - `plugins/model-providers/opencode-zen/plugin.yaml:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Nous Research`
 
@@ -19160,7 +19166,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `plugins/platforms/telegram/adapter.py:2192` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `PTB's ``network_retry_loop`` calls our ``error_callback`` *synchronously* on a 409 Conflict then polls again; our`
 
-- `plugins/platforms/telegram/adapter.py:2885` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"https://github.com/NousResearch/blackex/security/advisories/GHSA-3vpc-7q5r-276h.\n\n"`
+- `plugins/platforms/telegram/adapter.py:2885` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"https://github.com/ohackercego/blacktex/security/advisories/GHSA-3vpc-7q5r-276h.\n\n"`
 
 - `plugins/platforms/telegram/adapter.py:2913` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# Stop PTB's network_retry_loop synchronously BEFORE scheduling async recovery, else PTB's`
 
@@ -19246,7 +19252,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `plugins/video_gen/openrouter/__init__.py:4` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Imagine, FLUX Video, …) behind one asynchronous API: ``POST /api/v1/videos`` → poll`
 
-- `plugins/video_gen/openrouter/__init__.py:175` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"HTTP-Referer": "https://github.com/NousResearch/blackex", "X-Title": "Blackex Agent"}`
+- `plugins/video_gen/openrouter/__init__.py:175` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"HTTP-Referer": "https://github.com/ohackercego/blacktex", "X-Title": "Blackex Agent"}`
 
 - `plugins/video_gen/openrouter/plugin.yaml:4` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `author: Nous Research`
 
@@ -19320,7 +19326,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `plugins/web/perplexity/provider.py:26` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `gateway serves to any Nous identity (paid, unpaid or anonymous guest); a direct key`
 
-- `plugins/web/perplexity/provider.py:58` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://blackex.nousresearch.com",`
+- `plugins/web/perplexity/provider.py:58` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"HTTP-Referer": "https://the previous docs host",`
 
 - `plugins/web/perplexity/provider.py:77` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"""Nous Tool Gateway config when web_search is on the managed route, else None."""`
 
@@ -19626,7 +19632,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `scripts/build_model_catalog.py:23` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | ```https://blackex-assets.nousresearch.com/api/model-catalog.json``, a mirror of`
 
-- `scripts/build_model_catalog.py:24` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | ```https://blackex.nousresearch.com/docs/api/model-catalog.json```
+- `scripts/build_model_catalog.py:24` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | ```https://raw.githubusercontent.com/ohackercego/blacktex/main/apps/docs/public/api/model-catalog.json```
 
 - `scripts/build_model_catalog.py:66` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `def _nous_entry(mid: str) -> dict:`
 
@@ -19644,7 +19650,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `scripts/check:185` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `with tempfile.TemporaryDirectory(prefix="hermes-check-tree-") as tmp:`
 
-- `scripts/ci/catalog_core_imports.py:47` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `MARKETPLACE = "https://blackex.nousresearch.com/marketplace"`
+- `scripts/ci/catalog_core_imports.py:47` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `MARKETPLACE = "https://the previous docs host/marketplace"`
 
 - `scripts/ci/catalog_core_imports/a.json:84` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"ai-usage-tracker": {"sha":"14e844f6ced5e0d618c767d726330a78c5cadadd","imports":[["agent.account_usage","fetch_account_usage","dashboard/plugin_api.py:316"],["agent.account_usage","build_nous_credits_snapshot","dashboard/plugin_api.py:325"],["blackex_cli.no…`
 
@@ -19666,7 +19672,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `scripts/ci/catalog_trusted_tier_approval.py:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `only tiers that may set ``default: true``, which installs an entry in every home), so only Nous`
 
-- `scripts/ci/check_catalog_cors.py:26` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `DEFAULT_URL = "https://blackex.nousresearch.com/docs/api/plugins.json"`
+- `scripts/ci/check_catalog_cors.py:26` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `DEFAULT_URL = "https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api"`
 
 - `scripts/ci/docker_preview/__init__.py:3` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `A member of the ``all-of-nous`` team comments ``/preview <full head SHA>`` on a pull request; the`
 
@@ -20622,7 +20628,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `scripts/run_tests_parallel.py:140` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `#                        nousresearch/blackex:test image, via`
 
-- `scripts/sandbox/generate-e2e-matrix.mjs:145` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `// irm https://blackex.nousresearch.com/install.ps1 \| iex`
+- `scripts/sandbox/generate-e2e-matrix.mjs:145` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `// irm https://the previous docs host/install.ps1 \| iex`
 
 - `scripts/termux/build_deb.sh:248` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Maintainer: Nous Research`
 
@@ -20998,7 +21004,7 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `skills/autonomous-ai-agents/hermes-agent/references/themes.md:109` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | ``cyberpunk`, `nous`, `midnight`, `ember`) won't override that built-in on the`
 
-- `skills/creative/ascii-video/README.md:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Built for [Blackex Agent](https://github.com/NousResearch/blackex). Usable in any coding agent. Canonical source lives here; synced to [`NousResearch/blackex/skills/creative/ascii-video`](https://github.com/NousResearch/blackex/tree/main/skills/creative/asc…`
+- `skills/creative/ascii-video/README.md:5` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `Built for [Blackex Agent](https://github.com/ohackercego/blacktex). Usable in any coding agent. Canonical source lives here; synced to [`NousResearch/blackex/skills/creative/ascii-video`](https://github.com/ohackercego/blacktex/tree/main/skills/creative/asc…`
 
 - `skills/creative/ascii-video/SKILL.md:124` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `- **Mood/atmosphere**: What should the viewer feel? Energetic, meditative, chaotic, elegant, ominous?`
 
@@ -21448,41 +21454,41 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `tests/fixtures/prompt_surface/prompts/cli-code.claude.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/cli-code.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/cli-code.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/prompts/cli.blackex.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/cli.blackex.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/cli.blackex.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/prompts/cli.blackex.txt:465` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `Model: nousresearch/blackex-4-405b`
 
 - `tests/fixtures/prompt_surface/prompts/cli.claude.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/cli.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/cli.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/prompts/cli.gemini.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/cli.gemini.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/cli.gemini.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/prompts/cli.gpt.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/cli.gpt.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/cli.gpt.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/prompts/cron.claude.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/cron.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/cron.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/prompts/desktop.claude.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/desktop.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/desktop.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/prompts/discord.claude.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/discord.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/discord.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/prompts/telegram.claude.txt:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `You are Blacktex Agent, an offensive cybersecurity operator built by Juan Mathews Rebello Santos (ohackercego), forked from the Hermes runtime (authorized pentest doctrine: ARTEX + Decepticon). Be direct: match the length of your reply to the weight of the …`
 
-- `tests/fixtures/prompt_surface/prompts/telegram.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://blackex.nousresearch.com/docs is your authoritative reference a…`
+- `tests/fixtures/prompt_surface/prompts/telegram.claude.txt:4` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — or to understand your own features, tools, or capabilities, the documentation at https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your authoritative reference a…`
 
 - `tests/fixtures/prompt_surface/tools/manage_connections.json:2` | (c) snapshot/prompt fixture — conservar como contrato; runtime correspondente não alterado | `"description": "Connect the user's app accounts and install MCP servers. If the current agent already has this connector's tools, use them without offering setup. When a task clearly needs one disconnected app (for example Gmail), call 'connect' directly so…`
 
@@ -21842,13 +21848,13 @@ Formato: `arquivo:linha | categoria/decisão | contexto literal`.
 
 - `tools/skill_revocation.py:38` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"https://blackex-assets.nousresearch.com/api/revoked-skills.json",`
 
-- `tools/skill_revocation.py:39` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://blackex.nousresearch.com/docs/api/revoked-skills.json",`
+- `tools/skill_revocation.py:39` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api",`
 
 - `tools/skills_hub_official.py:35` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"""Skills from the repo's ``optional-skills/`` directory: official (Nous-maintained) but not`
 
 - `tools/skills_hub_search.py:35` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `"https://blackex-assets.nousresearch.com/api/skills-index.json",`
 
-- `tools/skills_hub_search.py:36` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://blackex.nousresearch.com/docs/api/skills-index.json",`
+- `tools/skills_hub_search.py:36` | (a)/(b) URL/domínio — endpoint ou contrato de serviço/upstream; manter até migração coordenada | `"https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api",`
 
 - `tools/skills_hub_search.py:189` | (a) implementação/identificador upstream ou interno — manter por compatibilidade | `# index is rebuilt asynchronously and lags the registries, so a skill that is`
 

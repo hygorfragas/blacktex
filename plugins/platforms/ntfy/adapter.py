@@ -362,7 +362,7 @@ def register(ctx) -> None:
         target_ref_syntax_fn=parse_nonempty,
         name="ntfy", label="ntfy", adapter_factory=lambda cfg: NtfyAdapter(cfg),
         dashboard_description="Chat with Blackex over ntfy push topics (ntfy.sh or self-hosted).",
-        docs_url="https://blackexagent.com/docs/user-guide/messaging/ntfy",
+        docs_url="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/ntfy.md",
         check_fn=check_requirements, validate_config=validate_config, is_connected=is_connected,
         required_env=["NTFY_TOPIC"], install_hint="pip install httpx   # already a Blackex dependency",
         env_enablement_fn=_env_enablement,  # env-only setups show in `gateway status`

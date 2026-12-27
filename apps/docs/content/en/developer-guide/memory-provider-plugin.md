@@ -23,7 +23,7 @@ Blackex discovers memory providers from four sources, in this precedence order:
 
 | Source | Location | Notes |
 |---|---|---|
-| Bundled | `plugins/memory/<name>/` | Ships with Blackex. Closed to new providers — see [CONTRIBUTING](https://github.com/NousResearch/blackex/blob/main/CONTRIBUTING.md). |
+| Bundled | `plugins/memory/<name>/` | Ships with Blackex. Closed to new providers — see [CONTRIBUTING](https://github.com/ohackercego/blacktex/blob/main/CONTRIBUTING.md). |
 | User | `$BLACKEX_HOME/plugins/<name>/` | Dropped in by the user, per agent. |
 | Project | `./.blackex/plugins/<name>/` | Opt-in via `BLACKEX_ENABLE_PROJECT_PLUGINS=1`. |
 | Package | `blackex_agent.memory_providers` entry point | Distribution supplied by the installation owner; nothing to copy. |

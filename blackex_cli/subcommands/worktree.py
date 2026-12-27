@@ -12,7 +12,7 @@ def build_worktree_parser(subparsers) -> None:
             "archived to refs/blackex/archive/<tree> before removal "
             "(worktrees.archive_dirty); `restore` brings one back. In-use trees are "
             "never touched. See: "
-            "https://blackexagent.com/docs/user-guide/git-worktrees")
+            "https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/git-worktrees.md")
     worktree_subparsers = worktree_parser.add_subparsers(dest="worktree_action")
     worktree_list = worktree_subparsers.add_parser(
         "list", aliases=["ls", "audit"],

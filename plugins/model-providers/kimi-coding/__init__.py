@@ -9,7 +9,7 @@ from providers.base import OMIT_TEMPERATURE, LazyHeaders, ProviderProfile
 KIMI_CODE_BASE_URL = "https://api.kimi.com/coding"
 
 _HEADERS = {
-    "HTTP-Referer": "https://blackex.nousresearch.com",
+    "HTTP-Referer": "https://github.com/ohackercego/blacktex",
     "X-Title": "Blackex Agent",
     "User-Agent": lambda: blackex_user_agent("BlackexAgent"),
     # Exclude brotli: httpx's brotlicffi backend has a streaming decode bug on

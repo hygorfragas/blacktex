@@ -171,7 +171,7 @@ Install the app published by **Nous Research**:
 
 - **iOS / iPadOS (Blackex Agent by Nous Research):** [App Store](https://apps.apple.com/us/app/blackex-by-nous-research/id6807440627)
 - **Android (Blackex Agent by Nous Research):** [Google Play](https://play.google.com/store/apps/details?id=ai.nousresearch.blackex.mobile)
-- **Overview page:** [blackexagent.com/mobile](https://blackexagent.com/mobile)
+- **Overview page:** [Mobile app overview](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md)
 
 Only sign in or enter API keys in apps published by **Nous Research**. If you entered credentials in an unofficial app, revoke those keys at [portal.nousresearch.com](https://portal.nousresearch.com) and update any reused passwords.
 

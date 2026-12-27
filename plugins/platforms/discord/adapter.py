@@ -432,7 +432,7 @@ def _format_privileged_intents_guidance(*, needs_members: bool) -> str:
             "Fix: https://discord.com/developers/applications → your application "
             "→ Bot → Privileged Gateway Intents → enable the intent(s) listed "
             "above → Save Changes, then restart the gateway.",
-            "Docs: https://blackexagent.com/docs/user-guide/messaging/discord",
+            "Docs: https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/discord.md",
         ]
     )
     return "\n".join(lines)

@@ -86,7 +86,7 @@ blackex webhook subscribe todoist-blackex \
   --deliver telegram --deliver-chat-id "12345"
 ```
 
-Full filter syntax: https://blackexagent.com/docs/user-guide/messaging/webhooks#payload-filters
+Full filter syntax: https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/webhooks.mdx#payload-filters
 
 ### List subscriptions
 ```bash

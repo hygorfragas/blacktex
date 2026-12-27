@@ -29,7 +29,7 @@ const config = withMDX({
   async headers() {
     return [{
       source: '/docs/:path*',
-      missing: [{ type: 'host', value: 'blackexagent\\.com' }],
+      missing: [{ type: 'host', value: 'github\\.com' }],
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
     }, {
       source: '/docs/:path*',

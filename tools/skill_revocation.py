@@ -36,7 +36,7 @@ logger = logging.getLogger(__name__)
 SHIPPED_LIST = Path(plugin_catalog.__file__).parent / "data" / "revoked-skills.json"
 LIVE_URLS = (
     "https://blackex-assets.nousresearch.com/api/revoked-skills.json",
-    "https://blackex.nousresearch.com/docs/api/revoked-skills.json",
+    "https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api",
 )
 REFRESH_SECONDS = 60 * 60
 # An install or update check asks for a copy at most this old.

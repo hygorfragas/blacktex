@@ -2,7 +2,7 @@
 
 Blackex separates dependency preparation, product builds, and distribution
 packaging. The compiler and agent-assembly interfaces live in
-[`scripts/build/README.md`](https://github.com/NousResearch/blackex/blob/main/scripts/build/README.md). These are current
+[`scripts/build/README.md`](https://github.com/ohackercego/blacktex/blob/main/scripts/build/README.md). These are current
 interfaces, not proof that every distribution passed native acceptance.
 
 ## Providers, products, and distributions

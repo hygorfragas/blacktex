@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://blackexagent.com/"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
+  <a href="https://github.com/ohackercego/blacktex"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
 </p>
 
 <h1 align="center">Blackex Agent ☤</h1>
@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://blackexagent.com/">blackexagent.com</a> ·
-  <a href="https://blackexagent.com/docs/">文档</a> ·
+  <a href="https://github.com/ohackercego/blacktex">GitHub</a> ·
+  <a href="https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en">文档</a> ·
   <a href="https://discord.gg/NousResearch">Discord</a> ·
   <a href="LICENSE">MIT</a>
 </p>
@@ -46,9 +46,9 @@ Blackex 会记住你的偏好，检索过去的对话，并将复杂任务的处
 <table dir="ltr">
 <tr>
   <td width="33%" align="center" valign="top">
-    <a href="https://blackexagent.com/desktop#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
     <p dir="auto">在 macOS、Windows 或 Linux 上使用桌面应用。</p>
-    <a href="https://blackexagent.com/desktop#downloads"><strong>下载桌面版 →</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><strong>下载桌面版 →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
     <a href="#blackex-cli"><img src="assets/install-cli.svg" width="32" height="32" alt=""><br><strong>Blackex CLI</strong></a>
@@ -56,9 +56,9 @@ Blackex 会记住你的偏好，检索过去的对话，并将复杂任务的处
     <a href="#blackex-cli"><strong>安装命令行工具 →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
-    <a href="https://blackexagent.com/mobile#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
     <p dir="auto">在 iPhone 或 Android 上继续对话。</p>
-    <a href="https://blackexagent.com/mobile#download"><strong>下载移动版 →</strong></a>
+    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><strong>下载移动版 →</strong></a>
   </td>
 </tr>
 </table>
@@ -66,16 +66,16 @@ Blackex 会记住你的偏好，检索过去的对话，并将复杂任务的处
 ### Blackex CLI
 
 ```bash
-curl -fsSL https://blackexagent.com/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.sh | bash
 ```
 
 支持 Linux、macOS 和 WSL2。安装程序会自动处理平台特定的配置。
 
-> **Android / Termux：** aarch64 设备可使用预发布的 APT 软件包，其中包含 Python、Node.js 和 TUI。请按照 [Termux 指南](https://blackexagent.com/docs/getting-started/termux)安装，不要使用桌面和服务器的安装脚本。
+> **Android / Termux：** aarch64 设备可使用预发布的 APT 软件包，其中包含 Python、Node.js 和 TUI。请按照 [Termux 指南](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/termux.md)安装，不要使用桌面和服务器的安装脚本。
 >
 > **Windows：** 在 PowerShell 中运行：
 > ```powershell
-> iex (irm https://blackexagent.com/install.ps1)
+> iex (irm https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.ps1)
 > ```
 > 安装完成后，可能需要重启终端，然后运行 `blackex` 开始对话。
 
@@ -102,7 +102,7 @@ blackex update       # 更新到最新版本
 blackex doctor       # 诊断问题
 ```
 
-📖 **[完整文档 →](https://blackexagent.com/docs/)**
+📖 **[完整文档 →](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**
 
 ---
 
@@ -119,7 +119,7 @@ Blackex 始终允许你使用任意服务商，这点不会改变。但如果你
 blackex setup --portal
 ```
 
-它会通过 OAuth 登录、把 Nous 设为推理服务商，并启用 Tool Gateway。随时用 `blackex portal info` 查看路由状态。完整说明见 [Tool Gateway 文档](https://blackexagent.com/docs/user-guide/features/tool-gateway)。
+它会通过 OAuth 登录、把 Nous 设为推理服务商，并启用 Tool Gateway。随时用 `blackex portal info` 查看路由状态。完整说明见 [Tool Gateway 文档](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx)。
 
 你随时可以按工具单独切回自己的 API Key — Gateway 是按工具粒度生效的，不是一刀切。
 
@@ -141,31 +141,31 @@ Blackex 有两种入口：用 `blackex` 启动终端 UI，或运行网关从 Tel
 | 中断当前工作 | `Ctrl+C` 或发送新消息 | `/stop` 或发送新消息 |
 | 平台特定状态 | `/platforms` | `/status`、`/sethome` |
 
-完整命令列表请参阅 [CLI 指南](https://blackexagent.com/docs/user-guide/cli) 和 [消息网关指南](https://blackexagent.com/docs/user-guide/messaging)。
+完整命令列表请参阅 [CLI 指南](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) 和 [消息网关指南](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md)。
 
 ---
 
 ## 文档
 
-所有文档位于 **[blackexagent.com/docs](https://blackexagent.com/docs/)**：
+所有文档位于 **[GitHub 仓库文档](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**：
 
 | 章节 | 内容 |
 |------|------|
-| [快速开始](https://blackexagent.com/docs/getting-started/quickstart) | 安装 → 设置 → 2 分钟内开始首次对话 |
-| [CLI 使用](https://blackexagent.com/docs/user-guide/cli) | 命令、快捷键、人格、会话 |
-| [配置](https://blackexagent.com/docs/user-guide/configuration) | 配置文件、提供商、模型、所有选项 |
-| [消息网关](https://blackexagent.com/docs/user-guide/messaging) | Telegram、Discord、Slack、WhatsApp、Signal、Home Assistant |
-| [安全](https://blackexagent.com/docs/user-guide/security) | 命令审批、DM 配对、容器隔离 |
-| [工具与工具集](https://blackexagent.com/docs/user-guide/features/tools) | 40+ 工具、工具集系统、终端后端 |
-| [技能系统](https://blackexagent.com/docs/user-guide/features/skills) | 过程记忆、技能中心、创建技能 |
-| [记忆](https://blackexagent.com/docs/user-guide/features/memory) | 持久记忆、用户画像、最佳实践 |
-| [MCP 集成](https://blackexagent.com/docs/user-guide/features/mcp) | 连接任意 MCP 服务器扩展能力 |
-| [定时调度](https://blackexagent.com/docs/user-guide/features/cron) | 定时任务与平台投递 |
-| [上下文文件](https://blackexagent.com/docs/user-guide/features/context-files) | 影响每次对话的项目上下文 |
-| [架构](https://blackexagent.com/docs/developer-guide/architecture) | 项目结构、代理循环、关键类 |
-| [贡献](https://blackexagent.com/docs/developer-guide/contributing) | 开发设置、PR 流程、代码风格 |
-| [CLI 参考](https://blackexagent.com/docs/reference/cli-commands) | 所有命令和标志 |
-| [环境变量](https://blackexagent.com/docs/reference/environment-variables) | 完整环境变量参考 |
+| [快速开始](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/quickstart.mdx) | 安装 → 设置 → 2 分钟内开始首次对话 |
+| [CLI 使用](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) | 命令、快捷键、人格、会话 |
+| [配置](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/configuration.mdx) | 配置文件、提供商、模型、所有选项 |
+| [消息网关](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md) | Telegram、Discord、Slack、WhatsApp、Signal、Home Assistant |
+| [安全](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/security.md) | 命令审批、DM 配对、容器隔离 |
+| [工具与工具集](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tools.md) | 40+ 工具、工具集系统、终端后端 |
+| [技能系统](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/skills.md) | 过程记忆、技能中心、创建技能 |
+| [记忆](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/memory.md) | 持久记忆、用户画像、最佳实践 |
+| [MCP 集成](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/mcp.md) | 连接任意 MCP 服务器扩展能力 |
+| [定时调度](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/cron.md) | 定时任务与平台投递 |
+| [上下文文件](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/context-files.md) | 影响每次对话的项目上下文 |
+| [架构](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/architecture.md) | 项目结构、代理循环、关键类 |
+| [贡献](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md) | 开发设置、PR 流程、代码风格 |
+| [CLI 参考](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/cli-commands.md) | 所有命令和标志 |
+| [环境变量](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/environment-variables.md) | 完整环境变量参考 |
 
 ---
 
@@ -201,7 +201,7 @@ blackex claw migrate --overwrite  # 覆盖已有冲突
 
 ## 贡献
 
-欢迎贡献！请参阅 [贡献指南](https://blackexagent.com/docs/developer-guide/contributing) 了解开发设置、代码风格和 PR 流程。
+欢迎贡献！请参阅 [贡献指南](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md) 了解开发设置、代码风格和 PR 流程。
 
 PM 引导、Python 3.14 测试环境和规范验证命令见
 [开发环境配置](CONTRIBUTING.md#development-setup)。

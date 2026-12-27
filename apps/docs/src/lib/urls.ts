@@ -1,5 +1,5 @@
-export const SITE_URL = 'https://blackexagent.com';
-export const LEGACY_SITE_URL = 'https://blackex.nousresearch.com';
+export const SITE_URL = 'https://github.com/ohackercego/blacktex';
+export const LEGACY_SITE_URL = SITE_URL;
 export const DOCS_BASE_PATH = '/docs';
 export const LOCALES = ['en', 'zh-Hans'] as const;
 

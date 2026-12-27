@@ -1,7 +1,7 @@
 # BLACKEX — plano de completude vs ARTEX/Decepticon
 
 Estado 24/12/2026. Fork do Hermes com a arquitetura dos dois enxertada.
-Repo: https://github.com/ohackercego/blackex (branch main).
+Repo: https://github.com/ohackercego/blacktex (branch main).
 
 ## Feito (commits 1..13)
 - Renome completo hermes->blackex (codigo, modulos, docs, fixtures, snapshot).

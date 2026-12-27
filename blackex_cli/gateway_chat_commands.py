@@ -20,7 +20,7 @@ import uuid
 
 from blackex_cli.gateway_client import GatewayClientError
 
-PARITY_DOC = "https://blackexagent.com/docs/developer-guide/gateway-command-parity"
+PARITY_DOC = "https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/gateway-command-parity.md"
 
 # Registry command (canonical name) -> how the classic view answers it itself. Every other
 # registry command goes to the owner through ``slash.exec``. Read by the parity inventory

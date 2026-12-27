@@ -1,6 +1,6 @@
 # Contributor Quick Reference
 
-For occasional contributors and PR authors. Full developer docs: https://blackexagent.com/docs/developer-guide/
+For occasional contributors and PR authors. Full developer docs: https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en/developer-guide
 
 ### Project Layout
 

@@ -97,7 +97,7 @@ the agent's own terminal and file tools can still reach sibling agents
 (`~/.blackex/profiles/*`). Different auth per agent's server
 does not change that. To keep people's data apart (family members,
 customers, teams), run each tenant's Blackex as a **separate OS user** or in
-a **separate container**. See [SECURITY.md](https://github.com/NousResearch/blackex/blob/main/SECURITY.md) §2.2.
+a **separate container**. See [SECURITY.md](https://github.com/ohackercego/blacktex/blob/main/SECURITY.md) §2.2.
 :::
 
 The **Chat** tab follows the switcher too: a scoped chat spawns its PTY

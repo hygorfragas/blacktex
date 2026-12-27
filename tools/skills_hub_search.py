@@ -33,7 +33,7 @@ logger = logging.getLogger("tools.skills_hub")
 # dispatch deploy on main (the scheduled skills-index refresh is a dispatch).
 BLACKEX_INDEX_URLS = (
     "https://blackex-assets.nousresearch.com/api/skills-index.json",
-    "https://blackex.nousresearch.com/docs/api/skills-index.json",
+    "https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api",
 )
 BLACKEX_INDEX_TTL = 6 * 3600  # 6 hours
 

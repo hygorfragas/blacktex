@@ -37,8 +37,8 @@ _PRE_UPDATE_SNAPSHOT_MAX_FILE_SIZE = 1 << 30  # 1 GiB
 #: Reinstalling through the official installer swaps in a Python whose SQLite is safe; the
 #: one-liner differs per OS (mirrors ``uninstall._REINSTALL_HINT``). windows -> command
 _REINSTALL_ONE_LINER = {
-    True: "iex (irm https://blackex.nousresearch.com/install.ps1)",
-    False: "curl -fsSL https://blackex.nousresearch.com/install.sh | bash",
+    True: "iex (irm https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.ps1)",
+    False: "curl -fsSL https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.sh | bash",
 }
 
 
@@ -103,7 +103,7 @@ def _print_curator_first_run_notice() -> None:
     )
     print("  Preview now:  blackex curator run --dry-run")
     print("  Pause it:     blackex curator pause")
-    print("  Docs:         https://blackexagent.com/docs/user-guide/features/curator")
+    print("  Docs:         https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/curator.md")
 
 
 def _print_fts_optimize_available_notice() -> None:

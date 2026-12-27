@@ -39,9 +39,9 @@ LOCAL_SKILL_DIRS = [
 DEFAULT_OUTPUT_DIR = Path(REPO_ROOT) / "apps/docs/public/api"
 UNIFIED_INDEX_PATH = DEFAULT_OUTPUT_DIR / "skills-index.json"
 LEGACY_INDEX_CACHE_DIR = os.path.join(REPO_ROOT, "skills", "index-cache")
-# Curated artwork ships in apps/docs/public/img/catalog/, which the docs site serves
-# from its own host under the /docs base path; one place to change if it moves.
-CATALOG_ART_URL = "https://blackexagent.com/docs/img/catalog/"
+# Curated artwork ships in apps/docs/public/img/catalog/ and is linked from the
+# repository raw file endpoint; one place to change if it moves.
+CATALOG_ART_URL = "https://raw.githubusercontent.com/ohackercego/blacktex/main/apps/docs/public/img/catalog/"
 
 CATEGORY_LABELS = {
     "apple": "Apple",

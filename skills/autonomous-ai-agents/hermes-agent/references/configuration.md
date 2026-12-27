@@ -1,7 +1,7 @@
 # Configuration, Toolsets & Voice
 
 Edit with `blackex config edit` or `blackex config set section.key value`.
-Full reference: https://blackexagent.com/docs/user-guide/configuration
+Full reference: https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/configuration.mdx
 
 ### Config Sections (most-used keys)
 

@@ -10,7 +10,7 @@ description: "Delegate coding to OpenAI Codex CLI (features, PRs)"
 
 Delegate coding to OpenAI Codex CLI (features, PRs).
 
-Want the full side-by-side? Read [Blackex Agent vs Codex](https://blackexagent.com/compare/codex).
+Want the full side-by-side? Read [Blackex Agent vs Codex](https://github.com/ohackercego/blacktex).
 
 ## Skill metadata
 

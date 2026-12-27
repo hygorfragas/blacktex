@@ -2,7 +2,7 @@
 
 Set via `blackex model` (picker) or `blackex setup`. 35+ provider profiles ship as
 plugins under `plugins/model-providers/`; user plugins of the same name override.
-Full docs: https://blackexagent.com/docs/integrations/providers
+Full docs: https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/integrations/providers.md
 
 ### Providers
 

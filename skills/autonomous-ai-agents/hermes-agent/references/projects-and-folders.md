@@ -144,6 +144,6 @@ blackex kanban create "Wire the webhook" --project payments
 - `references/background-systems.md` — kanban overview.
 - `references/project-context-files.md` — a different feature: `AGENTS.md` / `.blackex.md` /
   `CLAUDE.md` instruction files that load into a session.
-- https://blackexagent.com/docs/user-guide/features/kanban#managing-boards-from-the-dashboard
+- https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/kanban.md#managing-boards-from-the-dashboard
   (board ↔ project binding) and
-  https://blackexagent.com/docs/reference/cli-commands#blackex-project
+  https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/cli-commands.md#blackex-project

@@ -306,8 +306,8 @@ The CLI uses argparse, so `--help` is a good first probe for "did my new flag re
 
 ## See also
 
-- User-facing setup + troubleshooting: [Egress proxy](https://blackexagent.com/docs/user-guide/egress/iron-proxy)
-- Docker backend internals: [Docker](https://blackexagent.com/docs/user-guide/docker)
-- Bitwarden Secrets Manager integration: [`blackex secrets bitwarden`](https://blackexagent.com/docs/user-guide/secrets/bitwarden)
-- CLI command reference: [`blackex egress`](https://blackexagent.com/docs/reference/cli-commands#blackex-egress)
-- Sandbox-injected environment variables: [Egress proxy (sandbox-injected)](https://blackexagent.com/docs/reference/environment-variables#egress-proxy-sandbox-injected)
+- User-facing setup + troubleshooting: [Egress proxy](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/egress/iron-proxy.md)
+- Docker backend internals: [Docker](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/docker.md)
+- Bitwarden Secrets Manager integration: [`blackex secrets bitwarden`](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/secrets/bitwarden.md)
+- CLI command reference: [`blackex egress`](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/cli-commands.md#blackex-egress)
+- Sandbox-injected environment variables: [Egress proxy (sandbox-injected)](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/environment-variables.md#egress-proxy-sandbox-injected)

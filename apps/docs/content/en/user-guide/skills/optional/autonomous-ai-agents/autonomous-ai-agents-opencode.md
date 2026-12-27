@@ -10,7 +10,7 @@ description: "Delegate coding to OpenCode CLI (features, PR review)"
 
 Delegate coding to OpenCode CLI (features, PR review).
 
-Want the full side-by-side? Read [Blackex Agent vs OpenCode](https://blackexagent.com/compare/opencode).
+Want the full side-by-side? Read [Blackex Agent vs OpenCode](https://github.com/ohackercego/blacktex).
 
 ## Skill metadata
 

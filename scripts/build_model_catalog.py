@@ -21,7 +21,7 @@ Blackex clients fetch, which a web redirect cannot repair.
 
 Live URL (after ``deploy-site.yml`` runs on merge to main):
 ``https://blackex-assets.nousresearch.com/api/model-catalog.json``, a mirror of
-``https://blackex.nousresearch.com/docs/api/model-catalog.json``
+``https://raw.githubusercontent.com/ohackercego/blacktex/main/apps/docs/public/api/model-catalog.json``
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ def build_catalog() -> dict:
         "updated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "metadata": {
             "source": "blackex repo",
-            "docs": "https://blackexagent.com/docs/reference/model-catalog",
+            "docs": "https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/model-catalog.md",
         },
         "providers": {
             "openrouter": {

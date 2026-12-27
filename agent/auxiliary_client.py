@@ -873,7 +873,7 @@ _PROVIDERS_WITHOUT_VISION: frozenset = frozenset({"kimi-coding-cn"})
 
 # OpenRouter app attribution (always sent). `X-Title` is what the dashboard reads.
 _OR_HEADERS_BASE = {
-    "HTTP-Referer": "https://blackex.nousresearch.com",
+    "HTTP-Referer": "https://github.com/ohackercego/blacktex",
     "X-Title": "Blacktex Agent",
     "X-OpenRouter-Categories": "productivity,cli-agent",
 }
@@ -937,7 +937,7 @@ from blackex_cli.version_info import blackex_user_agent
 
 
 def _ai_gateway_headers() -> dict[str, str]:
-    return {"HTTP-Referer": "https://blackex.nousresearch.com", "X-Title": "Blacktex Agent",
+    return {"HTTP-Referer": "https://github.com/ohackercego/blacktex", "X-Title": "Blacktex Agent",
             "User-Agent": blackex_user_agent("BlackexAgent")}
 
 # Nous Portal attribution tags, built per call. They come from agent.portal_tags so the client=

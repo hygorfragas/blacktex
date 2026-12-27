@@ -44,8 +44,8 @@ ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / "scripts" / "ci" / "catalog_core_imports"
 CATALOG = ROOT / "plugin-catalog"
 ARTIFACT = "catalog-core-imports"
-MARKETPLACE = "https://blackex.nousresearch.com/marketplace"
-CATALOG_BLOB = "https://github.com/ohackercego/blacktex/blob/main/plugin-catalog"
+MARKETPLACE = "https://github.com/ohackercego/blacktex"
+CATALOG_BLOB = "https://github.com/NousResearch/blackex/tree/main/plugin-catalog"
 # The live CI comment is one GitHub comment (65,536 characters for every section together).
 COMMENT_DETAIL_CHARS = 30_000
 

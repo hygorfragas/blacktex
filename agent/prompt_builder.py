@@ -201,7 +201,7 @@ BLACKEX_AGENT_HELP_GUIDANCE = (
     # persona (no Blacktex identity line) still learns from "Blacktex Agent itself" + "your own features" what it runs on.
     "For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — "
     "or to understand your own features, tools, or capabilities, the documentation at "
-    "https://blackex.nousresearch.com/docs is your "
+    "https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is your "
     "authoritative reference and always holds the latest, most up-to-date information. The `blackex` "
     "skill has the actual commands and proven workflows — load it with skill_view(name='blackex') "
     "before configuring, modifying, or troubleshooting Blackex so you don't guess or invent workarounds."
@@ -211,7 +211,7 @@ BLACKEX_AGENT_HELP_GUIDANCE = (
 BLACKEX_AGENT_HELP_GUIDANCE_NO_SKILLS = (
     "For help with Blacktex Agent itself — configuring, setting up, using, extending, or troubleshooting it — "
     "or to understand your own features, tools, or capabilities, the documentation at "
-    "https://blackex.nousresearch.com/docs is the "
+    "https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en is the "
     "authoritative reference and always holds the latest, most up-to-date information. Point the user there "
     "(or read it yourself if you have a way to fetch web content)."
 )

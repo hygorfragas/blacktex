@@ -178,7 +178,7 @@ blackex/
 ├── skills/                   # Habilidades incluidas (copiadas a ~/.blackex/skills/ en la instalación)
 ├── optional-skills/          # Habilidades opcionales oficiales (descubribles vía hub, no activadas por defecto)
 ├── tests/                    # Suite de tests
-├── apps/docs/                # Sitio de documentación, instalación propia (blackexagent.com/docs)
+├── apps/docs/                # Documentación fuente en el repositorio GitHub
 │
 ├── cli-config.yaml.example   # Configuración de ejemplo (copiada a ~/.blackex/config.yaml)
 └── AGENTS.md                 # Guía de desarrollo para asistentes de codificación IA

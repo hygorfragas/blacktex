@@ -908,7 +908,7 @@ export default function PluginsPage() {
               {t.pluginsPage.catalogEmpty ?? "No catalog entries match."}{" "}
               <a
                 className="underline"
-                href="https://blackexagent.com/docs/user-guide/features/plugin-catalog"
+                href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/plugin-catalog.md"
                 target="_blank"
                 rel="noreferrer"
               >

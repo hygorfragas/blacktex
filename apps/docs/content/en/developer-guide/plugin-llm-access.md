@@ -1080,7 +1080,7 @@ own model call — for any reason, structured or not — `ctx.llm`.
 
 ## Reference
 
-* Implementation: [`agent/plugin_llm.py`](https://github.com/NousResearch/blackex/blob/main/agent/plugin_llm.py)
+* Implementation: [`agent/plugin_llm.py`](https://github.com/ohackercego/blacktex/blob/main/agent/plugin_llm.py)
 * Tests: [`tests/agent/test_plugin_llm.py`](https://github.com/NousResearch/blackex/blob/main/tests/agent/test_plugin_llm.py)
 * Reference plugins (companion repo):
   * [`plugin-llm-example`](https://github.com/NousResearch/blackex-example-plugins/tree/main/plugin-llm-example) — sync structured extraction with image input

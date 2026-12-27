@@ -1929,7 +1929,7 @@ def register(ctx) -> None:
     ctx.register_platform(
         name="google_chat",
         dashboard_description="Connect Blackex to Google Chat via Cloud Pub/Sub.",
-        docs_url="https://blackexagent.com/docs/user-guide/messaging/google_chat",
+        docs_url="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/google_chat.md",
         label="Google Chat",
         adapter_factory=lambda cfg: GoogleChatAdapter(cfg),
         check_fn=_check_for_registry,

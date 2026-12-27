@@ -1170,7 +1170,7 @@ def register(ctx) -> None:
         name="whatsapp_cloud", label="WhatsApp Business (Cloud)", adapter_factory=WhatsAppCloudAdapter,
         dashboard_label="WhatsApp Cloud API",
         dashboard_description="Use Blackex via Meta's hosted WhatsApp Cloud API (no local bridge).",
-        docs_url="https://blackexagent.com/docs/user-guide/messaging/whatsapp-cloud",
+        docs_url="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md",
         check_fn=check_whatsapp_cloud_requirements, is_connected=_is_connected,
         config_connected_fn=config_connected_extra("phone_number_id", "access_token"),
         required_env=["WHATSAPP_CLOUD_PHONE_NUMBER_ID", "WHATSAPP_CLOUD_ACCESS_TOKEN"],

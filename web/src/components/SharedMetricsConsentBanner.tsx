@@ -5,7 +5,7 @@ import { useProfileScope } from "@/contexts/useProfileScope";
 import { useI18n } from "@/i18n";
 
 const DOCS_URL =
-  "https://blackexagent.com/docs/developer-guide/relay-shared-metrics";
+  "https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md";
 const STORAGE_KEY = "sharedMetricsOfferDismissed";
 
 /**

@@ -1,8 +1,7 @@
 name: Deploy Docs (Vercel)
 
-# Uploads apps/docs as the production deployment of the blackex-docs Vercel project, which
-# blackexagent.com serves at /docs, and lets Vercel build it. Vercel hands its own builds the
-# microfrontends routing from blackex-portal; a CI token cannot read that routing through the API.
+# Uploads apps/docs as the production deployment of the blackex-docs Vercel project. Vercel
+# hands its own builds the microfrontends routing from blackex-portal; a CI token cannot read that routing through the API.
 # The upload has no Git history, so pages show no "last updated" date.
 
 on:
@@ -64,14 +63,18 @@ jobs:
           npx --yes "$VERCEL_CLI" deploy --prod --yes --json > "$RUNNER_TEMP/deployment.json"
           # The CLI nests the fields under .deployment in non-interactive mode and not otherwise.
           id=$(jq -er '(.deployment // .) | select(.readyState == "READY") | .id | strings | select(length > 0)' "$RUNNER_TEMP/deployment.json")
+          url=$(jq -er '(.deployment // .) | .url | strings | select(length > 0)' "$RUNNER_TEMP/deployment.json")
+          case "$url" in http://*|https://*) ;; *) url="https://$url" ;; esac
           echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
 
       - name: Check production serves the deployment
         env:
           DEPLOYMENT_ID: ${{ steps.deploy.outputs.id }}
-          PAGE_URL: https://blackexagent.com/docs/getting-started/installation
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.url }}
           PAGE_MARKER: '<title>Install Blackex Agent'
         run: |
+          PAGE_URL="${DEPLOYMENT_URL%/}/docs/getting-started/installation"
           current=$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
             "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID?teamId=$VERCEL_ORG_ID" \
             | jq -er '.targets.production.id | strings | select(length > 0)')

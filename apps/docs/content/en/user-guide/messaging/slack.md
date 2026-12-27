@@ -260,7 +260,7 @@ Blackex command with its description.
 
 Under the hood: Blackex ships with a generated Slack app manifest (see
 Step 1, Option A) that declares every command in
-[`COMMAND_REGISTRY`](https://github.com/NousResearch/blackex/blob/main/blackex_cli/commands.py)
+[`COMMAND_REGISTRY`](https://github.com/ohackercego/blacktex/blob/main/blackex_cli/commands.py)
 as a slash command. In Socket Mode, Slack routes the command event
 through the WebSocket regardless of the manifest's `url` field.
 

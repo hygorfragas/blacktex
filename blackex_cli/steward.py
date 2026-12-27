@@ -41,7 +41,7 @@ STEWARD_UPDATE_MESSAGES = {
         "\n"
         "Manage updates from within the desktop app.\n"
         "Prefer a self-managed source install? See:\n"
-        "  https://blackexagent.com/docs/user-guide/switching-to-source"
+        "  https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/switching-to-source.md"
     ),
     STEWARD_NIX: (
         "✗ This Blackex runs from the Nix store.\n"

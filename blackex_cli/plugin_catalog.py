@@ -46,7 +46,7 @@ CATALOG_CATEGORIES = ("desktop", "memory", "platform", "web", "tools", "voice", 
 # Tried in order. deploy-site.yml mirrors the docs feed to blackex-assets after every Pages deploy.
 LIVE_CATALOG_URLS = (
     "https://blackex-assets.nousresearch.com/api/plugin-catalog.json",
-    "https://blackex.nousresearch.com/docs/api/plugin-catalog.json",
+    "https://github.com/ohackercego/blacktex/tree/main/apps/docs/public/api",
 )
 LIVE_CATALOG_TTL_SECONDS = 6 * 60 * 60
 # Offline pins expire, but cached removals remain a permanent kill list.

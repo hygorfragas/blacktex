@@ -15,7 +15,7 @@ from datetime import UTC
 # Attribution headers (same values as OpenRouter / Vercel / Fireworks); via
 # default_headers so they survive model switches and credential rotation.
 _ATTRIBUTION_HEADERS = {
-    "HTTP-Referer": "https://blackex.nousresearch.com",
+    "HTTP-Referer": "https://github.com/ohackercego/blacktex",
     "X-Title": "Blackex Agent",
     "User-Agent": lambda: blackex_user_agent("BlackexAgent"),
 }

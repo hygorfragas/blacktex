@@ -392,7 +392,7 @@ Plugin id 对于扁平 plugin 是 manifest 中的 `name:` 字段，对于嵌套 
 
 ## 参考资料
 
-* 实现：[`agent/plugin_llm.py`](https://github.com/NousResearch/blackex/blob/main/agent/plugin_llm.py)
+* 实现：[`agent/plugin_llm.py`](https://github.com/ohackercego/blacktex/blob/main/agent/plugin_llm.py)
 * 测试：[`tests/agent/test_plugin_llm.py`](https://github.com/NousResearch/blackex/blob/main/tests/agent/test_plugin_llm.py)
 * 参考 plugin（配套仓库）：
   * [`plugin-llm-example`](https://github.com/NousResearch/blackex-example-plugins/tree/main/plugin-llm-example) — 带图像输入的同步结构化提取

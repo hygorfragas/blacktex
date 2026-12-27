@@ -61,7 +61,7 @@ FIRST_TASKS: tuple[FirstTask, ...] = (
         "blackex", "Explain how Blackex works", lambda facts, picks: False, ("blackex", "claude-design", "p5js"),
         goal="build a living page that shows how Blackex works, from the real docs and this install",
         steps=(
-            "Read https://blackexagent.com/docs/llms.txt once with web_extract. Open a page only to "
+            "Read https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en once with web_extract. Open a page only to "
             "check a fact you show.",
             "Read this install: the model, how many skills are installed, the connected apps, and what this chat did "
             "(tools called, skills loaded, their name and picks).",

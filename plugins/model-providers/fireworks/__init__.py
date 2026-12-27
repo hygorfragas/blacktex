@@ -34,7 +34,7 @@ fireworks = FireworksProfile(
     # Attribution headers (canonical Blackex set); via default_headers so they
     # survive switch_model and credential rotation.
     default_headers=LazyHeaders({
-        "HTTP-Referer": "https://blackex.nousresearch.com",
+        "HTTP-Referer": "https://github.com/ohackercego/blacktex",
         "X-Title": "Blackex Agent",
         "User-Agent": lambda: blackex_user_agent("BlackexAgent"),
     }),

@@ -3,7 +3,7 @@
   "updated_at": "2026-12-21T20:05:50Z",
   "metadata": {
     "source": "blackex repo",
-    "docs": "https://blackexagent.com/docs/reference/model-catalog"
+    "docs": "https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/model-catalog.md"
   },
   "providers": {
     "openrouter": {

@@ -10,7 +10,7 @@ description: "Delegate coding to Claude Code CLI (features, PRs)"
 
 Delegate coding to Claude Code CLI (features, PRs).
 
-Want the full side-by-side? Read [Blackex Agent vs Claude Code](https://blackexagent.com/compare/claude-code).
+Want the full side-by-side? Read [Blackex Agent vs Claude Code](https://github.com/ohackercego/blacktex).
 
 ## Skill metadata
 

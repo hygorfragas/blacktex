@@ -2,7 +2,7 @@
   "title": "Blackex Agent",
   "pages": [
     "user-stories",
-    "external:[Browse the Marketplace](https://blackexagent.com/marketplace)",
+    "external:[Browse the Marketplace](https://github.com/ohackercego/blacktex)",
     "getting-started",
     "user-guide",
     "user-guide/features",
@@ -11,6 +11,6 @@
     "guides",
     "developer-guide",
     "reference",
-    "external:[Compare Blackex Agent](https://blackexagent.com/compare)"
+    "external:[Compare Blackex Agent](https://github.com/ohackercego/blacktex)"
   ]
 }

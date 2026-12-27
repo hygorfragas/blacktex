@@ -43,7 +43,7 @@ Use `terminal` with the Python from a PM-prepared Blackex source checkout. The
 Blackex with raw pip or project-discovering `uv run`.
 
 From that checkout, first follow the isolated development-home setup in
-[Package Management](https://blackexagent.com/docs/reference/package-management#developer-workflow),
+[Package Management](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/package-management.md#developer-workflow),
 then prepare the extra and reactivate before running the helper:
 
 ```bash

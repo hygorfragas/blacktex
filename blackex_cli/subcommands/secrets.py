@@ -10,7 +10,7 @@ def build_secrets_parser(subparsers) -> None:
         description="Pull API keys from an external secret manager at process startup "
             "instead of storing them in ~/.blackex/.env.  Supports Bitwarden "
             "Secrets Manager and 1Password.  See: "
-            "https://blackexagent.com/docs/user-guide/secrets/")
+            "https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/secrets/index.md")
     secrets_subparsers = secrets_parser.add_subparsers(dest="secrets_command")
 
     secrets_bw = secrets_subparsers.add_parser(

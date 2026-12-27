@@ -142,7 +142,7 @@ function startLabel(from, to) {
 export const SPEC = {
   windows: {
     install: [
-      // irm https://blackex.nousresearch.com/install.ps1 | iex
+      // irm https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.ps1 | iex
       { method: 'installer-script' },
       // The same one-liner with -IncludeDesktop: builds Blackex.exe AND
       // registers Start Menu / Desktop shortcuts, so it is a second real

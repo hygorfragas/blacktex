@@ -1,12 +1,12 @@
 name: Docs Search Monitor
 
-# Live check that search works on blackexagent.com/docs. Search
+# Live check that search works when a docs deployment URL is configured. Search
 # broke in production twice in one month with every build green (a deleted
 # Algolia search key, then Vercel access controls), because nothing ever
 # exercised the deployed site.
 #
-# The public URL serves the pinned Pages site until traffic switches to
-# Fumadocs. Test the deployed index and both languages on either site.
+# The project has no public docs domain. Without DOCS_URL the probe skips;
+# set it only for a deployment URL that is actually available.
 #
 # Runs every 6 hours and after every Deploy Site run. This workflow holds no
 # notification secrets: a failing probe turns the run red and records each
@@ -54,6 +54,7 @@ jobs:
         timeout-minutes: 9
         env:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/pw
+          DOCS_URL: ${{ vars.DOCS_URL }}
         run: |
           # One retry after a pause so a transient blip never pages anyone.
           # Only the retry writes annotations, so a run that recovers on the
