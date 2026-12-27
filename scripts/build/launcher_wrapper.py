@@ -123,6 +123,8 @@ def main(argv=None):
     importlib.import_module("blackex_bootstrap")
     module = importlib.import_module(HERMES_ENTRY_MODULE)
     target = getattr(module, HERMES_ENTRY_FUNC)
+    # PM's currency guard must recognize this as the launcher's child process.
+    sys._blackex_relaunched = True
     # main() reads sys.argv; hand it the real argv (argv[0] stays the
     # launcher path, exactly like a console-script entry point).
     return target()

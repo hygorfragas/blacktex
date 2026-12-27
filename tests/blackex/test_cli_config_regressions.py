@@ -10,7 +10,7 @@ from blackex_cli.cli_init_mixin import _gateway_launch
 from blackex_cli.config_migrations import plan_migrations
 from blackex_cli.gateway_session_store import _creation_policy
 from blackex_cli._launchers import mint_launcher, runtime_command
-from scripts.build.launchers import write_launchers
+from scripts.build.launchers import render_wrapper, write_launchers
 
 
 def test_cli_sends_configured_custom_model_and_provider_without_model_flag():
@@ -29,6 +29,13 @@ def test_cli_sends_configured_custom_model_and_provider_without_model_flag():
 
     assert request["model"] == model
     assert request["provider"] == "custom"
+
+
+def test_minted_wrapper_marks_relaunch_before_cli_entry():
+    wrapper = render_wrapper("blackex_cli.main:main", "src", "venv/lib/site-packages")
+    marker = "sys._blackex_relaunched = True"
+    assert marker in wrapper
+    assert wrapper.index(marker) < wrapper.index("return target()")
 
 
 def test_generated_posix_launcher_has_clean_lf_shebang(tmp_path):

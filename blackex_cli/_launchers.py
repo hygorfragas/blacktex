@@ -744,7 +744,7 @@ def _write_shell(target: Path, command: list[str]) -> Path | None:
         pass
 
     def write(staging: Path) -> None:
-        staging.write_bytes(body.encode("utf-8"))
+        staging.write_text(body, encoding="utf-8", newline="\n")
         staging.chmod(0o755)
 
     return _write_atomic(target, write)
