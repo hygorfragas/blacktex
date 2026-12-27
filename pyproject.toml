@@ -612,6 +612,7 @@ requires = ["setuptools==84.2.1", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [project.scripts]
+blacktex = "blackex_cli.main:main"
 blackex = "blackex_cli.main:main"
 blackex-agent = "agent.legacy_cli:main"
 blackex-acp = "acp_adapter.entry:main"

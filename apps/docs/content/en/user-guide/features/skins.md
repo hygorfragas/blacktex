@@ -100,8 +100,8 @@ Text strings used throughout the CLI interface.
 
 | Key | Description | Default |
 |-----|-------------|---------|
-| `agent_name` | Name shown in banner title and status display | `Blackex Agent` |
-| `welcome` | Welcome message shown at CLI startup | `Welcome to Blackex Agent! Type your message or /help for commands.` |
+| `agent_name` | Name shown in banner title and status display | `Blacktex Agent` |
+| `welcome` | Welcome message shown at CLI startup | `Welcome to Blacktex Agent! Type your message or /help for commands.` |
 | `goodbye` | Message shown on exit | `Goodbye! ☤` |
 | `response_label` | Label on the response box header | ` ☤ Blackex ` |
 | `prompt_symbol` | Symbol before the user input prompt (bare token, renderers add a trailing space) | `❯` |

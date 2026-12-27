@@ -1229,7 +1229,7 @@ stage_config() {
 has_terminal() { (: </dev/tty) 2>/dev/null; }
 
 save_gateway_decline() {
-    "$INSTALL_DIR/.blacktex/bin/blackex" gateway install --decline </dev/null \
+    "$INSTALL_DIR/.blacktex/bin/blacktex" gateway install --decline </dev/null \
         || log_warn "could not save the gateway service choice"
 }
 
@@ -1238,14 +1238,14 @@ stage_setup() {
     # Save --no-gateway-service before setup runs, so setup never asks about the service.
     if [ "$GATEWAY_SERVICE" = decline ]; then save_gateway_decline; fi
     if ! has_terminal; then
-        log "setup skipped (no terminal); run 'blackex setup' after install"
+        log "setup skipped (no terminal); run 'blacktex setup' after install"
         return 0
     fi
-    "$INSTALL_DIR/.blacktex/bin/blackex" setup </dev/tty || fail "setup failed" setup_failed
+    "$INSTALL_DIR/.blacktex/bin/blacktex" setup </dev/tty || fail "setup failed" setup_failed
 }
 
 stage_gateway() {
-    local blackex="$INSTALL_DIR/.blacktex/bin/blackex" status=""
+    local blackex="$INSTALL_DIR/.blacktex/bin/blacktex" status=""
     case "$GATEWAY_SERVICE" in
         decline) save_gateway_decline; return 0 ;;
         install)
@@ -1257,17 +1257,17 @@ stage_gateway() {
             case "$status" in
                 *'"enabled":true'*) ;;
                 *) STAGE_REASON="gateway service not enabled"
-                   log_warn "gateway service not installed; run 'blackex gateway install' later" ;;
+                   log_warn "gateway service not installed; run 'blacktex gateway install' later" ;;
             esac
             return 0 ;;
     esac
     if [ "$NON_INTERACTIVE" = true ]; then return 0; fi
     if ! has_terminal; then
-        log "gateway setup skipped (no terminal); run 'blackex gateway install' after install"
+        log "gateway setup skipped (no terminal); run 'blacktex gateway install' after install"
         return 0
     fi
     # Setup installs the service when it handles the gateway; ask only if it did not.
-    "$INSTALL_DIR/.blacktex/bin/blackex" gateway install --if-missing </dev/tty || fail "gateway installation failed" gateway_failed
+    "$INSTALL_DIR/.blacktex/bin/blacktex" gateway install --if-missing </dev/tty || fail "gateway installation failed" gateway_failed
 }
 
 stage_complete() {
@@ -1281,17 +1281,17 @@ stage_complete() {
         mv -f "$INSTALL_DIR/.blacktex-bootstrap-complete.tmp" "$INSTALL_DIR/.blacktex-bootstrap-complete"
     fi
     if [ -n "$CHANNEL" ]; then
-        "$INSTALL_DIR/.blacktex/bin/blackex" update --set-channel "$CHANNEL" \
+        "$INSTALL_DIR/.blacktex/bin/blacktex" update --set-channel "$CHANNEL" \
             || fail "could not save the $CHANNEL update channel" other
     fi
-    log_success "Blackex Agent install complete. Run: blackex"
+    log_success "Blacktex Agent install complete. Run: blacktex (blackex remains an alias)"
 }
 
 print_path_reload_hint() {
     # The rc files only reach shells started later, and this installer is
     # always a child (`curl | bash`, `bash install.sh`) that cannot change its
     # parent's PATH. The inherited PATH is the parent's, so it says whether
-    # the user can run `blackex` right away.
+    # the user can run `blacktex` right away.
     case ":$PATH:" in *":$HOME/.local/bin:"*|*":$HOME/.local/bin/:"*) return 0 ;; esac
     local rc
     local login_shell="${SHELL:-}"
@@ -1301,7 +1301,7 @@ print_path_reload_hint() {
         bash|"") rc="source ~/.bashrc" ;;
         *) rc=". ~/.profile" ;;
     esac
-    log "Reload your shell to use blackex: open a new terminal, or run: $rc"
+    log "Reload your shell to use blacktex: open a new terminal, or run: $rc"
 }
 
 run_stage() (

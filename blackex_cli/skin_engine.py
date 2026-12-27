@@ -56,9 +56,9 @@ def _wings(*glyphs) -> list[list[str]]:
             for g in glyphs]
 
 
-# Branding shared by every Blackex-named built-in (mono/daylight override help_header).
+# Branding shared by every Blacktex-named built-in (mono/daylight override help_header).
 _BLACKEX_BRANDING: dict[str, str] = _branding(
-    "Blackex", "☤", "Goodbye! ☤", prompt="❯", help_header="(^_^)? Available Commands")
+    "Blacktex", "☤", "Goodbye! ☤", prompt="❯", help_header="(^_^)? Available Commands")
 
 _BUILTIN_SKINS: dict[str, dict[str, Any]] = {
     "default": {

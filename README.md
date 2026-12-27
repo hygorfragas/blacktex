@@ -31,15 +31,15 @@ pip install -e .
 blacktex setup
 ```
 
-`blackex setup` asks what it needs (model, keys, channels) and finishes the configuration. Use the canonical launcher in these modes:
+`blacktex setup` asks what it needs (model, keys, channels) and finishes the configuration. Use the official `blacktex` command in these modes:
 
 ```bash
-blackex                    # interactive terminal CLI
-blackex -q "..."           # one-shot prompt
-blackex gateway            # connect Telegram, Discord, WhatsApp, Slack, Signal, Email and more
+blacktex                    # interactive terminal CLI
+blacktex -q "..."           # one-shot prompt
+blacktex gateway            # connect Telegram, Discord, WhatsApp, Slack, Signal, Email and more
 ```
 
-The interactive command opens the full terminal CLI. The one-shot command runs a single prompt and exits. The gateway command starts the messaging gateway. See the [CLI guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) and [messaging gateway guide](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en/user-guide/messaging) for details. The 43 offensive tools are in the toolset on every platform.
+The interactive command opens the full terminal CLI. The one-shot command runs a single prompt and exits. The gateway command starts the messaging gateway. `blackex` remains available as a compatibility alias for `blacktex`. See the [CLI guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) and [messaging gateway guide](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en/user-guide/messaging) for details. The 43 offensive tools are in the toolset on every platform.
 
 ## How an engagement works
 
@@ -85,11 +85,11 @@ Observation is not classification. What the agent saw is fact; what it suspects 
 
 ### Finding verification
 
-`blackex_verify_sqli` and `blackex_verify_timing` capture the requests and responses they send.
+`blacktex_verify_sqli` and `blacktex_verify_timing` capture the requests and responses they send.
 They return separate `baseline_traffic_ids` and `proof_traffic_ids`; only a `confirmed` verdict
 promotes the exact exchanges used by the verifier into proof candidates. Record the finding with
 its PoC, attach the baseline as `baseline` and the returned proof IDs as `proof`, then call
-`blackex_prove_goal`. A finding remains a hypothesis until that evidence is attached. Manually
+`blacktex_prove_goal`. A finding remains a hypothesis until that evidence is attached. Manually
 recorded exchanges and generic probes can support an investigation, but cannot confirm a finding.
 Goal proof rechecks capture hashes and current scope, and reopens the goal if that proof no longer
 validates.

@@ -21,7 +21,7 @@ def _is_windows() -> bool:
 #: managed binary dir (the default Blackex root's ``bin``, next to uv.exe)
 #: on the user PATH. Keep in lockstep with WINDOWS_BIN_LAUNCHERS in
 #: blackex_cli/_launchers.py and scripts/install.ps1.
-_WINDOWS_BIN_LAUNCHERS = ("blackex", "blackex-acp")
+_WINDOWS_BIN_LAUNCHERS = ("blacktex", "blackex", "blackex-acp")
 
 
 def _normalize_windows_path(value) -> str:

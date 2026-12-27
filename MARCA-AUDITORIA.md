@@ -16,6 +16,13 @@ Busca literal, case-insensitive, nos arquivos rastreados por Git da árvore de t
 
 ## Complemento: fonte oficial das docs e URLs (2026-12-27)
 
+## Complemento: nome do comando e saudação (2026-12-27)
+
+`blacktex` é o nome oficial do executável e da marca exibida na saudação padrão (`Blacktex Agent`).
+`blackex` permanece publicado como alias de compatibilidade e seus paths e identificadores internos
+continuam presentes onde removê-los quebraria instalações existentes, serviços ou atualizações.
+Skins personalizados mantêm o nome configurado pelo usuário.
+
 O projeto não opera domínio web nem site público próprio. A fonte canônica de código e documentação é `https://github.com/ohackercego/blacktex`. Links para páginas de documentação e banners agora apontam para arquivos/árvores desse repositório; os installers usam `raw.githubusercontent.com/ohackercego/blacktex/main/scripts/...`. Links de docs anteriormente atribuídos a domínios web foram substituídos. Mirrors de dados como `blackex-assets.nousresearch.com` continuam sendo endpoints de serviço, não sites de documentação.
 
 As ocorrências e linhas do inventário abaixo são a fotografia da auditoria inicial. Esta decisão posterior supersede as classificações antigas de URLs/domínios; os destinos ativos foram atualizados e os links preservados no relatório foram redirecionados para o repositório.

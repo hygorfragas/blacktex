@@ -82,6 +82,21 @@ def test_minted_wrapper_marks_relaunch_before_cli_entry():
     assert checkout_launcher.index("if not sys.argv[1:]") < checkout_launcher.index(
         "runpy.run_module('run_agent'"
     )
+    official_launcher = _launcher_script("blacktex", Path(__file__).parents[2], None)
+    for launcher in (official_launcher, checkout_launcher):
+        assert marker in launcher
+        assert "runpy.run_path(" in launcher
+        assert "runpy.run_module('blackex_cli.main'" in launcher
+        assert "runpy.run_module('run_agent'" in launcher
+
+
+def test_launcher_publication_includes_official_and_compatibility_names():
+    from blackex_cli._launchers import ENTRY_POINTS, WINDOWS_BIN_LAUNCHERS
+
+    assert "blacktex" in ENTRY_POINTS
+    assert "blackex" in ENTRY_POINTS
+    assert "blacktex" in WINDOWS_BIN_LAUNCHERS
+    assert "blackex" in WINDOWS_BIN_LAUNCHERS
 
 
 def test_generated_posix_launcher_has_clean_lf_shebang(tmp_path):

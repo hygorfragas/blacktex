@@ -102,7 +102,7 @@ def installation_command(repo_root: Path, args=(), *, module: str = "blackex_cli
         return [str(sealed), *prefix, *args]
     if resolve_store_python(root) is None:
         return runtime_command(root, args, module=module, python=python, home=home)
-    return [str(root / ".blacktex" / "bin" / "blackex"), *prefix, *args]
+    return [str(root / ".blacktex" / "bin" / "blacktex"), *prefix, *args]
 
 
 def sealed_service_launcher(repo_root: Path) -> Path | None:
@@ -110,14 +110,14 @@ def sealed_service_launcher(repo_root: Path) -> Path | None:
 
     Publishing a launcher into the app breaks its code signature, and the next app update deletes
     it. The app's own launcher keeps its path across updates and caches bytecode outside the app.
-    The canonical name, never a channel's qualified alias: gateway identity checks match ``blackex``.
+    The canonical name, never a channel's qualified alias: gateway identity checks match ``blacktex``.
     Only macOS: a Linux bundle is an AppImage that mounts at a new path on every launch.
     """
     root = Path(repo_root).resolve()
     if sys.platform != "darwin" or not _is_bundled_payload(root):
         return None
     commands = payload_command_dir(root)
-    launcher = commands / "blackex" if commands is not None else None
+    launcher = commands / "blacktex" if commands is not None else None
     return launcher if launcher is not None and launcher.is_file() else None
 
 
@@ -129,11 +129,12 @@ def publishes_service_launcher(repo_root: Path) -> bool:
 
 #: Launcher command names — keep in lockstep with scripts/install.ps1
 #: Publish-UserCommand and blackex_cli/_install_repair.py.
-WINDOWS_BIN_LAUNCHERS = ("blackex", "blackex-acp")
+WINDOWS_BIN_LAUNCHERS = ("blacktex", "blackex", "blackex-acp")
 
 #: command name -> (entry module, callable) — mirrors pyproject.toml
 #: [project.scripts].
 ENTRY_POINTS = {
+    "blacktex": ("blackex_cli.main", "main"),
     "blackex": ("blackex_cli.main", "main"),
     "blackex-acp": ("acp_adapter.entry", "main"),
 }
@@ -684,24 +685,24 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
                       .replace("__CLOSURE__", repr(RECOVERY_CLOSURE))
                       .replace("__ROOT__", repr(root)))  # last: a path is never re-substituted
     entry_code = ("import runpy\nrunpy.run_module('run_agent', run_name='__main__', alter_sys=True)\nsys.exit(0)\n"
-                  if name == "blackex" else
+                  if name in {"blacktex", "blackex"} else
                   f"from {module} import {func}\n"
                   "sys.argv[0] = re.sub(r'(-script\\.pyw|\\.exe)?$', '', sys.argv[0])\n"
                   f"sys.exit({func}())\n")
-    mark_relaunch = "sys._blackex_relaunched = True\n" if name == "blackex" else ""
+    mark_relaunch = "sys._blackex_relaunched = True\n" if name in {"blacktex", "blackex"} else ""
     interactive_entry = (
         "if not sys.argv[1:]:\n"
         "    import runpy\n"
         f"    runpy.run_path({str(Path(root) / 'cli.py')!r}, run_name='__main__')\n"
         "    sys.exit(0)\n"
-        if name == "blackex" else ""
+        if name in {"blacktex", "blackex"} else ""
     )
     gateway_entry = (
         "if sys.argv[1:2] == ['gateway']:\n"
         "    import runpy\n"
         "    runpy.run_module('blackex_cli.main', run_name='__main__', alter_sys=True)\n"
         "    sys.exit(0)\n"
-        if name == "blackex" else ""
+        if name in {"blacktex", "blackex"} else ""
     )
     return (
         # The repair's own stdlib, bound before the checkout root goes on sys.path: a stdlib-named
@@ -781,18 +782,18 @@ def _owns_launcher(target: Path, root: Path) -> bool:
     except (OSError, UnicodeError, ValueError):
         return False
     paths = {str(root / p) for p in (
-        "blackex", "run_agent.py", "venv/bin/python", "venv/bin/python3",
-        "venv/bin/blackex",
-        ".blackex/bin/blackex", ".blackex/bin/blackex-acp",
+        "blacktex", "blackex", "run_agent.py", "venv/bin/python", "venv/bin/python3",
+        "venv/bin/blackex", "venv/bin/blacktex",
+        ".blacktex/bin/blacktex", ".blacktex/bin/blackex", ".blacktex/bin/blackex-acp",
     )}
     # Current store launchers pass this Python bootstrap as one shell argument.
     bootstrap = f"sys.path.insert(0, {str(root)!r})"
     if paths.intersection(tokens) or any(bootstrap in token for token in tokens):
         return True
-    # The historical updater wrote ACP as a sibling-blackex forwarder. Adopt
+    # The historical updater wrote ACP as a sibling-blacktex forwarder. Adopt
     # it only when that sibling demonstrably belongs to this installation.
     if target.name == "blackex-acp":
-        sibling = target.with_name("blackex")
+        sibling = target.with_name("blacktex")
         return (tokens == ["exec", str(sibling), "acp", "$@"]
                 and _owns_launcher(sibling, root))
     return False
@@ -810,8 +811,8 @@ def _publish_conveniences(root: Path, out_dir: Path, names, *, create: bool = Tr
         if (not create or target.exists() or target.is_symlink()) and not _owns_launcher(target, root):
             continue
         before = target.lstat().st_mtime_ns if target.exists() or target.is_symlink() else None
-        command = ([str(root / ".blackex/bin/blackex"), "--run-module", "run_agent"]
-                   if name == "blackex" else [str(root / ".blackex/bin" / name)])
+        command = ([str(root / ".blacktex/bin/blacktex")]
+                   if name == "blackex" else [str(root / ".blacktex/bin" / name)])
         if _write_shell(target, command) is None:
             raise OSError(f"could not publish launcher {target}")
         published[target] = before != target.lstat().st_mtime_ns
@@ -1378,7 +1379,7 @@ def _is_bundled_payload(root: Path) -> bool:
 
 
 def _symlink_sealed_launchers(payload_bin) -> dict:
-    """Link ~/.local/bin/{blackex,blackex,blackex-acp} at a sealed
+    """Link ~/.local/bin/{blacktex,blackex,blackex-acp} at a sealed
     bundle's own prebuilt shims (macOS only).
 
     Symlinks, not copies: the shims are signed as part of the app bundle,
@@ -1396,7 +1397,7 @@ def _symlink_sealed_launchers(payload_bin) -> dict:
     written: list[str] = []
     try:
         link_dir.mkdir(parents=True, exist_ok=True)
-        for name in ("blackex", "blackex", "blackex-acp"):
+        for name in ("blacktex", "blackex", "blackex-acp"):
             source = payload_bin / name
             if not source.is_file():
                 continue
