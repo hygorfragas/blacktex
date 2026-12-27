@@ -683,6 +683,11 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
                       .replace("__INIT__", repr(RECOVERY_CLOSURE_INIT))
                       .replace("__CLOSURE__", repr(RECOVERY_CLOSURE))
                       .replace("__ROOT__", repr(root)))  # last: a path is never re-substituted
+    entry_code = ("import runpy\nrunpy.run_module('run_agent', run_name='__main__', alter_sys=True)\nsys.exit(0)\n"
+                  if name == "blackex" else
+                  f"from {module} import {func}\n"
+                  "sys.argv[0] = re.sub(r'(-script\\.pyw|\\.exe)?$', '', sys.argv[0])\n"
+                  f"sys.exit({func}())\n")
     return (
         # The repair's own stdlib, bound before the checkout root goes on sys.path: a stdlib-named
         # file in the tree must not run in its place ahead of the closure's verification. The first
@@ -725,9 +730,7 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
         "    del sys.argv[1]\n"
         "    runpy.run_module(module, run_name='__main__', alter_sys=True)\n"
         "    sys.exit(0)\n"
-        f"from {module} import {func}\n"
-        "sys.argv[0] = re.sub(r'(-script\\.pyw|\\.exe)?$', '', sys.argv[0])\n"
-        f"sys.exit({func}())\n"
+        + entry_code
     )
 
 
@@ -741,7 +744,7 @@ def _write_shell(target: Path, command: list[str]) -> Path | None:
         pass
 
     def write(staging: Path) -> None:
-        staging.write_text(body, encoding="utf-8", newline="\n")
+        staging.write_bytes(body.encode("utf-8"))
         staging.chmod(0o755)
 
     return _write_atomic(target, write)

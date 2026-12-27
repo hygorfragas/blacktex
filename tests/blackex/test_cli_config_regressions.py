@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from blackex_cli.cli_init_mixin import _gateway_launch
 from blackex_cli.config_migrations import plan_migrations
 from blackex_cli.gateway_session_store import _creation_policy
-from blackex_cli._launchers import _launcher_script, mint_launcher, runtime_command
+from blackex_cli._launchers import mint_launcher, runtime_command
 from scripts.build.launchers import write_launchers
 
 
@@ -51,7 +51,7 @@ def test_generated_posix_launcher_has_clean_lf_shebang(tmp_path):
     assert b"\r" not in runner_bytes
 
 
-def test_minted_closure_launcher_has_clean_shebang_and_runs_without_isolated_mode(tmp_path):
+def test_minted_closure_launcher_keeps_lf_and_accepts_both_query_forms(tmp_path):
     root = Path(__file__).parents[2]
     command_dir = tmp_path / ".blackex" / "bin"
     command_dir.mkdir(parents=True)
@@ -65,10 +65,14 @@ def test_minted_closure_launcher_has_clean_shebang_and_runs_without_isolated_mod
 
     home = tmp_path / "home"
     env = {**os.environ, "BLACKEX_HOME": str(home), "PYTHONPATH": str(tmp_path / "invalid")}
-    done = subprocess.run([str(launcher), "--version"], env=env, capture_output=True, text=True, timeout=30,
-                          check=False)
-    assert done.returncode == 0, done.stderr
-    assert "Blacktex Agent" in done.stdout or "Blackex Agent" in done.stdout
+    positional = subprocess.run([str(launcher), "hello", "--list-tools"], env=env, capture_output=True,
+                                text=True, timeout=30, check=False)
+    query_flag = subprocess.run([str(launcher), "--query", "hello", "--list-tools"], env=env,
+                                capture_output=True, text=True, timeout=30, check=False)
+    for done in (positional, query_flag):
+        assert done.returncode == 0, done.stderr
+        assert "not a `blackex` command" not in done.stderr
+        assert "Available Tools" in done.stdout or "Available tools" in done.stdout
 
 
 def test_runtime_command_preserves_model_config_with_ambient_python_overrides_isolated(tmp_path):
