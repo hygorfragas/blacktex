@@ -796,6 +796,9 @@ def _owns_launcher(target: Path, root: Path) -> bool:
         sibling = target.with_name("blacktex")
         return (tokens == ["exec", str(sibling), "acp", "$@"]
                 and _owns_launcher(sibling, root))
+    if target.name in {"blacktex", "blackex"}:
+        canonical = str(root / ".blacktex" / "bin" / "blacktex")
+        return tokens == ["exec", canonical, "$@"]
     return False
 
 
@@ -812,7 +815,7 @@ def _publish_conveniences(root: Path, out_dir: Path, names, *, create: bool = Tr
             continue
         before = target.lstat().st_mtime_ns if target.exists() or target.is_symlink() else None
         command = ([str(root / ".blacktex/bin/blacktex")]
-                   if name == "blackex" else [str(root / ".blacktex/bin" / name)])
+                   if name in {"blacktex", "blackex"} else [str(root / ".blacktex/bin" / name)])
         if _write_shell(target, command) is None:
             raise OSError(f"could not publish launcher {target}")
         published[target] = before != target.lstat().st_mtime_ns
@@ -1117,7 +1120,9 @@ def ensure_install_launchers(repo_root: Path, out_dir: Path) -> list[str]:
     if len(written) != len(WINDOWS_BIN_LAUNCHERS):
         return []
     if not _is_windows():
-        return [str(path) for path in _publish_conveniences(root, Path(out_dir), WINDOWS_BIN_LAUNCHERS)]
+        published = _publish_conveniences(root, Path(out_dir), WINDOWS_BIN_LAUNCHERS)
+        return [str(Path(out_dir) / name) for name in WINDOWS_BIN_LAUNCHERS
+                if Path(out_dir) / name in published]
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     return [str(path) for name in WINDOWS_BIN_LAUNCHERS
             if (path := stage_launcher(name, root, Path(out_dir))) is not None]
