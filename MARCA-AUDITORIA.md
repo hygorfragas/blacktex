@@ -23,6 +23,13 @@ Busca literal, case-insensitive, nos arquivos rastreados por Git da árvore de t
 continuam presentes onde removê-los quebraria instalações existentes, serviços ou atualizações.
 Skins personalizados mantêm o nome configurado pelo usuário.
 
+## Complemento: marca visível no TUI (2026-12-27)
+
+Removido `Nous Research` das linhas do modelo no status bar do CLI e no painel de sessão do TUI;
+agora aparece `Blacktex Agent`. O banner compacto usa `BLACKTEX AGENT`, e a tagline traduzível e os
+textos de autorização do overlay de billing também foram atualizados para não atribuir a UI ao nome
+upstream. Endpoints e contratos do portal permanecem inalterados.
+
 O projeto não opera domínio web nem site público próprio. A fonte canônica de código e documentação é `https://github.com/ohackercego/blacktex`. Links para páginas de documentação e banners agora apontam para arquivos/árvores desse repositório; os installers usam `raw.githubusercontent.com/ohackercego/blacktex/main/scripts/...`. Links de docs anteriormente atribuídos a domínios web foram substituídos. Mirrors de dados como `blackex-assets.nousresearch.com` continuam sendo endpoints de serviço, não sites de documentação.
 
 As ocorrências e linhas do inventário abaixo são a fotografia da auditoria inicial. Esta decisão posterior supersede as classificações antigas de URLs/domínios; os destinos ativos foram atualizados e os links preservados no relatório foram redirecionados para o repositório.
