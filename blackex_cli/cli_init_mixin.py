@@ -42,14 +42,16 @@ def _adopt_gateway_toolsets(cli, store):
 def _gateway_launch(cli):
     """This run's explicit launch flags as gateway ``session.create`` policy (main handed them to AIAgent)."""
     explicit_model = getattr(cli, "_explicit_model_override", False)
-    # Without -m only a TYPED `--provider` is a pick (a config-default alias's provider is the gateway's to
-    # resolve), and only for a NEW session: on a resume the frozen route stands. Its model is never sent:
-    # the owner fills the entry default, which must not be alias-decoded like a typed -m.
+    # Explicit picks remain authoritative. With no -m, forward the model and provider that the CLI has
+    # already resolved as a fallback for session.create; this keeps custom config defaults intact when
+    # the gateway's config view cannot resolve the same entry. Resumes keep their frozen route.
     provider = getattr(cli, "_explicit_provider" if explicit_model else "_typed_provider", None)
     resumed = getattr(cli, "_resumed", False)
+    if not explicit_model and not resumed:
+        provider = provider or getattr(cli, "provider", None)
     if provider in {"", "auto"} or (not explicit_model and resumed):
         provider = None
-    model = cli.model if explicit_model else None
+    model = cli.model if explicit_model or not resumed else None
     alias_route = None if explicit_model or resumed else getattr(cli, "_default_alias_route", None)
     if alias_route:
         model, provider = alias_route["model"], alias_route["provider"]

@@ -1420,6 +1420,10 @@ def resolve_runtime_provider(*, requested: Optional[str] = None, explicit_api_ke
     requested_provider, explicit_base_url = expand_direct_api_alias(requested_provider, explicit_base_url)
     _raise_if_local_alias_missing_endpoint(requested_provider, explicit_base_url)
     runtime = next(r for r in _ladder_rungs(requested_provider, explicit_api_key, explicit_base_url, target_model) if r)
+    # Runtime builders own credentials and transport, but bare custom routes do not all attach a
+    # model. Preserve the effective model on the shared runtime contract for CLI/gateway hand-offs.
+    if not runtime.get("model"):
+        runtime["model"] = str(target_model or _effective_model(_get_model_config(), None)).strip()
     _raise_for_credentialless_bare_custom(requested_provider, runtime)
     # model.openai_runtime is applied ONCE, after the ladder: every rung (pool, OAuth store,
     # explicit --api-key/--base-url, env key) hardcodes the wire api_mode for openai/openai-codex,

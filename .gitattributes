@@ -117,3 +117,6 @@ tests/fixtures/prompt_surface/** text eol=lf
 /tools/write_approval.py linguist-generated=true
 /toolsets.py linguist-generated=true
 # END shims
+
+# POSIX environment runner; CRLF is parsed as part of the shebang interpreter path.
+/scripts/run-in-blackex-env text eol=lf

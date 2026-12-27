@@ -304,7 +304,7 @@ class CLIAgentSetupMixin:
             return False
         api_key = runtime.get("api_key")
         base_url = runtime.get("base_url")
-        resolved_provider = runtime.get("provider", "openrouter")
+        resolved_provider = runtime.get("provider") or self.requested_provider or "openrouter"
         resolved_routing = (
             resolved_provider, runtime.get("api_mode", self.api_mode), runtime.get("command"),
             list(runtime.get("args") or []))

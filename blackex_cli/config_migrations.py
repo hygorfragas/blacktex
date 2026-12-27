@@ -1104,6 +1104,16 @@ def _migrate_to_61(config: dict[str, Any], results: dict[str, Any], quiet: bool)
             "Set voice.gpt_live.model: gpt-live-1.1 to pin the older model everywhere.")
 
 
+def _migrate_to_62(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
+    attachments = _dict_at(config, "attachments")
+    if attachments.get("storage") != "hermes-home":
+        return
+    attachments["storage"] = "blackex-home"
+    config["attachments"] = attachments
+    _record(results, quiet, "attachments.storage hermes-home→blackex-home",
+            "  ✓ Migrated attachments.storage from hermes-home to blackex-home.")
+
+
 _LSP_DEFAULTS = (
     ("enabled", True, False, "disabled automatic language servers",
      "  ✓ Background language servers are off. To opt back in: blackex config set lsp.enabled true"),
@@ -1285,6 +1295,8 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], No
     (60, functools.partial(_rewrite_stale_defaults, section="lsp", rows=_LSP_DEFAULTS)),
     # 60 → 61: a saved GPT-Live default model follows the credential's default (see _migrate_to_61).
     (61, _migrate_to_61),
+    # 61 → 62: renamed legacy storage value remains portable across the Hermes → Blacktex rename.
+    (62, _migrate_to_62),
 )
 
 #: Steps triggered by a legacy key or identifier (a renamed or retired key, a removed plugin or

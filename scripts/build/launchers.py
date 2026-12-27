@@ -109,7 +109,8 @@ def write_launchers(root: Path, entries: dict[str, str], *, python: str,
         else:
             script = posix_launcher(name, entry, python=python, repo=repo, site=site, target=target)
             output = bindir / name
-            output.write_text(script, encoding="utf-8")
+            output.write_text(script.replace("\r\n", "\n").replace("\r", "\n"),
+                              encoding="utf-8", newline="\n")
             output.chmod(0o755)
     commands = {name: f"{bin_dir}/{name}{'.exe' if windows else ''}" for name in entries}
     for command in commands.values():
