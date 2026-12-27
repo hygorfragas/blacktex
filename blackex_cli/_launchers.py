@@ -704,6 +704,13 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
         "    sys.exit(0)\n"
         if name in {"blacktex", "blackex"} else ""
     )
+    subcommand_entry = (
+        "from blackex_cli.main import _single_subcommand_target, main as _blackex_cli_main\n"
+        "if _single_subcommand_target(sys.argv[1:]) is not None:\n"
+        "    _blackex_cli_main()\n"
+        "    sys.exit(0)\n"
+        if name in {"blacktex", "blackex"} else ""
+    )
     return (
         # The repair's own stdlib, bound before the checkout root goes on sys.path: a stdlib-named
         # file in the tree must not run in its place ahead of the closure's verification. The first
@@ -749,6 +756,7 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
         + mark_relaunch
         + interactive_entry
         + gateway_entry
+        + subcommand_entry
         + entry_code
     )
 

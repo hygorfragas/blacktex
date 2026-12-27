@@ -2405,6 +2405,11 @@ _SINGLE_PARSER_COMMANDS = (frozenset(_SUBCOMMAND_BY_NAME) - frozenset({"completi
 
 def _single_subcommand_target(argv: list[str]) -> str | None:
     """Narrow only after exact, fixed-width options; let argparse handle the rest."""
+    # The source launcher also uses this predicate to decide whether to enter the full CLI instead
+    # of the legacy positional-query parser. Resume shortcuts are top-level options, not subcommands.
+    if any(token in {"--resume", "-r", "--continue", "-c"}
+           or token.startswith(("--resume=", "--continue=")) for token in argv):
+        return "chat"
     from blackex_cli._parser import PRE_ARGPARSE_INHERITED_FLAGS, top_level_value_flag_sets
 
     required, _ = top_level_value_flag_sets()

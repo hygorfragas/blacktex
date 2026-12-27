@@ -82,12 +82,26 @@ def test_minted_wrapper_marks_relaunch_before_cli_entry():
     assert checkout_launcher.index("if not sys.argv[1:]") < checkout_launcher.index(
         "runpy.run_module('run_agent'"
     )
+    assert checkout_launcher.index("_single_subcommand_target(sys.argv[1:])") < checkout_launcher.index(
+        "runpy.run_module('run_agent'"
+    )
     official_launcher = _launcher_script("blacktex", Path(__file__).parents[2], None)
     for launcher in (official_launcher, checkout_launcher):
         assert marker in launcher
         assert "runpy.run_path(" in launcher
         assert "runpy.run_module('blackex_cli.main'" in launcher
         assert "runpy.run_module('run_agent'" in launcher
+
+
+def test_launcher_dispatch_recognizes_resume_shortcuts():
+    from blackex_cli.main import _single_subcommand_target
+
+    assert _single_subcommand_target(["--resume", "latest"]) == "chat"
+    assert _single_subcommand_target(["--continue"]) == "chat"
+    assert _single_subcommand_target(["-c", "work session"]) == "chat"
+    assert _single_subcommand_target(["setup"]) == "setup"
+    assert _single_subcommand_target(["doctor"]) == "doctor"
+    assert _single_subcommand_target(["hello", "world"]) is None
 
 
 def test_launcher_publication_includes_official_and_compatibility_names():
@@ -141,6 +155,25 @@ def test_minted_closure_launcher_keeps_lf_and_accepts_both_query_forms(tmp_path)
         assert done.returncode == 0, done.stderr
         assert "not a `blackex` command" not in done.stderr
         assert "Available Tools" in done.stdout or "Available tools" in done.stdout
+
+
+def test_minted_launcher_routes_setup_and_doctor_to_canonical_cli(tmp_path):
+    root = Path(__file__).parents[2]
+    command_dir = tmp_path / ".blacktex" / "bin"
+    command_dir.mkdir(parents=True)
+    launcher = mint_launcher("blacktex", root, command_dir, Path(sys.executable), None)
+
+    home = tmp_path / "clean-home"
+    env = {**os.environ, "BLACKEX_HOME": str(home), "PYTHONPATH": str(tmp_path / "invalid")}
+    setup = subprocess.run([str(launcher), "setup"], env=env, input="", capture_output=True,
+                           text=True, timeout=60, check=False)
+    assert "User Query: setup" not in setup.stdout
+    assert "setup" in setup.stdout.lower()
+
+    doctor = subprocess.run([str(launcher), "doctor"], env=env, capture_output=True,
+                            text=True, timeout=60, check=False)
+    assert "User Query: doctor" not in doctor.stdout
+    assert "doctor" in doctor.stdout.lower()
 
 
 def test_runtime_command_preserves_model_config_with_ambient_python_overrides_isolated(tmp_path):
