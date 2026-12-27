@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from blackex_cli.cli_init_mixin import _gateway_launch
 from blackex_cli.config_migrations import plan_migrations
 from blackex_cli.gateway_session_store import _creation_policy
-from blackex_cli._launchers import mint_launcher, runtime_command
+from blackex_cli._launchers import _launcher_script, mint_launcher, runtime_command
 from scripts.build.launchers import render_wrapper, write_launchers
 
 
@@ -35,7 +35,9 @@ def test_minted_wrapper_marks_relaunch_before_cli_entry():
     wrapper = render_wrapper("blackex_cli.main:main", "src", "venv/lib/site-packages")
     marker = "sys._blackex_relaunched = True"
     assert marker in wrapper
-    assert wrapper.index(marker) < wrapper.index("return target()")
+    assert wrapper.index(marker) < wrapper.index("importlib.import_module(HERMES_ENTRY_MODULE)")
+    checkout_launcher = _launcher_script("blackex", Path(__file__).parents[2], None)
+    assert checkout_launcher.index(marker) < checkout_launcher.index("runpy.run_module('run_agent'")
 
 
 def test_generated_posix_launcher_has_clean_lf_shebang(tmp_path):
