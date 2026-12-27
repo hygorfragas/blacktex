@@ -689,6 +689,20 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
                   "sys.argv[0] = re.sub(r'(-script\\.pyw|\\.exe)?$', '', sys.argv[0])\n"
                   f"sys.exit({func}())\n")
     mark_relaunch = "sys._blackex_relaunched = True\n" if name == "blackex" else ""
+    interactive_entry = (
+        "if not sys.argv[1:]:\n"
+        "    import runpy\n"
+        f"    runpy.run_path({str(Path(root) / 'cli.py')!r}, run_name='__main__')\n"
+        "    sys.exit(0)\n"
+        if name == "blackex" else ""
+    )
+    gateway_entry = (
+        "if sys.argv[1:2] == ['gateway']:\n"
+        "    import runpy\n"
+        "    runpy.run_module('blackex_cli.main', run_name='__main__', alter_sys=True)\n"
+        "    sys.exit(0)\n"
+        if name == "blackex" else ""
+    )
     return (
         # The repair's own stdlib, bound before the checkout root goes on sys.path: a stdlib-named
         # file in the tree must not run in its place ahead of the closure's verification. The first
@@ -732,6 +746,8 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
         "    runpy.run_module(module, run_name='__main__', alter_sys=True)\n"
         "    sys.exit(0)\n"
         + mark_relaunch
+        + interactive_entry
+        + gateway_entry
         + entry_code
     )
 

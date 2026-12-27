@@ -66,6 +66,22 @@ def test_minted_wrapper_marks_relaunch_before_cli_entry():
     assert wrapper.index(marker) < wrapper.index("importlib.import_module(HERMES_ENTRY_MODULE)")
     checkout_launcher = _launcher_script("blackex", Path(__file__).parents[2], None)
     assert checkout_launcher.index(marker) < checkout_launcher.index("runpy.run_module('run_agent'")
+    assert checkout_launcher.index(marker) < checkout_launcher.index("if not sys.argv[1:]")
+    assert "runpy.run_path(" in checkout_launcher
+    assert "cli.py'" in checkout_launcher
+    assert "if not sys.argv[1:]" in checkout_launcher
+
+    gateway_dispatch = "if sys.argv[1:2] == ['gateway']"
+    assert checkout_launcher.index(marker) < checkout_launcher.index(gateway_dispatch)
+    assert "runpy.run_module('blackex_cli.main'" in checkout_launcher
+
+    # One-shot queries retain the legacy runner and its established model resolution.
+    assert checkout_launcher.index(gateway_dispatch) < checkout_launcher.index(
+        "runpy.run_module('run_agent'"
+    )
+    assert checkout_launcher.index("if not sys.argv[1:]") < checkout_launcher.index(
+        "runpy.run_module('run_agent'"
+    )
 
 
 def test_generated_posix_launcher_has_clean_lf_shebang(tmp_path):

@@ -31,7 +31,15 @@ pip install -e .
 blacktex setup
 ```
 
-`blacktex setup` asks what it needs (model, keys, channels) and finishes the configuration. Run `blacktex` to chat in the terminal, or `blacktex gateway` to connect Telegram, Discord, WhatsApp, Slack, Signal, Email and more. The 43 offensive tools are in the toolset on every platform.
+`blackex setup` asks what it needs (model, keys, channels) and finishes the configuration. Use the canonical launcher in these modes:
+
+```bash
+blackex                    # interactive terminal CLI
+blackex -q "..."           # one-shot prompt
+blackex gateway            # connect Telegram, Discord, WhatsApp, Slack, Signal, Email and more
+```
+
+The interactive command opens the full terminal CLI. The one-shot command runs a single prompt and exits. The gateway command starts the messaging gateway. See the [CLI guide](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) and [messaging gateway guide](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en/user-guide/messaging) for details. The 43 offensive tools are in the toolset on every platform.
 
 ## How an engagement works
 
