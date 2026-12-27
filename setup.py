@@ -36,7 +36,7 @@ _IN_NIX_BUILD = os.environ.get("BLACKEX_NIX_BUILD") == "1"
 _BLOCK_MESSAGE = (
     "Building wheels or sdists for blackex is not supported.\n"
     "Blackex is distributed via the shell installer, Docker image, or Nix.\n"
-    "See: https://blackex.nousresearch.com/docs/getting-started/installation\n"
+    "See: https://blackexagent.com/docs/getting-started/installation\n"
     "\n"
     "If you are developing, use an editable install instead:\n"
     "  source ./activate  # PowerShell: . .\\activate.ps1\n"

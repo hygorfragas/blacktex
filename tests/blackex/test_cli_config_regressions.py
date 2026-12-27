@@ -1,11 +1,15 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
+import subprocess
+import sys
 from types import SimpleNamespace
 
 from blackex_cli.cli_init_mixin import _gateway_launch
 from blackex_cli.config_migrations import plan_migrations
 from blackex_cli.gateway_session_store import _creation_policy
+from blackex_cli._launchers import _launcher_script, mint_launcher, runtime_command
 from scripts.build.launchers import write_launchers
 
 
@@ -45,6 +49,66 @@ def test_generated_posix_launcher_has_clean_lf_shebang(tmp_path):
     runner_bytes = runner.read_bytes()
     assert runner_bytes.startswith(b"#!/usr/bin/env bash\n")
     assert b"\r" not in runner_bytes
+
+
+def test_minted_closure_launcher_has_clean_shebang_and_runs_without_isolated_mode(tmp_path):
+    root = Path(__file__).parents[2]
+    command_dir = tmp_path / ".blackex" / "bin"
+    command_dir.mkdir(parents=True)
+    launcher = mint_launcher("blackex", root, command_dir, Path(sys.executable), None)
+
+    assert launcher is not None
+    contents = launcher.read_bytes()
+    assert contents.startswith(b"#!/bin/sh\n")
+    assert b"\r" not in contents
+    assert " -I " not in contents.decode()
+
+    home = tmp_path / "home"
+    env = {**os.environ, "BLACKEX_HOME": str(home), "PYTHONPATH": str(tmp_path / "invalid")}
+    done = subprocess.run([str(launcher), "--version"], env=env, capture_output=True, text=True, timeout=30,
+                          check=False)
+    assert done.returncode == 0, done.stderr
+    assert "Blacktex Agent" in done.stdout or "Blackex Agent" in done.stdout
+
+
+def test_runtime_command_preserves_model_config_with_ambient_python_overrides_isolated(tmp_path):
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / "config.yaml").write_text(
+        "model:\n  provider: custom\n  default: zai-org/glm-5.3-flash\n", encoding="utf-8")
+    command = runtime_command(Path(__file__).parents[2], code=(
+        "import json; from blackex_cli.runtime_provider import _get_model_config; "
+        "print(json.dumps(_get_model_config()))"), python=sys.executable, home=home)
+    assert "-I" not in command
+    assert command[1] == "-c"
+    env = {**os.environ, "PYTHONPATH": str(tmp_path / "invalid")}
+    done = subprocess.run(command, env=env, capture_output=True, text=True, timeout=30, check=False)
+    assert done.returncode == 0, done.stderr
+    assert '"provider": "custom"' in done.stdout
+    assert '"default": "zai-org/glm-5.3-flash"' in done.stdout
+
+
+def test_oneshot_exit_summary_uses_human_fallbacks(monkeypatch, capsys, tmp_path):
+    from datetime import datetime, timedelta
+    from blackex_cli.cli_session_mixin import CLISessionMixin
+
+    monkeypatch.setenv("BLACKEX_HOME", str(tmp_path / "home"))
+    cli = SimpleNamespace(
+        conversation_history=[{"role": "user", "content": "hello"}],
+        session_start=datetime.now() - timedelta(seconds=2),
+        session_id="test-session",
+        _session_db=None,
+        _unsaved_reply=None,
+    )
+    CLISessionMixin._print_exit_summary(cli, clear_screen=False)
+    output = capsys.readouterr().out
+    for key in ("cli.session.exit_resume_hint", "cli.session.exit_label_session",
+                "cli.session.exit_label_duration", "cli.session.exit_label_messages"):
+        assert key not in output
+    assert "Resume this session" in output
+    assert "Session: test-session" in output
+    assert "Duration:" in output
+    assert "Messages: 1" in output
 
 
 def test_legacy_hermes_attachment_storage_migrates_to_blackex_home():

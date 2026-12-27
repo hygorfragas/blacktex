@@ -36,6 +36,16 @@ SUPPORTED_LANGUAGES: tuple[str, ...] = (
 )
 DEFAULT_LANGUAGE = "en"
 
+# The source distribution may not carry locale YAML files (sealed installers
+# can supply them separately). Keep the one-shot exit footer readable even in
+# that path, where a missing catalog otherwise leaks the dotted key to users.
+_CORE_FALLBACKS: dict[str, str] = {
+    "cli.session.exit_resume_hint": "Resume this session with:",
+    "cli.session.exit_label_session": "Session: {session_id}",
+    "cli.session.exit_label_duration": "Duration: {duration}",
+    "cli.session.exit_label_messages": "Messages: {count} ({user} from you, {tool_calls} tool calls)",
+}
+
 # Natural aliases so "chinese" / "zh-CN" / "jp" hit the right catalog instead of
 # silently falling back to English. Bare "chinese" defaults to Simplified;
 # Taiwan/HK/Macau tags route to the distinct Traditional catalog. pt-br shares
@@ -254,7 +264,7 @@ def t(key: str, lang: str | None = None, **format_kwargs: Any) -> str:
         value = _load_catalog(DEFAULT_LANGUAGE, home).get(key)
     if value is None:
         logger.debug("i18n miss: key=%r lang=%r", key, target)
-        value = key
+        value = _CORE_FALLBACKS.get(key, key)
     if not format_kwargs:
         return value
     try:

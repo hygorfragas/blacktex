@@ -34,7 +34,7 @@ from blackex_cli._startup_fast import project_root_str
 
 PROJECT_ROOT = Path(project_root_str())
 
-_DOCS_BASE = "https://blackex.nousresearch.com/docs"
+_DOCS_BASE = "https://blackexagent.com/docs"
 _BRACKETED_PASTE_PATTERN = re.compile(r"\x1b\[\s*200~|\x1b\[\s*201~")
 
 
@@ -260,7 +260,7 @@ def run_setup_action_with_navigation(
 
 
 def _curses_prompt_choice(question: str, choices: list, default: int = 0, description: str | None = None) -> int:
-    """Single-select menu com SELEÇÃO POR NÚMEROS (o padrão do Hermes no
+    """Single-select menu com SELEÇÃO POR NÚMEROS (padrão do Blackex no
     Windows): cada opção mostrada como ``1) opção`` e o operador digita o
     número. Enter escolhe a opção marcada; inválido re-pergunta."""
     if description:

@@ -1,7 +1,7 @@
 """Source-install launchers shared by setup, installers, and Windows repair.
 
-Launchers execute store Python in isolated mode. They set the install's
-default home and load blackex_bootstrap before the entry point. Bootstrap
+Launchers remove ambient Python path overrides, set the install's default
+home and load blackex_bootstrap before the entry point. Bootstrap
 reads the selected dependency generation at each start.
 
 Windows uses distlib executables or a command-file fallback. POSIX uses
@@ -70,7 +70,10 @@ def runtime_command(repo_root: Path, args=(), *, module: str = "blackex_cli.main
         + settle
         + entry
     )
-    return [str(python), "-I", "-c", bootstrap, *args]
+    # ``-I`` suppresses PYTHON* injection, but it also changes interpreter
+    # state used by the config/provider stack. The bootstrap already removes
+    # those variables and pins the checkout explicitly on sys.path.
+    return [str(python), "-c", bootstrap, *args]
 
 
 def print_runtime_command(repo_root: Path, argv: list[str]) -> None:
@@ -538,7 +541,7 @@ def _cmd_launcher_body(python_exe: Path, script: str) -> str:
     code = f"import base64; exec(base64.b64decode('{encoded}'))"
     return (
         "@echo off\r\n"
-        f'"{python_exe}" -I -c "{code}" %*\r\n'
+        f'"{python_exe}" -c "{code}" %*\r\n'
     )
 
 
@@ -745,7 +748,7 @@ def _write_shell(target: Path, command: list[str]) -> Path | None:
 
 
 def _mint_shell_launcher(name: str, out_dir: Path, python_exe: Path, script: str) -> Path | None:
-    return _write_shell(out_dir / name, [str(python_exe), "-I", "-c", script])
+    return _write_shell(out_dir / name, [str(python_exe), "-c", script])
 
 
 def _owns_launcher(target: Path, root: Path) -> bool:
@@ -924,14 +927,14 @@ def _launcher_python(target: Path) -> Path | None:
             return None
         lines = text.splitlines()
         if suffix == ".cmd":
-            # "@echo off", then '"<python>" -I -c "<code>" %*'. The file's
+            # "@echo off", then '"<python>" -c "<code>" %*'. The file's
             # own \r\n pair gains a translated extra \r on Windows writes,
             # so the command may sit past a blank line — never assume its index.
             line = next((entry for entry in lines[1:] if entry.strip()), None)
             if line is None:
                 return None
         else:
-            # POSIX shell wrapper: "#!/bin/sh", then "exec <python> -I -c ...".
+            # POSIX shell wrapper: "#!/bin/sh", then "exec <python> -c ...".
             line = next((entry for entry in lines if entry.startswith("exec ")), None)
             if line is None:
                 return None

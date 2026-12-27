@@ -76,7 +76,7 @@ def build_catalog() -> dict:
         "updated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "metadata": {
             "source": "blackex repo",
-            "docs": "https://blackex.nousresearch.com/docs/reference/model-catalog",
+            "docs": "https://blackexagent.com/docs/reference/model-catalog",
         },
         "providers": {
             "openrouter": {

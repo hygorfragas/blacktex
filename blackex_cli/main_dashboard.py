@@ -870,7 +870,7 @@ def _maybe_setup_dashboard_auth_interactively(args) -> None:
             "    blackex dashboard register\n"
             "  It provisions a Nous Portal OAuth client and writes "
             "BLACKEX_DASHBOARD_OAUTH_CLIENT_ID into ~/.blackex/.env for you.\n"
-            "  Docs: https://blackex.nousresearch.com/docs/"
+            "  Docs: https://blackexagent.com/docs/"
             "user-guide/features/web-dashboard#authentication-gated-mode"
         )
         sys.exit(0)
