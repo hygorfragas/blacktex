@@ -1490,7 +1490,11 @@ function Test-DesktopProductPresent {
 }
 
 function Stage-Products {
-    $desktop = [bool]$IncludeDesktop -or [bool](Test-DesktopProductPresent)
+    $desktopSource = Join-Path $InstallDir "apps/desktop/package.json"
+    $desktop = ([bool]$IncludeDesktop -or [bool](Test-DesktopProductPresent)) -and (Test-Path $desktopSource -PathType Leaf)
+    if (($IncludeDesktop -or (Test-DesktopProductPresent)) -and -not $desktop) {
+        Write-Warn "Desktop is optional and its source is not in this checkout; installing the CLI only"
+    }
     Invoke-SourceCompletion $desktop
     Publish-UserCommand
     if ($desktop) { Confirm-DesktopArtifact }

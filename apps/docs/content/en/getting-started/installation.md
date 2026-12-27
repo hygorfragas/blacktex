@@ -127,7 +127,9 @@ on Windows; for the computer-use driver, `--skip-computer-use` /
 The scripts create a launcher and prepare the data directory. Interactive runs
 also invoke setup and gateway configuration. `--non-interactive` on POSIX, or
 `-NonInteractive` on Windows, skips stages that need input. The optional
-`--include-desktop` / `-IncludeDesktop` stage builds the desktop from source.
+`--include-desktop` / `-IncludeDesktop` stage builds the desktop when
+`apps/desktop` source is present; when it is absent, the installer warns and
+continues with the CLI.
 
 To decide about the background gateway service up front, pass
 `--install-gateway-service` / `-InstallGatewayService` or

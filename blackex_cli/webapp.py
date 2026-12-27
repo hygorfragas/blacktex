@@ -106,6 +106,11 @@ def prepare_webapp_renderer(
 
     project_root = project_root.resolve()
     dist = webapp_dist_dir(project_root)
+    if packaged_webapp_dist() is None and not is_bundled_payload(project_root) and not (project_root / "apps" / "desktop" / "package.json").is_file():
+        raise WebappBuildError(
+            "The browser-hosted Desktop renderer is optional and is not installed with this Blackex. "
+            "Use `blackex dashboard` or the CLI."
+        )
     if packaged_webapp_dist() is not None:
         # The packager built it into a read-only store; there is nothing here to rebuild.
         if not (dist / "index.html").is_file():

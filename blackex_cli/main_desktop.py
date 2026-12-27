@@ -1714,7 +1714,7 @@ def cmd_gui(args: argparse.Namespace):
         install_kind = _site_packages_install_kind(PROJECT_ROOT)
         if install_kind is not None and _launch_installed_macos_desktop_app():
             sys.exit(0)
-        print(f"Desktop GUI source not found at: {desktop_dir}")
+        print("Desktop opcional não instalado - rode blackex setup --include-desktop ou use o CLI.")
         if install_kind == "homebrew":
             print(
                 "  This Blackex came from Homebrew, which does not ship the desktop app's\n"

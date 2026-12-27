@@ -27,7 +27,9 @@ Pick whichever fits the moment. You can start a session in one and resume it in 
 
 Download the desktop package from the [Blackex repository](https://github.com/ohackercego/blacktex), or follow the [installation instructions for Blackex Desktop](../getting-started/installation.md), which give each package's OS requirements and the installer to use on older systems.
 
-On Linux, follow the [source install instructions](../getting-started/installation.md#linux--macos--wsl2) and run
+The desktop is optional. The current CLI source checkout does not include `apps/desktop`, so a source install provides the CLI and dashboard but cannot build the native Desktop or its browser-hosted Webapp. The `--include-desktop` installer option warns and continues with the CLI when that source is absent.
+
+If your installation includes a Desktop package or source tree, run
 
 ```bash
 blackex desktop

@@ -1192,7 +1192,11 @@ stage_products() {
     local args=(--source "$INSTALL_DIR")
     bootstrap_python
     if [ "$INCLUDE_DESKTOP" = true ] || desktop_product_present; then
-        args+=(--desktop)
+        if [ -f "$INSTALL_DIR/apps/desktop/package.json" ]; then
+            args+=(--desktop)
+        else
+            log_warn "Desktop is optional and its source is not in this checkout; installing the CLI only"
+        fi
     fi
     (cd "$INSTALL_DIR" && run_logged "Building the blackex command and apps (optional)" \
         "$boot_py" -I -B -X utf8 blackex_cli/source_completion.py "${args[@]}") \

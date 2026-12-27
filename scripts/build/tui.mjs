@@ -40,7 +40,7 @@ export async function buildTui(options) {
       outfile: out,
       jsx: 'automatic',
       jsxImportSource: 'react',
-      // Skip the prebuilt @hermes/ink bundle and inline the source instead:
+      // Skip the prebuilt @blackex/ink bundle and inline the source instead:
       // (1) esbuild's `__esm` helper does not await nested async init, so the
       //     prebuilt bundle's lazy `render` would never resolve when nested in
       //     this top-level Promise.all; (2) bundling from source also lets us
