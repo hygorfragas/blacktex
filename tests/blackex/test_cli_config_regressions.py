@@ -31,6 +31,34 @@ def test_cli_sends_configured_custom_model_and_provider_without_model_flag():
     assert request["provider"] == "custom"
 
 
+def test_legacy_runner_uses_configured_custom_route(monkeypatch, tmp_path):
+    import run_agent
+
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / "config.yaml").write_text(
+        "model:\n  provider: custom\n  default: org/model\n  base_url: http://127.0.0.1:8000/v1\n  api_key: test-key\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("BLACKEX_HOME", str(home))
+    captured = {}
+
+    class FakeAgent:
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+
+        def run_conversation(self, _query):
+            return {"completed": True, "api_calls": 1, "messages": [], "final_response": "OK"}
+
+    monkeypatch.setattr(run_agent, "AIAgent", FakeAgent)
+    run_agent.main(query="hello")
+
+    assert captured["model"] == "org/model"
+    assert captured["provider"] == "custom"
+    assert captured["base_url"] == "http://127.0.0.1:8000/v1"
+    assert captured["api_key"] == "test-key"
+
+
 def test_minted_wrapper_marks_relaunch_before_cli_entry():
     wrapper = render_wrapper("blackex_cli.main:main", "src", "venv/lib/site-packages")
     marker = "sys._blackex_relaunched = True"

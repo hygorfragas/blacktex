@@ -1598,6 +1598,17 @@ def main(
     if list_tools:
         return _print_tool_listing()
 
+    # The legacy one-shot entry point is also the minted launcher's prompt
+    # surface. Resolve the same configured route the full CLI uses when the
+    # caller did not pass explicit values, including custom provider slugs.
+    from blackex_cli.runtime_provider import _get_model_config
+
+    model_config = _get_model_config()
+    model = model or str(model_config.get("default") or model_config.get("model") or "")
+    provider = str(model_config.get("provider") or "auto")
+    api_key = api_key or model_config.get("api_key")
+    base_url = base_url or str(model_config.get("base_url") or "")
+
     # One TLS authority: trust the OS store before any outbound call (bare
     # requests/urllib included) resolves a CA bundle — see agent/ssl_verify.py.
     # The `blackex` CLI does this in blackex_cli.main; this console script
@@ -1615,7 +1626,7 @@ def main(
 
     try:
         agent = AIAgent(
-            base_url=base_url, model=model, api_key=api_key, max_iterations=max_turns,
+            base_url=base_url, model=model, api_key=api_key, provider=provider, max_iterations=max_turns,
             enabled_toolsets=enabled_toolsets_list, disabled_toolsets=disabled_toolsets_list,
             save_trajectories=save_trajectories, verbose_logging=verbose, log_prefix_chars=log_prefix_chars,
         )
