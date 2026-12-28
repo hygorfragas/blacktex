@@ -470,11 +470,18 @@ def _estado_proton(acao: str, extra: str = "") -> dict:
             st = subprocess.run([bin_, "status"], capture_output=True,
                                 text=True, timeout=30)
             conectado = "Connected" in (st.stdout or "")
+            inf = subprocess.run([bin_, "info"], capture_output=True,
+                                 text=True, timeout=30)
+            logado = "Account: 'None'" not in (inf.stdout or "")
             ip = _ip_publico()
             saida = {"estado": (st.stdout or st.stderr).strip()[:400],
-                     "conectado": conectado, "ip": ip}
+                     "conectado": conectado, "ip": ip, "logado": logado}
             if conectado:
                 saida["ip_e_do_proton"] = "o IP público abaixo é a saída da VPN"
+            if not logado:
+                saida["estado"] = ("instalado mas NÃO LOGADO — rode uma vez no "
+                    "terminal: protonvpn signin (sua conta, gratuita ou paga; "
+                    "plano pago entra direto no app). Depois disso Conectar funciona.")
             return saida
         if acao == "info":
             r = subprocess.run([bin_, "info"], capture_output=True,
@@ -487,9 +494,17 @@ def _estado_proton(acao: str, extra: str = "") -> dict:
             return {"paises": (r.stdout or "").strip()[:4000],
                     "erro": (r.stderr or "").strip()[:200]}
         if acao == "conectar":
+            inf = subprocess.run([bin_, "info"], capture_output=True,
+                                 text=True, timeout=30)
+            if "Account: 'None'" in (inf.stdout or ""):
+                return {"conectado": False, "ip": _ip_publico(),
+                        "estado": ("NÃO LOGADO — rode uma vez no terminal: "
+                            "protonvpn signin (a conta é sua; gratuita funciona "
+                            "com os servidores free NL/US/JP). O Blacktex nunca "
+                            "pede credenciais.")}
             alvo = ["--country", extra] if extra else ["--random"]
             r = subprocess.run([bin_, "connect"] + alvo, capture_output=True,
-                               text=True, timeout=120)
+                               text=True, timeout=180)
             ok = "Connected" in (r.stdout or "") or r.returncode == 0
             return {"conectado": ok, "estado": (r.stdout or r.stderr).strip()[:400],
                     "ip": _ip_publico()}
@@ -512,12 +527,18 @@ def _estado_mitm(acao: str) -> str:
     if caminho:
         return f"instalado ({caminho})"
     try:
-        # dentro de VENV o --user falha (user site invisivel): instala no venv
-        em_venv = hasattr(sys, "prefix") and sys.prefix != getattr(sys, "base_prefix", "")
-        args = [sys.executable, "-m", "pip", "install"] + (
-            [] if em_venv else ["--user"]) + ["mitmproxy"]
-        subprocess.run(args, timeout=1200, check=False,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # o venv do blacktex nao tem pip (o uv nao o instala) e o mitmproxy
+        # pode nao suportar o python do venv: uv tool install resolve AMBOS
+        # (ambiente proprio + binarios em ~/.local/bin)
+        uv = shutil.which("uv")
+        if uv:
+            subprocess.run([uv, "tool", "install", "--force", "mitmproxy"],
+                           timeout=1200, check=False,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            subprocess.run([sys.executable, "-m", "pip", "install",
+                            "--user", "mitmproxy"], timeout=1200, check=False,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         bin_venv = os.path.join(sys.prefix, "bin", "mitmdump")
         novo = shutil.which("mitmproxy") or shutil.which("mitmdump") or (
             bin_venv if os.path.exists(bin_venv) else "")
