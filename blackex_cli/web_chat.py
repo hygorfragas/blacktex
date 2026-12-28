@@ -278,29 +278,46 @@ $("form-envia").addEventListener("submit", async (e) => {
     return;
 
 function anexaTurno(tid, doIndice, bolhaRef, termRef) {
+  let bloco = [];
+  let bolhaAtual = bolhaRef;
   const es = new EventSource("/api/stream?turn=" + encodeURIComponent(tid) +
     "&from=" + doIndice);
-  es.onmessage = (ev) => {
+      es.onmessage = (ev) => {
       const d = JSON.parse(ev.data);
+      const l = (d.texto || "");
       if (d.tipo === "linha") {
-        termRef.textContent += d.texto + "\n";
-        term.scrollTop = term.scrollHeight;
-        estado.textContent = "pensando… " + (d.texto || "").slice(0, 70);
-      } else if (d.tipo === "fim") {
-        es.close(); if (bolhaRef) bolhaRef.remove();
-        if ((d.final || "").includes("open in another Blackex window")) {
-          msg("Blacktex", "sessão presa em outro terminal — liberando e reenviando…", "ag", true);
-          setTimeout(() => { if (fila.length || true) {
-            editor.value = editor.value || "";
-            $("form-envia").requestSubmit();
-          } }, 1200);
+        termRef.textContent += l + "\n";
+        termRef.scrollTop = termRef.scrollHeight;
+        estado.textContent = "pensando… " + l.slice(0, 70);
+        // O BLOCO "☤ Blacktex" = uma mensagem do agente: o texto ACUMULADO
+        // entre as mensagens vira bolha limpa EM TEMPO REAL (o md sanitiza).
+        if (l.includes("☤ Blacktex")) {
+          const texto = bloco.join("\n").trim();
+          if (texto) msg("Blacktex", texto);
+          bloco = []; bolhaAtual = null;
           return;
         }
-        msg("Blacktex", d.final || "(sem resposta)");
+        if (/^⚡\s|^─+$|^∴/.test(l.trim())) return;
+        if (bolhaAtual === null) {
+          bolhaAtual = msg("Blacktex", "", "ag");
+          bolhaAtual.setAttribute("aria-busy", "true");
+          const pre = document.createElement("pre");
+          pre.className = "cli-saida";
+          pre.setAttribute("aria-label", "Saída parcial do agente");
+          bolhaAtual.appendChild(pre);
+        }
+        bloco.push(l);
+        const pre = bolhaAtual.querySelector(".cli-saida");
+        if (pre) { pre.textContent = bloco.join("\n"); pre.scrollTop = pre.scrollHeight; }
+      } else if (d.tipo === "fim") {
+        es.close();
+        const texto = (d.final || "").trim() || bloco.join("\n").trim();
+        if (bolhaRef) bolhaRef.remove();
+        if (bolhaAtual) bolhaAtual.remove();
+        msg("Blacktex", texto || "(sem resposta)");
         btn.disabled = false; $("btn-parar").hidden = true;
         estado.textContent = "pronto"; editor.focus();
-        carregaHistorico();
-        puxaPendentes();
+        carregaHistorico(); puxaPendentes();
         if (fila.length) {
           const prox = fila.shift();
           editor.value = prox;
@@ -308,7 +325,6 @@ function anexaTurno(tid, doIndice, bolhaRef, termRef) {
         }
       }
     };
-    // o stream pode cair (proxy/timeout): RELIGA de onde parou em vez de morrer
     es.onerror = () => {
       es.close();
       if (!turnoCorrente) return;
