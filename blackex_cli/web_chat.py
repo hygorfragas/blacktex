@@ -288,6 +288,14 @@ function anexaTurno(tid, doIndice, bolhaRef, termRef) {
         estado.textContent = "pensando… " + (d.texto || "").slice(0, 70);
       } else if (d.tipo === "fim") {
         es.close(); if (bolhaRef) bolhaRef.remove();
+        if ((d.final || "").includes("open in another Blackex window")) {
+          msg("Blacktex", "sessão presa em outro terminal — liberando e reenviando…", "ag", true);
+          setTimeout(() => { if (fila.length || true) {
+            editor.value = editor.value || "";
+            $("form-envia").requestSubmit();
+          } }, 1200);
+          return;
+        }
         msg("Blacktex", d.final || "(sem resposta)");
         btn.disabled = false; $("btn-parar").hidden = true;
         estado.textContent = "pronto"; editor.focus();
@@ -553,6 +561,41 @@ def _salva_indice(ind: dict) -> None:
         json.dumps(ind, ensure_ascii=False), encoding="utf-8")
 
 
+def _matar_chats_stale(max_segundos: int = 900) -> int:
+    """Os turnos -q/-z ORFAOS seguram o lease da sessao no gateway ("This chat
+    is open in another Blackex window — opened by cli Nh ago") e todo novo
+    --resume latest morre nele. Mata por PID os processos chat/-z mais velhos
+    que max_segundos (por ps+kill, nunca pkill -f que automorre o shell)."""
+    mortos = 0
+    eu = os.getpid()
+    try:
+        out = subprocess.run(["ps", "-eo", "pid,etimes,args"],
+                             capture_output=True, text=True, timeout=15).stdout
+        for linha in out.splitlines():
+            if "blackex_cli.main" not in linha:
+                continue
+            if ("chat" not in linha and "-z" not in linha and "-q" not in linha):
+                continue
+            try:
+                partes = linha.split()
+                pid, etimes = int(partes[0]), int(partes[1])
+            except (ValueError, IndexError):
+                continue
+            if pid == eu:
+                continue
+            if etimes > max_segundos:
+                try:
+                    os.kill(pid, 15)
+                    mortos += 1
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    if mortos:
+        time.sleep(1.5)  # o gateway solta o lease
+    return mortos
+
+
 def _turno_iniciar(mensagem: str) -> str:
     """Lanca o turno REAL do agente DESANEXADO (start_new_session): o processo
     escreve a transcrio em web_turns/<id>.log e SOBREVIVE a restart do servidor
@@ -566,6 +609,7 @@ def _turno_iniciar(mensagem: str) -> str:
     env.setdefault("BLACKEX_ANTIRECUSA", "1")
     # -u: o stdout SEM buffer quando vai pra arquivo (senao as linhas ficam
     # presas num bloco de 4-8KB e a interface "nao aparece executando")
+    _matar_chats_stale()
     cmd = [sys.executable, "-u", "-m", "blackex_cli.main", "chat", "-q", mensagem,
            "--resume", "latest"]
     log_fh = open(log_path, "wb")
@@ -617,8 +661,9 @@ def _turno_estado(tid: str) -> dict:
         except Exception:
             pass
     final = _resposta_final_do_turno(linhas)
+    lease = any("open in another Blackex window" in l for l in linhas[-12:])
     return {"fim": not vivo, "linhas": linhas, "final": final, "existe": True,
-            "vivo": vivo}
+            "vivo": vivo, "lease": lease}
 
 
 def _turno_atual_vivo() -> Optional[str]:
