@@ -5,7 +5,7 @@
       "stable": 2103,
       "volatile": 8612
     },
-    "tool_tokens": 15376,
+    "tool_tokens": 14117,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -57,8 +57,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
@@ -87,7 +85,7 @@
       "stable": 1492,
       "volatile": 8612
     },
-    "tool_tokens": 15376,
+    "tool_tokens": 14117,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -139,8 +137,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
@@ -169,7 +165,7 @@
       "stable": 1492,
       "volatile": 8612
     },
-    "tool_tokens": 15376,
+    "tool_tokens": 14117,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -221,8 +217,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
@@ -251,7 +245,7 @@
       "stable": 1914,
       "volatile": 8611
     },
-    "tool_tokens": 15376,
+    "tool_tokens": 14117,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -303,8 +297,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
@@ -333,7 +325,7 @@
       "stable": 2687,
       "volatile": 8608
     },
-    "tool_tokens": 15457,
+    "tool_tokens": 14198,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -385,8 +377,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
@@ -415,7 +405,7 @@
       "stable": 1060,
       "volatile": 8612
     },
-    "tool_tokens": 15376,
+    "tool_tokens": 14117,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -467,8 +457,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
@@ -497,7 +485,7 @@
       "stable": 1800,
       "volatile": 8613
     },
-    "tool_tokens": 16032,
+    "tool_tokens": 14773,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -549,8 +537,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
@@ -580,7 +566,7 @@
       "stable": 1511,
       "volatile": 8613
     },
-    "tool_tokens": 15376,
+    "tool_tokens": 14117,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -632,8 +618,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
@@ -662,7 +646,7 @@
       "stable": 1598,
       "volatile": 8613
     },
-    "tool_tokens": 15376,
+    "tool_tokens": 14117,
     "tools": [
       "blackex_add_intent",
       "blackex_answer_operator",
@@ -714,8 +698,6 @@
       "blackex_upsert_hypothesis",
       "blackex_verify_sqli",
       "blackex_verify_timing",
-      "browser_cdp",
-      "browser_dialog",
       "browser_exec",
       "clarify",
       "delegate_task",
