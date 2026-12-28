@@ -222,11 +222,20 @@ function msg(papel, texto, classe, simples) {
 editor.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form-envia").requestSubmit(); }
 });
+const fila = [];
 $("form-envia").addEventListener("submit", async (e) => {
   e.preventDefault();
   const texto = editor.value.trim();
-  if (!texto || btn.disabled) { editor.focus(); return; }
-  msg("Você", texto); editor.value = ""; btn.disabled = true;
+  if (!texto) { editor.focus(); return; }
+  editor.value = "";
+  if (btn.disabled) {
+    // ocupado: ENFILEIRA (nada se perde) — sai quando o turno atual terminar
+    fila.push(texto);
+    msg("Você", texto + "  (na fila — envia quando o turno atual terminar)", "op", true);
+    estado.textContent = "pensando… " + fila.length + " mensagem(ns) na fila";
+    return;
+  }
+  msg("Você", texto); btn.disabled = true;
   turnoCorrente = "";
   estado.textContent = "pensando… (a saída da CLI aparece na bolha)";
   $("btn-parar").hidden = false;
@@ -254,6 +263,11 @@ $("form-envia").addEventListener("submit", async (e) => {
         btn.disabled = false; $("btn-parar").hidden = true;
         estado.textContent = "pronto"; editor.focus();
         carregaHistorico();
+        if (fila.length) {
+          const prox = fila.shift();
+          editor.value = prox;
+          $("form-envia").requestSubmit();
+        }
       }
     };
     es.onerror = () => { es.close();
