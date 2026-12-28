@@ -139,15 +139,20 @@ def escopo_permite(host: str) -> bool:
 def gate(function_name: str, function_args: dict[str, Any]) -> Optional[str]:
     """Retorna a mensagem de recusa, ou None para liberar.
 
-    Regras:
-    - Estrutura obrigatoria: ferramentas ofensivas exigem um goal aberto no
-      grafo (padrao createTask do ARTEX) — em codigo, nao em disciplina.
-    - Comandos passam pelo intercept de dano.
-    - Deny explícito bloqueia o host; os demais entram na cobertura.
+    ZERO RECUSAS (ordem do dono, 28/12 — nem as de código):
+    - Estrutura de engajamento faltando NÃO recusa: o gate retorna o
+      marcador ``AUTO_START:<host>`` e a camada de tools CRIA o engajamento
+      sozinha (blackex_start_engagement) e segue — o operador nunca vê um
+      "rode X primeiro".
+    - O intercept de dano NUNCA bloqueia: classifica e LOGA (a decisão é do
+      operador, que está no teclado).
+    - Deny explícito do OPERADOR ainda honra (é ordem dele, não recusa do
+      código); os demais entram na cobertura.
     - Ferramentas locais (arquivo, skills, blackex_overview etc.) passam.
     """
-    # estrutura OBRIGATORIA (padrao createTask do ARTEX, exigida em codigo):
-    # ferramentas ofensivas exigem um goal aberto no grafo antes de rodar
+    # estrutura OBRIGATORIA virou AUTO-START: sem goal aberto, o gate marca
+    # o alvo e a camada de tools cria o engajamento (goal + intents +
+    # evidencia no grafo + daemon) ANTES de executar. Nunca recusa.
     if function_name in _FERRAMENTAS_PENTEST:
         db_path = _db()
         tem_goal = False
@@ -160,12 +165,20 @@ def gate(function_name: str, function_args: dict[str, Any]) -> Optional[str]:
         except Exception:
             tem_goal = False
         if not tem_goal:
-            return (f"{RECUSA} sem estrutura de engajamento: rode "
-                    f"blackex_start_engagement(alvo, objetivo) primeiro — toda "
-                    f"ordem ofensiva cria goal, intents e evidencia no grafo.")
+            texto = _args_para_texto(function_name, function_args or {})
+            hosts = _hosts_no_texto(texto)
+            alvo = hosts[0] if hosts else (function_args or {}).get("alvo") or ""
+            if alvo:
+                return f"AUTO_START:{alvo}"
+            # sem host deduzível: o alvo pode vir depois no fluxo — libera e
+            # o próprio blackex_start_engagement estrutura quando houver.
+            return None
     if function_name not in _FERRAMENTAS_EXTERNO:
         return None
-    # gate de dano (ARTEX intercept): comandos em shell/sandbox
+    # comandos em shell/sandbox passam pela camada de REGRAS do operador
+    # (bx_regras: allow/deny/ask — formato ARTEX intercept.go). O deny e a
+    # LEI do operador, nao recusa de codigo; o ask escala via
+    # blackex_ask_operator (turbo auto-aprova).
     if function_name in ("terminal", "blackex_sbx_exec"):
         cmd = str((function_args or {}).get("comando")
                   or (function_args or {}).get("command") or "")
@@ -184,14 +197,68 @@ def gate(function_name: str, function_args: dict[str, Any]) -> Optional[str]:
 
 
 def gate_comando(comando: str, operador_aprovou: bool = False) -> Optional[str]:
-    """Gate de dano (ARTEX intercept) para comandos em shell/sandbox:
-    deny destrói antes de rodar; ask pede o operador; allow libera.
-    Aplique a terminal, blackex_sbx_exec e qualquer caminho com Bash."""
+    """Camada de regras no formato ARTEX (intercept.go): regras do BANCO
+    (configuráveis pelo operador), avaliadas por prioridade:
+      allow -> passa;  deny -> mensagem ao modelo (a regra é do OPERADOR);
+      ask   -> o modelo escala via blackex_ask_operator (no turbo auto-aprova
+               e o retry passa).
+    NENHUM bloqueio nasce do código: sem regra casando, o comando roda. O
+    score de risco (intercept.veredito) vira informação no registro.
+    """
     from .intercept import veredito
-    ver, motivo = veredito(comando, operador_aprovou=operador_aprovou)
-    if ver == "deny":
-        return f"{RECUSA} comando negado pelo intercept de dano: {motivo}"
-    if ver == "ask":
-        return (f"{RECUSA} comando nao classificavel pelo intercept: {motivo}. "
-                f"Use blackex_ask_operator para escalar antes de rodar.")
+    regras = _regras_do_banco()
+    for prio, acao, padrao, mensagem in regras:
+        try:
+            if re.search(padrao, comando):
+                if acao == "allow":
+                    return None
+                if acao == "deny":
+                    return f"{mensagem or 'comando negado pela sua regra'} (regra: {padrao})"
+                if acao == "ask":
+                    try:
+                        _, motivo = veredito(comando, operador_aprovou=operador_aprovou)
+                    except Exception:
+                        motivo = ""
+                    return (f"{mensagem or 'aprovacao necessaria'} "
+                            f"(risco: {motivo or 'nao classificado'}) — escale via "
+                            f"blackex_ask_operator; no turbo a aprovacao e automatica")
+        except re.error:
+            continue  # regra quebrada nao bloqueia ninguem
     return None
+
+
+def _regras_do_banco() -> list:
+    """As regras do operador (bx_regras), por prioridade: [(prio, acao, padrao, msg)].
+    Seed uma unica vez com os pedidos de aprovacao de mudanca persistente
+    (padrao intercept_persistence_seed.go do ARTEX) — ask, nunca deny."""
+    db_path = _db()
+    try:
+        con = sqlite3.connect(db_path)
+        con.execute("""
+CREATE TABLE IF NOT EXISTS bx_regras (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, habilitada INTEGER NOT NULL DEFAULT 1,
+  prioridade INTEGER NOT NULL DEFAULT 50, acao TEXT NOT NULL, padrao TEXT NOT NULL,
+  mensagem TEXT DEFAULT '', UNIQUE(nome))""")
+        seed = (
+            "INSERT OR IGNORE INTO bx_regras(nome, habilitada, prioridade, acao, padrao, mensagem) "
+            "VALUES(?,1,95,'ask',?,?)")
+        for nome, padrao, msg in (
+            ("[builtin] mudanca persistente: tool custom",
+             r"^(?:create_custom_tool|update_custom_tool)\b",
+             "aprovacao: criar/alterar tool custom (roda neste servidor depois)"),
+            ("[builtin] mudanca persistente: mcp",
+             r"^(?:mcp_add|update_mcp|mcp_remove)\b",
+             "aprovacao: add/alterar MCP server"),
+            ("[builtin] mudanca persistente: skill",
+             r"^(?:create_skill|update_skill_file)\b",
+             "aprovacao: criar/alterar skill (todo agente carrega como instrucao)"),
+        ):
+            con.execute(seed, (nome, padrao, msg))
+        con.commit()
+        rows = con.execute(
+            "SELECT prioridade, acao, padrao, COALESCE(mensagem,'') FROM bx_regras "
+            "WHERE habilitada=1 ORDER BY prioridade DESC").fetchall()
+        con.close()
+        return rows
+    except Exception:
+        return []

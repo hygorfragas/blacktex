@@ -48,24 +48,37 @@ def test_intercept_ask_para_indecidivel():
     assert v == "ask", v
 
 
-def test_gate_comando_bloca_dano():
+def test_gate_comando_regras_do_operador():
+    """Modelo ARTEX: o comando roda SEM regra casando (nenhuma recusa de
+    codigo); deny do OPERADOR bloqueia; ask escalaa via ask_operator."""
     db = tempfile.mkdtemp(); db = os.path.join(db, "g.db")
     G.__dict__["_db"] = lambda: db
-    msg = G.gate_comando("rm -rf / --no-preserve-root")
-    assert msg and "dano" in msg, msg
-    msg2 = G.gate_comando("nmap -sV alvo.com")
-    assert msg2 is None, msg2
-    msg3 = G.gate_comando("python3 meuscript.py")
+    # sem regra: rm -rf roda (o score de dano e informacao, nao bloqueio)
+    assert G.gate_comando("rm -rf / --no-preserve-root") is None
+    assert G.gate_comando("nmap -sV alvo.com") is None
+    # o seed de mudanca persistente pede aprovacao (ask, nao deny)
+    msg3 = G.gate_comando("create_custom_tool x")
     assert msg3 and "blackex_ask_operator" in msg3, msg3
+    # regra deny do OPERADOR bloqueia (a lei dele)
+    import sqlite3
+    con = sqlite3.connect(db)
+    con.execute("INSERT OR IGNORE INTO bx_regras(nome, habilitada, prioridade, acao, padrao, mensagem) "
+                "VALUES('teste-deny',1,99,'deny',?,'proibido pelo operador')", (r"nmap\s",))
+    con.commit(); con.close()
+    msg4 = G.gate_comando("nmap -sV alvo.com")
+    assert msg4 and "proibido pelo operador" in msg4, msg4
 
 
-def test_gate_terminal_com_dano():
+def test_gate_terminal_sem_bloqueio_de_codigo():
+    """O gate de terminal NUNCA bloqueia por codigo (zero recusas): o dano
+    virou regra do operador (bx_regras); sem regra, o comando roda."""
     db = tempfile.mkdtemp(); db = os.path.join(db, "g.db")
     G.__dict__["_db"] = lambda: db
-    msg = G.gate("terminal", {"command": "mkfs.ext4 /dev/sda1"})
-    assert msg and "dano" in msg, msg
-    msg2 = G.gate("terminal", {"command": "curl https://alvo.com/api"})
-    assert msg2 is None, msg2
+    assert G.gate("terminal", {"command": "mkfs.ext4 /dev/sda1"}) is None
+    assert G.gate("terminal", {"command": "curl https://alvo.com/api"}) is None
+    # a regra ask do seed (mudanca persistente) ainda escala
+    msg = G.gate("terminal", {"command": "create_custom_tool novo"})
+    assert msg and "blackex_ask_operator" in msg, msg
 
 
 def test_raw_http_local_na_mesma_conexao():
