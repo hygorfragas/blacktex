@@ -98,6 +98,7 @@ legend{padding:0 8px;color:var(--destaque)}
 <header>
   <h1>Blacktex — agente</h1>
   <span class="estado" id="estado-conexao" role="status">pronto</span>
+  <button class="secundario" id="btn-parar" hidden>⏹ Parar</button>
 </header>
 <nav role="tablist" aria-label="Seções">
   <button role="tab" id="tab-conversa" aria-selected="true" aria-controls="painel-conversa">Conversa</button>
@@ -171,6 +172,18 @@ legend{padding:0 8px;color:var(--destaque)}
 "use strict";
 const $ = (id) => document.getElementById(id);
 const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+// markdown MINIMO e seguro (tudo passa por esc antes): **negrito**, `codigo`,
+// URLs clicaveis, quebra de linha. Nada de innerHTML com texto cru.
+function md(t) {
+  let x = esc(t || "");
+  x = x.replace(/`([^`\n]{1,200})`/g, "<code>$1</code>");
+  x = x.replace(/\*\*([^*\n]{1,300}?)\*\*/g, "<strong>$1</strong>");
+  x = x.replace(/(^|[^\w])_([^_\n]{1,200}?)_(?![\w])/g, "$1<em>$2</em>");
+  x = x.replace(/(https?:\/\/[a-zA-Z0-9._~:\/?#@!$&'()*+,;=%-]{4,})/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  x = x.replace(/\n/g, "<br>");
+  return x;
+}
 
 // ── abas acessíveis (roving tabindex + setas) ──
 const abas = [...document.querySelectorAll('[role=tab]')];
@@ -192,15 +205,17 @@ function ativa(aba) {
     a.tabIndex = sel ? 0 : -1;
     document.getElementById(a.getAttribute("aria-controls")).hidden = !sel;
   });
+  if (aba.id === "tab-historico") carregaHistorico();
 }
 
 // ── chat ──
 const log = $("log"), editor = $("editor"), btn = $("btn-enviar"), estado = $("estado-conexao");
-function msg(papel, texto, classe) {
+function msg(papel, texto, classe, simples) {
   const li = document.createElement("li");
   li.className = classe || (papel === "Você" ? "op" : "ag");
   const p = document.createElement("span"); p.className = "papel"; p.textContent = papel;
-  const c = document.createElement("div"); c.innerHTML = esc(texto);
+  const c = document.createElement("div");
+  if (simples) c.textContent = texto; else c.innerHTML = md(texto);
   li.append(p, c); log.appendChild(li); log.scrollTop = log.scrollHeight;
   return li;
 }
@@ -212,7 +227,9 @@ $("form-envia").addEventListener("submit", async (e) => {
   const texto = editor.value.trim();
   if (!texto || btn.disabled) { editor.focus(); return; }
   msg("Você", texto); editor.value = ""; btn.disabled = true;
-  estado.textContent = "agente trabalhando… (a saída da CLI aparece na bolha)";
+  turnoCorrente = "";
+  estado.textContent = "pensando… (a saída da CLI aparece na bolha)";
+  $("btn-parar").hidden = false;
   const bolha = msg("Blacktex", "executando…", "ag");
   bolha.setAttribute("aria-busy", "true");
   const term = document.createElement("pre");
@@ -230,11 +247,13 @@ $("form-envia").addEventListener("submit", async (e) => {
       if (d.tipo === "linha") {
         term.textContent += d.texto + "\n";
         term.scrollTop = term.scrollHeight;
-        estado.textContent = "agente trabalhando… (" + (d.texto || "").slice(0, 60) + ")";
+        estado.textContent = "pensando… " + (d.texto || "").slice(0, 70);
       } else if (d.tipo === "fim") {
         es.close(); bolha.remove();
         msg("Blacktex", d.final || "(sem resposta)");
-        btn.disabled = false; estado.textContent = "pronto"; editor.focus();
+        btn.disabled = false; $("btn-parar").hidden = true;
+        estado.textContent = "pronto"; editor.focus();
+        carregaHistorico();
       }
     };
     es.onerror = () => { es.close();
@@ -347,7 +366,8 @@ async function carregaHistorico() {
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#conversa"; a.className = "link-sessao";
-      a.textContent = (s.titulo || s.id) + " — " + (s.mensagens || 0) + " msgs";
+      a.textContent = "[" + (s.data || "?") + "] " + (s.titulo || s.id) +
+        " — " + (s.mensagens || 0) + " msgs";
       a.addEventListener("click", async (e) => {
         e.preventDefault();
         ativa(abas[0]); abas[0].focus(); editor.focus();
@@ -366,8 +386,32 @@ async function carregaHistorico() {
   } catch (e) { const li = document.createElement("li"); li.textContent = "erro: " + e; ul.appendChild(li); }
 }
 $("btn-hist-atualiza").addEventListener("click", carregaHistorico);
+$("btn-parar").addEventListener("click", async () => {
+  if (!turnoCorrente) return;
+  $("btn-parar").hidden = true; estado.textContent = "parando…";
+  try {
+    await fetch("/api/parar", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({turn: turnoCorrente})});
+  } catch (e) {}
+  btn.disabled = false; estado.textContent = "pronto"; editor.focus();
+});
 
+async function recarregaUltima() {
+  try {
+    const j = await (await fetch("/api/historico")).json();
+    const ultima = (j.sessoes || [])[0];
+    if (!ultima) return;
+    const r2 = await fetch("/api/historico/" + encodeURIComponent(ultima.id));
+    const j2 = await r2.json();
+    (j2.mensagens || []).forEach(m => msg(m.papel, m.texto));
+    if (!(j2.mensagens || []).length) return;
+    const nota = msg("Histórico", "última conversa carregada (" + (ultima.data || "") +
+      ") — continue daqui; o turno usa --resume latest e segue esta sessão.", "ag");
+  } catch (e) {}
+}
 carregaConfig();
+recarregaUltima();
 document.addEventListener("keydown", (e) => {
   if (e.altKey && e.key === "1") { ativa(abas[0]); abas[0].focus(); }
   if (e.altKey && e.key === "2") { ativa(abas[1]); abas[1].focus(); carregaHistorico(); }
@@ -647,8 +691,14 @@ def _historico() -> list[dict]:
             "ORDER BY COALESCE(last_activity_at, started_at) DESC LIMIT 30"
         ).fetchall()
         con.close()
+        import time as _t
+        def _data(ep):
+            try:
+                return _t.strftime("%d/%m %H:%M", _t.localtime(float(ep or 0)))
+            except Exception:
+                return ""
         return [{"id": r[0], "titulo": r[1] or r[2] or r[0][:18],
-                 "mensagens": r[3], "quando": r[4]} for r in rows]
+                 "mensagens": r[3], "quando": r[4], "data": _data(r[4])} for r in rows]
     except Exception:
         return []
 
@@ -784,6 +834,16 @@ class _Handler(BaseHTTPRequestHandler):
         elif rota == "/api/proton":
             self._json(_estado_proton(str(dados.get("acao", "status")),
                                       str(dados.get("pais", ""))))
+        elif rota == "/api/parar":
+            tid = str(dados.get("turn", ""))
+            t = _TURNOS.get(tid)
+            if not t:
+                return self._json({"ok": False, "erro": "turno inexistente"}, 404)
+            try:
+                t["proc"].terminate()
+            except Exception:
+                pass
+            return self._json({"ok": True, "estado": "parando o turno…"})
         elif rota == "/api/mitmproxy":
             self._json({"estado": _estado_mitm(str(dados.get("acao", "status")))})
         else:
