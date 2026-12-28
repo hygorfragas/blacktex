@@ -241,10 +241,20 @@ $("form-envia").addEventListener("submit", async (e) => {
   if (!texto) { editor.focus(); return; }
   editor.value = "";
   if (btn.disabled) {
-    // ocupado: ENFILEIRA (nada se perde) — sai quando o turno atual terminar
-    fila.push(texto);
-    msg("Você", texto + "  (na fila — envia quando o turno atual terminar)", "op", true);
-    estado.textContent = "pensando… " + fila.length + " mensagem(ns) na fila";
+    // ocupado: INTERCEPTA o engagement em execucao (o padrao Hermes/ARTEX
+    // steer_work): a mensagem entra no engine VIVO pelo bx_steer e o agente
+    // redireciona — sem esperar o turno acabar.
+    fetch("/api/steer", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({mensagem: texto})})
+      .then(r => r.json()).then(j => {
+        msg("Você", texto, "op");
+        msg("Blacktex", j.ok
+          ? "interceptado pelo engagement em execução — o agente redireciona agora (" +
+            (j.alvo || "engagement ativo") + ")"
+          : ("falhou o intercept: " + (j.erro || "?")), "ag", true);
+      }).catch(e => msg("Erro", String(e), "erro"));
+    estado.textContent = "mensagem interceptada e entregue ao engagement";
     return;
   }
   msg("Você", texto); btn.disabled = true;
@@ -553,7 +563,9 @@ def _turno_iniciar(mensagem: str) -> str:
     env = dict(os.environ)
     env["PYTHONPATH"] = raiz
     env.setdefault("BLACKEX_ANTIRECUSA", "1")
-    cmd = [sys.executable, "-m", "blackex_cli.main", "chat", "-q", mensagem,
+    # -u: o stdout SEM buffer quando vai pra arquivo (senao as linhas ficam
+    # presas num bloco de 4-8KB e a interface "nao aparece executando")
+    cmd = [sys.executable, "-u", "-m", "blackex_cli.main", "chat", "-q", mensagem,
            "--resume", "latest"]
     log_fh = open(log_path, "wb")
     proc = subprocess.Popen(cmd, cwd=raiz, env=env, stdout=log_fh,
@@ -1022,6 +1034,34 @@ class _Handler(BaseHTTPRequestHandler):
         elif rota == "/api/pendentes":
             from blackex_artex.aprovacoes import listar_pendentes
             self._json({"pendentes": listar_pendentes()})
+        elif rota == "/api/steer":
+            from blackex_cli.config import get_blackex_home
+            mensagem = str(dados.get("mensagem", "")).strip()
+            if not mensagem:
+                return self._json({"ok": False, "erro": "mensagem vazia"}, 400)
+            try:
+                import sqlite3 as _sq
+                dbp = os.path.join(str(get_blackex_home()), "blackex_grafos.db")
+                con = _sq.connect(dbp)
+                con.execute("""CREATE TABLE IF NOT EXISTS bx_steer (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, comando TEXT NOT NULL, alvo TEXT DEFAULT '',
+  criado_em REAL DEFAULT 0, processado INTEGER DEFAULT 0)""")
+                con.execute(
+                    "INSERT INTO bx_steer(comando, alvo, criado_em) VALUES(?,?,?)",
+                    (mensagem[:2000], "", time.time()))
+                con.commit()
+                alvo = ""
+                try:
+                    r = con.execute("SELECT alvo FROM bx_engajamentos "
+                                    "ORDER BY rowid DESC LIMIT 1").fetchone()
+                    alvo = (r[0] if r else "") or ""
+                except Exception:
+                    pass
+                con.close()
+                self._json({"ok": True, "alvo": alvo})
+            except Exception as exc:
+                self._json({"ok": False,
+                            "erro": f"{type(exc).__name__}: {exc}"}, 500)
         elif rota == "/api/pendentes/decidir":
             from blackex_artex.aprovacoes import decidir
             ok = decidir(int(dados.get("id", 0)),
