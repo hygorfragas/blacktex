@@ -24,6 +24,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 import webbrowser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -81,6 +82,9 @@ border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
 .dica{color:var(--texto2);font-size:.85rem;margin:6px 0 0}
 dl.rotulos{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:12px 0}
 dl.rotulos dt{color:var(--texto2)}
+.cli-saida{background:#0a0f14;border:1px solid var(--borda);border-radius:6px;
+padding:8px;margin-top:6px;max-height:220px;overflow:auto;font:12px/1.45 ui-monospace,monospace;
+color:var(--texto2);white-space:pre-wrap;word-break:break-word}
 .link-sessao{color:var(--destaque);text-decoration:none;padding:6px 10px;display:inline-block;border-radius:6px}
 .link-sessao:hover,.link-sessao:focus-visible{background:var(--painel);text-decoration:underline}
 fieldset{border:1px solid var(--borda);border-radius:10px;margin:0 0 14px;padding:12px 14px}
@@ -136,11 +140,20 @@ legend{padding:0 8px;color:var(--destaque)}
       <legend>Proton VPN (camada opsec)</legend>
       <dl class="rotulos">
         <dt>Estado</dt><dd id="proton-estado">—</dd>
+        <dt>IP atual</dt><dd id="proton-ip">—</dd>
       </dl>
-      <button class="secundario" id="btn-proton-status">Verificar status</button>
+      <label for="proton-pais">País (código: NL, US, JP, DE…)</label><br>
+      <input id="proton-pais" type="text" size="6" autocomplete="off"
+             aria-describedby="proton-dica-pais">
+      <span id="proton-dica-pais" class="dica">vazio = servidor aleatório</span><br><br>
+      <button class="primario" id="btn-proton-conecta">Conectar</button>
+      <button class="secundario" id="btn-proton-desconecta">Desconectar</button>
+      <button class="secundario" id="btn-proton-status">Status</button>
       <button class="secundario" id="btn-proton-instala">Instalar (quando ausente)</button>
-      <p class="dica">Conta e dados de conexão entram no app/CLI da Proton
-      (protonvpn login / a app desktop). O Blacktex nunca pede sua senha da Proton.</p>
+      <p class="dica">A VPN fica conectada até você apertar Desconectar —
+      fechar a aba não desconecta. O login na Proton é SEU, uma vez, no
+      terminal (protonvpn signin — conta gratuita ou paga); o Blacktex nunca
+      pede as credenciais.</p>
     </fieldset>
     <fieldset>
       <legend>mitmproxy (registro de tráfego)</legend>
@@ -194,23 +207,44 @@ function msg(papel, texto, classe) {
 editor.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form-envia").requestSubmit(); }
 });
+editor.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form-envia").requestSubmit(); }
+});
 $("form-envia").addEventListener("submit", async (e) => {
   e.preventDefault();
   const texto = editor.value.trim();
-  if (!texto) { editor.focus(); return; }
+  if (!texto || btn.disabled) { editor.focus(); return; }
   msg("Você", texto); editor.value = ""; btn.disabled = true;
-  estado.textContent = "agente trabalhando…";
-  const pense = msg("Blacktex", "executando…", "ag"); pense.setAttribute("aria-busy", "true");
+  estado.textContent = "agente trabalhando… (a saída da CLI aparece na bolha)";
+  const bolha = msg("Blacktex", "executando…", "ag");
+  bolha.setAttribute("aria-busy", "true");
+  const term = document.createElement("pre");
+  term.className = "cli-saida"; term.setAttribute("aria-label", "Saída da CLI em tempo real");
+  term.textContent = ""; bolha.appendChild(term);
   try {
     const r = await fetch("/api/chat", {method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({mensagem: texto})});
     const j = await r.json();
-    pense.remove();
-    if (j.ok) msg("Blacktex", j.resposta);
-    else msg("Erro", j.erro || "falhou", "erro");
-  } catch (err) { pense.remove(); msg("Erro", String(err), "erro"); }
-  btn.disabled = false; estado.textContent = "pronto"; editor.focus();
+    if (!j.ok) { bolha.remove(); msg("Erro", j.erro || "falhou", "erro"); return; }
+    const es = new EventSource("/api/stream?turn=" + encodeURIComponent(j.turn));
+    es.onmessage = (ev) => {
+      const d = JSON.parse(ev.data);
+      if (d.tipo === "linha") {
+        term.textContent += d.texto + "\n";
+        term.scrollTop = term.scrollHeight;
+        estado.textContent = "agente trabalhando… (" + (d.texto || "").slice(0, 60) + ")";
+      } else if (d.tipo === "fim") {
+        es.close(); bolha.remove();
+        msg("Blacktex", d.final || "(sem resposta)");
+        btn.disabled = false; estado.textContent = "pronto"; editor.focus();
+      }
+    };
+    es.onerror = () => { es.close();
+      if (bolha.isConnected) { bolha.remove(); msg("Erro", "o stream caiu", "erro"); }
+      btn.disabled = false; estado.textContent = "pronto"; };
+  } catch (err) { bolha.remove(); msg("Erro", String(err), "erro");
+    btn.disabled = false; estado.textContent = "pronto"; }
 });
 
 // ── config (radios puxados) ──
@@ -272,7 +306,37 @@ async function acao(url, corpo, id) {
     const j = await r.json(); $(id).textContent = j.estado || j.erro || "feito";
   } catch (e) { $(id).textContent = "erro: " + e; }
 }
-$("btn-proton-status").addEventListener("click", () => acao("/api/proton", {acao: "status"}, "proton-estado"));
+$("btn-proton-status").addEventListener("click", async () => {
+  $("proton-estado").textContent = "consultando…"; $("proton-ip").textContent = "…";
+  try {
+    const j = await (await fetch("/api/proton", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({acao: "status"})})).json();
+    $("proton-estado").textContent = (j.conectado ? "CONECTADO — " : "desconectado — ")
+      + (j.estado || "").slice(0, 160);
+    $("proton-ip").textContent = j.ip || "—";
+  } catch (e) { $("proton-estado").textContent = "erro: " + e; }
+});
+$("btn-proton-conecta").addEventListener("click", async () => {
+  $("proton-estado").textContent = "conectando… (pode levar alguns segundos)";
+  try {
+    const j = await (await fetch("/api/proton", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({acao: "conectar", pais: $("proton-pais").value.trim()})})).json();
+    $("proton-estado").textContent = (j.conectado ? "CONECTADO ✓ — " : "falhou — ")
+      + (j.estado || "").slice(0, 200);
+    $("proton-ip").textContent = j.ip || "—";
+  } catch (e) { $("proton-estado").textContent = "erro: " + e; }
+});
+$("btn-proton-desconecta").addEventListener("click", async () => {
+  try {
+    const j = await (await fetch("/api/proton", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({acao: "desconectar"})})).json();
+    $("proton-estado").textContent = "desconectado — " + (j.estado || "").slice(0, 120);
+    $("proton-ip").textContent = j.ip || "—";
+  } catch (e) { $("proton-estado").textContent = "erro: " + e; }
+});
 $("btn-proton-instala").addEventListener("click", () => acao("/api/proton", {acao: "instalar"}, "proton-estado"));
 $("btn-mitm-status").addEventListener("click", () => acao("/api/mitmproxy", {acao: "status"}, "mitm-estado"));
 $("btn-mitm-instala").addEventListener("click", () => acao("/api/mitmproxy", {acao: "instalar"}, "mitm-estado"));
@@ -317,39 +381,129 @@ document.addEventListener("keydown", (e) => {
 </html>""")
 
 
-def _roda_agente(mensagem: str) -> tuple[bool, str]:
-    """Uma mensagem = um turno real do agente (-z one-shot; --resume latest
-    encadeia no historico do CLI). Retorna (ok, texto_final)."""
+_TURNOS: dict[str, dict] = {}
+_TURN_SEQ = [0]
+
+
+def _turno_iniciar(mensagem: str) -> str:
+    """Lança o turno real do agente (-q, STREAMING linha a linha) em
+    subprocesso; devolve o id. As linhas ficam em _TURNOS para o SSE."""
     raiz = str(Path(__file__).resolve().parents[1])
-    py = sys.executable
+    _TURN_SEQ[0] += 1
+    tid = f"t{_TURN_SEQ[0]}"
     env = dict(os.environ)
     env["PYTHONPATH"] = raiz
     env.setdefault("BLACKEX_ANTIRECUSA", "1")
-    cmd = [py, "-m", "blackex_cli.main", "-z", mensagem,
+    cmd = [sys.executable, "-m", "blackex_cli.main", "chat", "-q", mensagem,
            "--resume", "latest"]
+    proc = subprocess.Popen(cmd, cwd=raiz, env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, errors="replace", bufsize=1)
+    _TURNOS[tid] = {"proc": proc, "linhas": [], "fim": False, "rc": None,
+                    "final": ""}
+    def _leitor():
+        try:
+            for linha in proc.stdout:
+                _TURNOS[tid]["linhas"].append(linha.rstrip())
+            proc.wait()
+            t = _TURNOS[tid]
+            t["rc"] = proc.returncode
+            t["fim"] = True
+            # a RESPOSTA final = o ultimo bloco "☤ Blacktex"
+            linhas = t["linhas"]
+            idx = [i for i, l in enumerate(linhas) if "☤ Blacktex" in l]
+            if idx:
+                bloco = linhas[idx[-1] + 1:]
+                while bloco and bloco[-1].strip() in ("", "─────"
+                        "───────────────────────────────────"):
+                    bloco.pop()
+                t["final"] = "\n".join(bloco).strip()
+            elif not t["linhas"]:
+                t["final"] = "(sem saída do agente)"
+        except Exception as exc:
+            _TURNOS[tid]["fim"] = True
+            _TURNOS[tid]["final"] = f"erro no leitor: {exc}"
+    threading.Thread(target=_leitor, daemon=True).start()
+    return tid
+
+
+def _resposta_final_do_turno(linhas: list[str]) -> str:
+    idx = [i for i, l in enumerate(linhas) if "☤ Blacktex" in l]
+    if not idx:
+        return ""
+    bloco = linhas[idx[-1] + 1:]
+    while bloco and (not bloco[-1].strip()
+                     or set(bloco[-1].strip()) <= {"─", "-"}):
+        bloco.pop()
+    return "\n".join(bloco).strip()
+
+
+def _roda_agente(mensagem: str) -> tuple[bool, str]:
+    """Versao bloqueante (a streaming usa _turno_iniciar + /api/stream)."""
+    tid = _turno_iniciar(mensagem)
+    while not _TURNOS[tid]["fim"]:
+        time.sleep(0.4)
+    t = _TURNOS.pop(tid)
+    final = t.get("final") or _resposta_final_do_turno(t["linhas"])
+    ok = (t.get("rc") in (0, None))
+    return ok, final or ("o turno terminou sem resposta (rc=%s)" % t.get("rc"))
+
+
+def _ip_publico() -> str:
     try:
-        r = subprocess.run(cmd, cwd=raiz, env=env, capture_output=True,
-                           text=True, timeout=1800)
-        saida = (r.stdout or "").strip()
-        if r.returncode not in (0, None) and not saida:
-            return False, (r.stderr or "o turno falhou sem saída")[-2000:]
-        return True, saida or "(sem saída do agente)"
-    except subprocess.TimeoutExpired:
-        return False, "o turno passou de 30 min (timeout do servidor web)"
-    except Exception as exc:
-        return False, f"{type(exc).__name__}: {exc}"
+        with urllib.request.urlopen("https://api.ipify.org", timeout=8) as r:
+            return r.read().decode().strip()
+    except Exception:
+        return "?"
 
 
-def _estado_proton(acao: str) -> str:
+def _estado_proton(acao: str, extra: str = "") -> dict:
+    """As acoes do CLI oficial do Proton (signin e do USUARIO, uma vez, no
+    terminal — o Blacktex nunca pede credenciais). Conectar NUNCA se
+    desconecta sozinho: so o botao Desconectar."""
     try:
         from blackex_cli.setup_defaults import _proton_instalar
         from tools.blackex_setup_welcome import proton_instalado
-        if acao == "instalar":
-            return _proton_instalar()
         ja, bin_ = proton_instalado()
-        return f"instalado ({bin_})" if ja else "não instalado — use o botão Instalar"
+        if acao == "instalar" and not ja:
+            return {"estado": _proton_instalar()}
+        if not ja:
+            return {"estado": "não instalado — use o botão Instalar"}
+        if acao == "status":
+            st = subprocess.run([bin_, "status"], capture_output=True,
+                                text=True, timeout=30)
+            conectado = "Connected" in (st.stdout or "")
+            ip = _ip_publico()
+            saida = {"estado": (st.stdout or st.stderr).strip()[:400],
+                     "conectado": conectado, "ip": ip}
+            if conectado:
+                saida["ip_e_do_proton"] = "o IP público abaixo é a saída da VPN"
+            return saida
+        if acao == "info":
+            r = subprocess.run([bin_, "info"], capture_output=True,
+                               text=True, timeout=30)
+            return {"estado": (r.stdout or r.stderr).strip()[:400],
+                    "logado": "None" not in (r.stdout or "")}
+        if acao == "paises":
+            r = subprocess.run([bin_, "countries", "list"], capture_output=True,
+                               text=True, timeout=60)
+            return {"paises": (r.stdout or "").strip()[:4000],
+                    "erro": (r.stderr or "").strip()[:200]}
+        if acao == "conectar":
+            alvo = ["--country", extra] if extra else ["--random"]
+            r = subprocess.run([bin_, "connect"] + alvo, capture_output=True,
+                               text=True, timeout=120)
+            ok = "Connected" in (r.stdout or "") or r.returncode == 0
+            return {"conectado": ok, "estado": (r.stdout or r.stderr).strip()[:400],
+                    "ip": _ip_publico()}
+        if acao == "desconectar":
+            r = subprocess.run([bin_, "disconnect"], capture_output=True,
+                               text=True, timeout=60)
+            return {"conectado": False,
+                    "estado": (r.stdout or r.stderr).strip()[:300]}
+        return {"estado": "?"}
     except Exception as exc:
-        return f"erro: {exc}"
+        return {"estado": f"erro: {exc}", "ip": _ip_publico()}
 
 
 def _estado_mitm(acao: str) -> str:
@@ -543,6 +697,36 @@ class _Handler(BaseHTTPRequestHandler):
         elif rota.startswith("/api/historico/"):
             sid = rota.rsplit("/", 1)[1]
             self._json({"mensagens": _mensagens_da_sessao(sid)})
+        elif rota == "/api/stream":
+            tid = query.get("turn", "")
+            t = _TURNOS.get(tid)
+            if not t:
+                return self._json({"erro": "turno inexistente"}, 404)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            enviadas = 0
+            try:
+                while True:
+                    linhas = t["linhas"]
+                    while enviadas < len(linhas):
+                        for l in linhas[enviadas:]:
+                            evento = ("data: " + json.dumps(
+                                {"tipo": "linha", "texto": l},
+                                ensure_ascii=False).replace("\n", " ")) + "\n\n"
+                            self.wfile.write(evento.encode("utf-8"))
+                        enviadas = len(linhas)
+                    if t["fim"]:
+                        final = t.get("final") or _resposta_final_do_turno(t["linhas"])
+                        evento = ("data: " + json.dumps(
+                            {"tipo": "fim", "final": final,
+                             "rc": t.get("rc")}, ensure_ascii=False)) + "\n\n"
+                        self.wfile.write(evento.encode("utf-8"))
+                        break
+                    time.sleep(0.3)
+            except Exception:
+                pass  # o cliente fechou (abort do fetch)
         elif rota == "/api/health":
             self._json({"ok": True, "porta": _PORTA})
         elif rota == "/api/modelos":
@@ -566,15 +750,22 @@ class _Handler(BaseHTTPRequestHandler):
             mensagem = str(dados.get("mensagem", "")).strip()
             if not mensagem:
                 return self._json({"ok": False, "erro": "mensagem vazia"}, 400)
-            ok, texto = _roda_agente(mensagem)
-            self._json({"ok": ok, "resposta" if ok else "erro": texto})
+            return self._json({"ok": True, "turn": _turno_iniciar(mensagem)})
+        elif rota == "/api/turno":
+            t = _TURNOS.get(str(dados.get("turn") or self._corpo().get("turn", "")))
+            if not t:
+                return self._json({"ok": False, "erro": "turno inexistente"}, 404)
+            self._json({"ok": True, "fim": t["fim"],
+                        "linhas": t["linhas"][-400:], "final": t["final"],
+                        "rc": t["rc"]})
         elif rota == "/api/config":
             ok, erro = _salvar_config(str(dados.get("provedor", "")),
                                       str(dados.get("modelo", "")))
             self._json({"ok": ok, **({} if ok else {"erro": erro}),
                         **_ler_config()})
         elif rota == "/api/proton":
-            self._json({"estado": _estado_proton(str(dados.get("acao", "status")))})
+            self._json(_estado_proton(str(dados.get("acao", "status")),
+                                      str(dados.get("pais", ""))))
         elif rota == "/api/mitmproxy":
             self._json({"estado": _estado_mitm(str(dados.get("acao", "status")))})
         else:
