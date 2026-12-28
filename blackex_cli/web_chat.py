@@ -25,6 +25,7 @@ import subprocess
 import sys
 import threading
 import webbrowser
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import urllib.request
 from urllib.parse import urlparse
@@ -360,11 +361,16 @@ def _estado_mitm(acao: str) -> str:
     if caminho:
         return f"instalado ({caminho})"
     try:
-        subprocess.run([sys.executable, "-m", "pip", "install", "--user",
-                        "mitmproxy"], timeout=900, check=False,
+        # dentro de VENV o --user falha (user site invisivel): instala no venv
+        em_venv = hasattr(sys, "prefix") and sys.prefix != getattr(sys, "base_prefix", "")
+        args = [sys.executable, "-m", "pip", "install"] + (
+            [] if em_venv else ["--user"]) + ["mitmproxy"]
+        subprocess.run(args, timeout=1200, check=False,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        novo = shutil.which("mitmproxy") or shutil.which("mitmdump")
-        return f"instalado ({novo})" if novo else "instalação não completou (ver o pip)"
+        bin_venv = os.path.join(sys.prefix, "bin", "mitmdump")
+        novo = shutil.which("mitmproxy") or shutil.which("mitmdump") or (
+            bin_venv if os.path.exists(bin_venv) else "")
+        return f"instalado ({novo})" if novo else "instalação não completou (ver o pip do servidor)"
     except Exception as exc:
         return f"erro: {exc}"
 
@@ -375,45 +381,53 @@ _PROVEDORES_CONHECIDOS = ("nvidia", "openrouter", "nous", "openai-api", "grok",
 
 
 def _modelos(provedor_pedido: str = "") -> dict:
-    """Os provedores selecionaveis e os MODELOS PUXADOS da API do escolhido
-    (GET {base_url}/models com a chave do .env — o que o provedor realmente
-    oferece agora, nao uma lista fixa)."""
+    """Os provedores selecionaveis e os MODELOS PUXADOS como a CLI puxa:
+    a resolucao do runtime (resolve_runtime_provider — a MESMA cadeia da CLI,
+    com as credenciais do .env do blacktex) da base_url e da chave, e o
+    GET /models na API do provedor. Nada de lookup manual."""
     from blackex_cli.config import load_config
     cfg = load_config()
     perfis = [p.get("name") for p in (cfg.get("custom_providers") or [])
               if isinstance(p, dict) and p.get("name")]
     provedores = sorted(set(list(_PROVEDORES_CONHECIDOS) + list(perfis)))
     m = cfg.get("model") if isinstance(cfg.get("model"), dict) else {}
-    atual = m.get("provider", "")
+    atual = str(m.get("provider", ""))
     escolhido = provedor_pedido or atual
     modelos, erro = [], ""
-    perfil = next((p for p in (cfg.get("custom_providers") or [])
-                   if isinstance(p, dict) and p.get("name") == escolhido), None)
+
+    # a MESMA resolucao da CLI (rungs: custom nomeado, registry, env...)
+    base, chave = "", ""
     try:
-        if perfil:
-            base = str(perfil.get("base_url", "")).rstrip("/")
-            chave = ""
-            env_nome = str(perfil.get("key_env", ""))
-            if env_nome:
-                chave = os.environ.get(env_nome, "")
-            if not chave and os.path.exists(os.path.expanduser("~/.blacktex/.env")):
-                for linha in open(os.path.expanduser("~/.blacktex/.env"),
-                                  encoding="utf-8", errors="replace"):
-                    if linha.startswith(f"{env_nome}="):
-                        chave = linha.split("=", 1)[1].strip()
+        from blackex_cli.runtime_provider import resolve_runtime_provider
+        alvo = m.get("default") or m.get("name") or ""
+        resolvido = resolve_runtime_provider(
+            requested=escolhido or None,
+            target_model=str(alvo) if alvo else None)
+        base = str(resolvido.get("base_url") or "").rstrip("/")
+        chave = str(resolvido.get("api_key") or "")
+    except Exception as exc:
+        erro = f"a resolucao do runtime falhou: {type(exc).__name__}: {exc}"
+
+    try:
+        if not base:
+            erro = erro or f"a CLI nao resolveu base_url para '{escolhido}'"
+        elif not chave:
+            erro = erro or f"a CLI resolveu '{escolhido}' sem chave de API"
+        else:
             req = urllib.request.Request(
-                f"{base}/models",
-                headers={"Authorization": f"Bearer {chave}"} if chave else {})
+                f"{base}/models", headers={"Authorization": f"Bearer {chave}"})
             with urllib.request.urlopen(req, timeout=15) as resp:
                 dados = json.loads(resp.read().decode("utf-8"))
             itens = dados.get("data") or dados.get("models") or []
             modelos = sorted(str(i.get("id") or i.get("name") or "") for i in itens
                              if isinstance(i, (dict, str)))
             modelos = [x for x in modelos if x]
-        else:
-            erro = f"provedor '{escolhido}' nao e um perfil custom configurado — a lista de modelos puxa de perfis custom"
+            if not modelos:
+                erro = "o provedor nao devolveu modelos em /models"
+    except urllib.error.HTTPError as exc:
+        erro = f"a API do provedor recusou o GET /models (HTTP {exc.code})"
     except Exception as exc:
-        erro = f"{type(exc).__name__}: {exc}"
+        erro = erro or f"{type(exc).__name__}: {exc}"
     return {"provedores": provedores, "atual": atual,
             "escolhido": escolhido, "modelos": modelos, "erro": erro}
 
