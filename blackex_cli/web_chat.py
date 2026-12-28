@@ -33,7 +33,7 @@ from urllib.parse import urlparse
 
 _PORTA = int(os.environ.get("BLACKEX_WEB_PORT", "7311"))
 
-_PAPEL = ("""<!doctype html>
+_PAPEL = (r"""<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -204,9 +204,6 @@ function msg(papel, texto, classe) {
   li.append(p, c); log.appendChild(li); log.scrollTop = log.scrollHeight;
   return li;
 }
-editor.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form-envia").requestSubmit(); }
-});
 editor.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form-envia").requestSubmit(); }
 });
