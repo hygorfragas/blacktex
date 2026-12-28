@@ -859,6 +859,9 @@ class _Handler(BaseHTTPRequestHandler):
             self._json(_ler_config())
         elif rota == "/api/historico":
             self._json({"sessoes": _historico()})
+        elif rota == "/api/pendentes":
+            from blackex_artex.aprovacoes import listar_pendentes
+            self._json({"pendentes": listar_pendentes()})
         elif rota.startswith("/api/historico/"):
             sid = rota.rsplit("/", 1)[1]
             self._json({"mensagens": _mensagens_da_sessao(sid)})
