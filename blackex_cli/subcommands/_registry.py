@@ -64,6 +64,7 @@ class CliHandlers:
     cmd_uninstall: Callable
     cmd_update: Callable
     cmd_verify: Callable
+    cmd_web: Callable
     cmd_webapp: Callable
     cmd_webhook: Callable
     cmd_whatsapp: Callable
@@ -479,6 +480,12 @@ def _reg_dashboard(sp, _p, h: CliHandlers) -> None:
     build_dashboard_parser(sp, cmd_dashboard=h.cmd_dashboard, cmd_dashboard_register=h.cmd_dashboard_register)
 
 
+def _reg_web(sp, _p, h: CliHandlers) -> None:
+    from blackex_cli.subcommands.web import build_web_parser
+
+    build_web_parser(sp, cmd_web=h.cmd_web)
+
+
 def _reg_webapp(sp, _p, h: CliHandlers) -> None:
     from blackex_cli.subcommands.webapp import build_webapp_parser
 
@@ -572,6 +579,7 @@ SUBCOMMAND_ENTRIES: tuple[SubcommandEntry, ...] = (
     SubcommandEntry(("completion",), _reg_completion),
     SubcommandEntry(("dashboard", "serve"), _reg_dashboard),
     SubcommandEntry(("webapp",), _reg_webapp),
+    SubcommandEntry(("web",), _reg_web),
     # "desktop" is canonical (Blackex-Setup.exe tells users to run it, so it
     # must be the name --help shows); "gui" is a deprecated alias.
     SubcommandEntry(("desktop", "gui"), _reg_gui),
