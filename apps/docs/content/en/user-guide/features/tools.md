@@ -67,6 +67,8 @@ blackex tools
 
 Common toolsets include `web`, `search`, `terminal`, `file`, `browser`, `vision`, `image_gen`, `skills`, `tts`, `todo`, `memory`, `session_search`, `cronjob`, `code_execution`, `delegation`, `clarify`, `connections`, `debugging`, and `safe`. The `discord` and `discord_admin` toolsets are not switches you set: they are added automatically to Discord sessions.
 
+On a fresh **Full Setup**, the CLI starts with `terminal`, `web`, `code_execution`, `vision`, `browser`, `memory` and `todo` enabled. The optional `a2a`, `browser_cdp`, `discord`, `image_gen`, `video_gen` and `x_search` toolsets start disabled. `browser` includes the everyday `browser_exec` automation; `browser_cdp` adds raw CDP, dialog and vault controls.
+
 See [Toolsets Reference](../../reference/toolsets-reference.md) for the full set, including platform presets such as `blackex-cli`, `blackex-telegram`, and dynamic MCP toolsets like `mcp-<server>`.
 
 ## Tool result annotations

@@ -312,8 +312,10 @@ _AUTH_COPY: dict[str, str] = {
 
 CONTENT_POLICY_NEXT_STEPS = (
     "That message has been left out of this conversation, so you're not stuck — just ask "
-    "something else and you can keep going. Rewording it, removing any sensitive attachments, "
-    "or switching models with /model can also help. If a later message is refused too, start a "
+    "something else and you can keep going. This block came from the model's safety filter; "
+    "free-tier models can be especially strict. Try switching models with /model (for example, "
+    "openai/gpt-4.1-mini or anthropic/claude-sonnet-4), or reword the request. If a later message "
+    "is refused too, start a "
     "new chat with /new (in a Bot Chat, Archive it from its tab menu)."
 )
 

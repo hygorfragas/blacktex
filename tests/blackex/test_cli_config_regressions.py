@@ -235,3 +235,39 @@ def test_attachment_storage_workspace_is_preserved_by_migration():
     )
 
     assert plan.document["attachments"]["storage"] == "workspace"
+
+
+def test_unversioned_legacy_attachment_storage_migrates_without_warning():
+    plan = plan_migrations(
+        {"attachments": {"storage": "hermes-home"}},
+        current_ver=0,
+        unversioned=True,
+        check_mcp=False,
+    )
+
+    assert plan.document["attachments"]["storage"] == "blackex-home"
+    assert not plan.warnings
+
+
+def test_fresh_cli_toolsets_keep_core_on_and_optional_off():
+    from tools.toolsets import _DEFAULT_OFF_TOOLSETS, _get_platform_tools, resolve_toolset
+
+    enabled = _get_platform_tools({}, "cli", include_default_mcp_servers=False)
+    principal = {"terminal", "web", "code_execution", "vision", "browser", "memory", "todo"}
+    optional = {"a2a", "browser_cdp", "discord", "image_gen", "video_gen", "x_search"}
+
+    assert principal <= enabled
+    assert optional.isdisjoint(enabled)
+    assert "browser_exec" in resolve_toolset("browser")
+    assert optional <= _DEFAULT_OFF_TOOLSETS
+
+
+def test_content_filter_copy_identifies_model_safety_and_suggests_alternatives():
+    from agent.turn_failure_copy import content_policy_copy
+
+    message = content_policy_copy(label="Provider", summary="Request blocked by safety")
+
+    assert "model's safety filter" in message
+    assert "free-tier models can be especially strict" in message
+    assert "openai/gpt-4.1-mini" in message
+    assert "anthropic/claude-sonnet-4" in message
