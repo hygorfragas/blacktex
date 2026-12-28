@@ -436,9 +436,27 @@ async function carregaHistorico() {
         try {
           const r2 = await fetch("/api/historico/" + encodeURIComponent(s.id));
           const j2 = await r2.json();
-          (j2.mensagens || []).forEach(m => msg(m.papel, m.texto));
+          (j2.mensagens || []).forEach(m => msg(m.papel, m.texto, null, true));
           if (!(j2.mensagens || []).length) msg("Histórico", "(sem mensagens)", "ag");
         } catch (e2) { msg("Erro", String(e2), "erro"); }
+        // o turno VIVO dessa sessao: reatacha o stream ao vivo (a CLI roda
+        // desanexada — o replay estatico nao mostra o que acontece AGORA)
+        try {
+          const at = await (await fetch("/api/turno-atual")).json();
+          if (at.turn && !at.fim && (!at.sessao || at.sessao === s.id)) {
+            turnoCorrente = at.turn;
+            btn.disabled = true; $("btn-parar").hidden = false;
+            estado.textContent = "executando ao vivo (reatachado ao turno)";
+            const bolha = msg("Blacktex", "executando ao vivo — acompanhando a CLI…", "ag");
+            bolha.setAttribute("aria-busy", "true");
+            const term = document.createElement("pre");
+            term.className = "cli-saida"; term.setAttribute("aria-label", "Saída da CLI em tempo real");
+            bolha.appendChild(term);
+            (at.linhas || []).forEach(l => term.textContent += l + "\n");
+            term.scrollTop = term.scrollHeight;
+            anexaTurno(at.turn, (at.linhas || []).length, bolha, term);
+          }
+        } catch (e3) {}
       });
       li.appendChild(a); ul.appendChild(li);
     });
@@ -1034,10 +1052,17 @@ class _Handler(BaseHTTPRequestHandler):
         elif rota == "/api/turno-atual":
             vivo = _turno_atual_vivo()
             if not vivo:
-                return self._json({"turn": "", "fim": True, "linhas": []})
+                return self._json({"turn": "", "fim": True, "linhas": [],
+                                   "sessao": ""})
             st = _turno_estado(vivo)
+            sessao = ""
+            for l in st["linhas"]:
+                if l.startswith("Session: local-"):
+                    sessao = l.split("Session: ", 1)[1].split()[0]
+                    break
             self._json({"turn": vivo, "fim": st["fim"],
-                        "linhas": st["linhas"], "final": st["final"]})
+                        "linhas": st["linhas"], "final": st["final"],
+                        "sessao": sessao})
         elif rota == "/api/health":
             self._json({"ok": True, "porta": _PORTA})
         elif rota == "/api/modelos":
