@@ -243,7 +243,18 @@ async function carregaHistorico() {
     (j.sessoes || []).forEach(s => {
       const li = document.createElement("li");
       const b = document.createElement("button"); b.className = "secundario";
-      b.textContent = s; b.addEventListener("click", () => msg("Histórico", "sessão: " + s, "ag"));
+      b.textContent = (s.titulo || s.id) + " — " + (s.mensagens || 0) + " msgs";
+      b.addEventListener("click", async () => {
+        ativa(abas[0]); abas[0].focus();
+        log.textContent = "";
+        msg("Histórico", "sessão " + (s.titulo || s.id), "ag");
+        try {
+          const r2 = await fetch("/api/historico/" + encodeURIComponent(s.id));
+          const j2 = await r2.json();
+          (j2.mensagens || []).forEach(m => msg(m.papel, m.texto));
+          if (!(j2.mensagens || []).length) msg("Histórico", "(sem mensagens)", "ag");
+        } catch (e) { msg("Erro", String(e), "erro"); }
+      });
       li.appendChild(b); ul.appendChild(li);
     });
     if (!(j.sessoes || []).length) { const li = document.createElement("li"); li.textContent = "sem sessões ainda"; ul.appendChild(li); }
@@ -341,12 +352,41 @@ def _salvar_config(provedor: str, modelo: str) -> tuple[bool, str]:
         return False, f"{type(exc).__name__}: {exc}"
 
 
-def _historico() -> list[str]:
+def _state_db() -> str:
     home = os.environ.get("BLACKEX_HOME") or os.path.expanduser("~/.blacktex")
-    pasta = os.path.join(home, "sessions")
+    return os.path.join(home, "state.db")
+
+
+def _historico() -> list[dict]:
+    """As sessoes reais (state.db: sessions) — as mais recentes primeiro."""
     try:
-        return sorted((f for f in os.listdir(pasta) if f.endswith(".json")),
-                      reverse=True)[:30]
+        import sqlite3
+        con = sqlite3.connect(f"file:{_state_db()}?mode=ro", uri=True)
+        rows = con.execute(
+            "SELECT id, COALESCE(title,''), COALESCE(display_name,''), "
+            "COALESCE(message_count,0), COALESCE(started_at,0) "
+            "FROM sessions WHERE COALESCE(archived,0)=0 "
+            "ORDER BY COALESCE(last_activity_at, started_at) DESC LIMIT 30"
+        ).fetchall()
+        con.close()
+        return [{"id": r[0], "titulo": r[1] or r[2] or r[0][:18],
+                 "mensagens": r[3], "quando": r[4]} for r in rows]
+    except Exception:
+        return []
+
+
+def _mensagens_da_sessao(sid: str) -> list[dict]:
+    """As mensagens (user/assistant) de uma sessao, em ordem."""
+    try:
+        import sqlite3
+        con = sqlite3.connect(f"file:{_state_db()}?mode=ro", uri=True)
+        rows = con.execute(
+            "SELECT role, COALESCE(content,'') FROM messages "
+            "WHERE session_id=? AND role IN ('user','assistant') "
+            "AND COALESCE(active,1)=1 ORDER BY rowid", (sid,)).fetchall()
+        con.close()
+        return [{"papel": "Você" if r[0] == "user" else "Blacktex", "texto": r[1][:4000]}
+                for r in rows if r[1].strip()]
     except Exception:
         return []
 
@@ -382,6 +422,9 @@ class _Handler(BaseHTTPRequestHandler):
             self._json(_ler_config())
         elif rota == "/api/historico":
             self._json({"sessoes": _historico()})
+        elif rota.startswith("/api/historico/"):
+            sid = rota.rsplit("/", 1)[1]
+            self._json({"mensagens": _mensagens_da_sessao(sid)})
         elif rota == "/api/health":
             self._json({"ok": True, "porta": _PORTA})
         else:
@@ -413,8 +456,24 @@ class _Handler(BaseHTTPRequestHandler):
 
 
 def iniciar(porta: int | None = None, *, abrir_navegador: bool = True) -> int:
+    # TUDO PADRAO E PUXADO (ordem do dono): o lancamento nunca pede configuracao —
+    # sem provedor/modelo no config, roda o setup de padroes gratuitos sozinho.
+    try:
+        from blackex_cli.config import load_config
+        cfg = load_config()
+        m = cfg.get("model") if isinstance(cfg.get("model"), dict) else {}
+        if not (m.get("provider") and (m.get("name") or m.get("default"))):
+            print("sem provedor configurado — puxando os padroes gratuitos…", flush=True)
+            from blackex_cli.setup_defaults import run_defaults_setup
+            from blackex_constants import get_blackex_home, ensure_blackex_home
+            ensure_blackex_home()
+            cfg = load_config()
+            run_defaults_setup(cfg, get_blackex_home())
+    except Exception as _auto:
+        print(f"[web] auto-config pulou: {_auto}", flush=True)
     porta = int(porta or _PORTA)
-    servidor = ThreadingHTTPServer(("127.0.0.1", porta), _Handler)
+    bind = os.environ.get("BLACKEX_WEB_BIND", "127.0.0.1")
+    servidor = ThreadingHTTPServer((bind, porta), _Handler)
     url = f"http://127.0.0.1:{porta}"
     print(f"Blacktex web: {url}  (Ctrl+C para sair)", flush=True)
     if abrir_navegador:
