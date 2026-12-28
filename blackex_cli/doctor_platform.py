@@ -946,7 +946,7 @@ def _resolve_command_entry_point(project_root: Path, f: Finding) -> tuple[Path, 
         f.manual_issues.append(_python_repair_hint())
         return None
     pm_launcher = selected != base_venv(project_root) or resolve_store_python(project_root) is not None
-    entry = project_root / "blackex" if pm_launcher else selected / "bin" / "blackex"
+    entry = project_root / ".blacktex" / "bin" / "blackex" if pm_launcher else selected / "bin" / "blackex"
     return entry, "blackex", False, pm_launcher
 
 

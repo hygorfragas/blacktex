@@ -1311,7 +1311,7 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], No
 #: wrote it. v58 is in: an unset voice_chat_mode in an existing file was chained voice, and keeping
 #: it is the side that never starts billing a live engine (fresh installs are stamped 58 already).
 #: v60 resets LSP once even on unstamped installs with the previous defaults written out.
-LEGACY_KEY_STEPS = frozenset({12, 14, 16, 17, 29, 33, 38, 39, 42, 43, 46, 50, 51, 52, 56, 58, 60})
+LEGACY_KEY_STEPS = frozenset({12, 14, 16, 17, 29, 33, 38, 39, 42, 43, 46, 50, 51, 52, 56, 58, 60, 62})
 
 #: Legacy-key steps that run on every migration pass whatever the stamp says, because a stamp at
 #: or past their version does not prove they ran: unreleased builds of the gateway-runtime branch
@@ -1321,7 +1321,7 @@ LEGACY_KEY_STEPS = frozenset({12, 14, 16, 17, 29, 33, 38, 39, 42, 43, 46, 50, 51
 #: changes no behaviour and never overrides a value something consumes. The value-based steps such a home also skipped (44 curator defaults, 45
 #: connections, 47 threshold_tokens) are NOT re-run: past the stamp, their trigger value may be
 #: the user's own choice.
-STAMP_INDEPENDENT_STEPS = frozenset({46, 50})
+STAMP_INDEPENDENT_STEPS = frozenset({46, 50, 62})
 
 
 def migration_due_for_doc(raw: dict[str, Any], current_ver: int, latest_ver: int) -> bool:

@@ -148,8 +148,12 @@ TOOLSETS = {
     # end-of-pipeline subtraction (#17309, #64503).
     "browser": _ts(
         "Browser automation: drive a real browser with Python over CDP (navigate, "
-        "click, type, extract, screenshots), raw CDP, dialogs and vault logins",
-        [t for t in _BLACKEX_CORE_TOOLS if t.startswith("browser_")],
+        "click, type, extract, screenshots)",
+        ["browser_exec"],
+    ),
+    "browser_cdp": _ts(
+        "Advanced raw CDP controls, dialogs and vault logins",
+        ["browser_cdp", "browser_dialog", "browser_vault"],
     ),
     "cronjob": _ts(
         "Cronjob management tool - create, list, update, pause, resume, remove, and "
@@ -787,7 +791,10 @@ CONFIGURABLE_TOOLSETS = [
 # OFF by default for new installs (still in _BLACKEX_CORE_TOOLS; the checklist won't pre-select them). x_search
 # auto-enables when xAI creds exist; its check_fn still gates the schema. ``spotify`` and ``a2a`` are plugin
 # toolsets (catalog / bundled plugin) that stay opt-in once installed.
-_DEFAULT_OFF_TOOLSETS = {"spotify", "discord", "discord_admin", "video", "video_gen", "x_search", "a2a", "kanban"}
+_DEFAULT_OFF_TOOLSETS = {
+    "spotify", "discord", "discord_admin", "video", "video_gen", "x_search", "a2a", "kanban",
+    "browser_cdp", "image_gen",
+}
 
 # Configurable for resolution (saved lists, platform bundles) but never offered to users as a toggle:
 # ``context_engine`` carries the tools of the engine chosen in ``context.engine`` and is on whenever a
@@ -1064,6 +1071,12 @@ def _get_platform_tools(config: dict, platform: str, *, include_default_mcp_serv
     # disappear.
     _LEGACY_TOOLSET_ALIASES: dict = {
         "blackex": ("blackex-cli", "blackex-api-server"),
+        "hermes-cli": ("blackex-cli",),
+        "hermes-telegram": ("blackex-telegram",),
+        "hermes-discord": ("blackex-discord",),
+        "hermes-whatsapp": ("blackex-whatsapp",),
+        "hermes-slack": ("blackex-slack",),
+        "hermes-signal": ("blackex-signal",),
     }
     expanded: list = []
     for name in toolset_names:
