@@ -19,12 +19,14 @@ from __future__ import annotations
 
 import html
 import json
+import shutil
 import os
 import subprocess
 import sys
 import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import urllib.request
 from urllib.parse import urlparse
 
 _PORTA = int(os.environ.get("BLACKEX_WEB_PORT", "7311"))
@@ -78,6 +80,8 @@ border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
 .dica{color:var(--texto2);font-size:.85rem;margin:6px 0 0}
 dl.rotulos{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:12px 0}
 dl.rotulos dt{color:var(--texto2)}
+.link-sessao{color:var(--destaque);text-decoration:none;padding:6px 10px;display:inline-block;border-radius:6px}
+.link-sessao:hover,.link-sessao:focus-visible{background:var(--painel);text-decoration:underline}
 fieldset{border:1px solid var(--borda);border-radius:10px;margin:0 0 14px;padding:12px 14px}
 legend{padding:0 8px;color:var(--destaque)}
 .sr-so{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -117,12 +121,13 @@ legend{padding:0 8px;color:var(--destaque)}
     <h2 class="sr-so">Configurações</h2>
     <form id="form-config" aria-label="Modelo e provedor">
       <fieldset>
-        <legend>Modelo e provedor</legend>
-        <label for="cfg-provedor">Provedor</label><br>
-        <input id="cfg-provedor" name="provedor" type="text" autocomplete="off"><br><br>
-        <label for="cfg-modelo">Modelo</label><br>
-        <input id="cfg-modelo" name="modelo" type="text" autocomplete="off"><br><br>
-        <button class="primario" type="submit">Salvar modelo</button>
+        <legend>Provedor</legend>
+        <div id="lista-provedores" role="radiogroup" aria-label="Provedores">carregando…</div>
+      </fieldset>
+      <fieldset>
+        <legend>Modelo (puxado da API do provedor)</legend>
+        <div id="lista-modelos" role="radiogroup" aria-label="Modelos">escolha o provedor para puxar os modelos</div>
+        <br><button class="primario" type="submit">Salvar modelo</button>
         <span id="cfg-status" role="status"></span>
       </fieldset>
     </form>
@@ -185,6 +190,9 @@ function msg(papel, texto, classe) {
   li.append(p, c); log.appendChild(li); log.scrollTop = log.scrollHeight;
   return li;
 }
+editor.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form-envia").requestSubmit(); }
+});
 $("form-envia").addEventListener("submit", async (e) => {
   e.preventDefault();
   const texto = editor.value.trim();
@@ -204,21 +212,54 @@ $("form-envia").addEventListener("submit", async (e) => {
   btn.disabled = false; estado.textContent = "pronto"; editor.focus();
 });
 
-// ── config ──
+// ── config (radios puxados) ──
+let provEscolhido = "", modEscolhido = "";
 async function carregaConfig() {
   try {
-    const r = await fetch("/api/config"); const j = await r.json();
-    $("cfg-provedor").value = j.provedor || ""; $("cfg-modelo").value = j.modelo || "";
-  } catch (e) {}
+    const j = await (await fetch("/api/modelos")).json();
+    provEscolhido = j.atual || j.escolhido || "";
+    const lp = $("lista-provedores"); lp.textContent = "";
+    (j.provedores || []).forEach(p => {
+      const id = "prov-" + p;
+      const lab = document.createElement("label");
+      const r1 = document.createElement("input");
+      r1.type = "radio"; r1.name = "provedor"; r1.id = id; r1.value = p;
+      r1.checked = (p === provEscolhido);
+      r1.addEventListener("change", () => { provEscolhido = p; puxaModelos(p); });
+      lab.append(r1, document.createTextNode(" " + p));
+      lp.appendChild(lab); lp.appendChild(document.createElement("br"));
+    });
+    puxaModelos(provEscolhido);
+  } catch (e) { $("lista-provedores").textContent = "erro: " + e; }
+}
+async function puxaModelos(prov) {
+  const lm = $("lista-modelos");
+  lm.textContent = "puxando modelos de " + prov + "…";
+  try {
+    const j = await (await fetch("/api/modelos?provedor=" + encodeURIComponent(prov))).json();
+    lm.textContent = "";
+    if (j.erro) { lm.textContent = j.erro; return; }
+    const lista = (j.modelos || []).filter(mm => !/embed|whisper|tts|rerank|guard|vision.*ocr/i.test(mm));
+    if (!lista.length) { lm.textContent = "o provedor não devolveu modelos"; return; }
+    lista.forEach(mm => {
+      const lab = document.createElement("label");
+      const r1 = document.createElement("input");
+      r1.type = "radio"; r1.name = "modelo"; r1.value = mm;
+      r1.checked = (mm === modEscolhido || (j.atual && mm === j.atual));
+      r1.addEventListener("change", () => { modEscolhido = mm; });
+      lab.append(r1, document.createTextNode(" " + mm));
+      lm.appendChild(lab); lm.appendChild(document.createElement("br"));
+    });
+  } catch (e) { lm.textContent = "erro: " + e; }
 }
 $("form-config").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("cfg-status").textContent = "salvando…";
   const r = await fetch("/api/config", {method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({provedor: $("cfg-provedor").value, modelo: $("cfg-modelo").value})});
+    body: JSON.stringify({provedor: provEscolhido, modelo: modEscolhido})});
   const j = await r.json();
-  $("cfg-status").textContent = j.ok ? "salvo ✓" : ("falhou: " + (j.erro || "?"));
+  $("cfg-status").textContent = j.ok ? "salvo ✓ (o proximo turno usa)" : ("falhou: " + (j.erro || "?"));
 });
 
 // ── proton / mitm ──
@@ -242,10 +283,12 @@ async function carregaHistorico() {
     const r = await fetch("/api/historico"); const j = await r.json();
     (j.sessoes || []).forEach(s => {
       const li = document.createElement("li");
-      const b = document.createElement("button"); b.className = "secundario";
-      b.textContent = (s.titulo || s.id) + " — " + (s.mensagens || 0) + " msgs";
-      b.addEventListener("click", async () => {
-        ativa(abas[0]); abas[0].focus();
+      const a = document.createElement("a");
+      a.href = "#conversa"; a.className = "link-sessao";
+      a.textContent = (s.titulo || s.id) + " — " + (s.mensagens || 0) + " msgs";
+      a.addEventListener("click", async (e) => {
+        e.preventDefault();
+        ativa(abas[0]); abas[0].focus(); editor.focus();
         log.textContent = "";
         msg("Histórico", "sessão " + (s.titulo || s.id), "ag");
         try {
@@ -253,9 +296,9 @@ async function carregaHistorico() {
           const j2 = await r2.json();
           (j2.mensagens || []).forEach(m => msg(m.papel, m.texto));
           if (!(j2.mensagens || []).length) msg("Histórico", "(sem mensagens)", "ag");
-        } catch (e) { msg("Erro", String(e), "erro"); }
+        } catch (e2) { msg("Erro", String(e2), "erro"); }
       });
-      li.appendChild(b); ul.appendChild(li);
+      li.appendChild(a); ul.appendChild(li);
     });
     if (!(j.sessoes || []).length) { const li = document.createElement("li"); li.textContent = "sem sessões ainda"; ul.appendChild(li); }
   } catch (e) { const li = document.createElement("li"); li.textContent = "erro: " + e; ul.appendChild(li); }
@@ -324,6 +367,55 @@ def _estado_mitm(acao: str) -> str:
         return f"instalado ({novo})" if novo else "instalação não completou (ver o pip)"
     except Exception as exc:
         return f"erro: {exc}"
+
+
+_PROVEDORES_CONHECIDOS = ("nvidia", "openrouter", "nous", "openai-api", "grok",
+    "qwen-oauth", "lmstudio", "zai", "kimi-for-coding", "stepfun", "minimax",
+    "custom", "ollama")
+
+
+def _modelos(provedor_pedido: str = "") -> dict:
+    """Os provedores selecionaveis e os MODELOS PUXADOS da API do escolhido
+    (GET {base_url}/models com a chave do .env — o que o provedor realmente
+    oferece agora, nao uma lista fixa)."""
+    from blackex_cli.config import load_config
+    cfg = load_config()
+    perfis = [p.get("name") for p in (cfg.get("custom_providers") or [])
+              if isinstance(p, dict) and p.get("name")]
+    provedores = sorted(set(list(_PROVEDORES_CONHECIDOS) + list(perfis)))
+    m = cfg.get("model") if isinstance(cfg.get("model"), dict) else {}
+    atual = m.get("provider", "")
+    escolhido = provedor_pedido or atual
+    modelos, erro = [], ""
+    perfil = next((p for p in (cfg.get("custom_providers") or [])
+                   if isinstance(p, dict) and p.get("name") == escolhido), None)
+    try:
+        if perfil:
+            base = str(perfil.get("base_url", "")).rstrip("/")
+            chave = ""
+            env_nome = str(perfil.get("key_env", ""))
+            if env_nome:
+                chave = os.environ.get(env_nome, "")
+            if not chave and os.path.exists(os.path.expanduser("~/.blacktex/.env")):
+                for linha in open(os.path.expanduser("~/.blacktex/.env"),
+                                  encoding="utf-8", errors="replace"):
+                    if linha.startswith(f"{env_nome}="):
+                        chave = linha.split("=", 1)[1].strip()
+            req = urllib.request.Request(
+                f"{base}/models",
+                headers={"Authorization": f"Bearer {chave}"} if chave else {})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                dados = json.loads(resp.read().decode("utf-8"))
+            itens = dados.get("data") or dados.get("models") or []
+            modelos = sorted(str(i.get("id") or i.get("name") or "") for i in itens
+                             if isinstance(i, (dict, str)))
+            modelos = [x for x in modelos if x]
+        else:
+            erro = f"provedor '{escolhido}' nao e um perfil custom configurado — a lista de modelos puxa de perfis custom"
+    except Exception as exc:
+        erro = f"{type(exc).__name__}: {exc}"
+    return {"provedores": provedores, "atual": atual,
+            "escolhido": escolhido, "modelos": modelos, "erro": erro}
 
 
 def _ler_config() -> dict:
@@ -410,11 +502,23 @@ class _Handler(BaseHTTPRequestHandler):
             return {}
 
     def do_GET(self):  # noqa: N802
-        rota = urlparse(self.path).path
+        try:
+            return self._do_get_seguro()
+        except Exception as exc:
+            try:
+                self._json({"erro": f"{type(exc).__name__}: {exc}"}, 500)
+            except Exception:
+                pass
+
+    def _do_get_seguro(self):
+        parsed = urlparse(self.path)
+        rota = parsed.path
+        query = dict(pair.split("=", 1) for pair in parsed.query.split("&") if "=" in pair)
         if rota in ("/", "/index.html", "/chat"):
             corpo = _PAPEL.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store, max-age=0")
             self.send_header("Content-Length", str(len(corpo)))
             self.end_headers()
             self.wfile.write(corpo)
@@ -427,10 +531,21 @@ class _Handler(BaseHTTPRequestHandler):
             self._json({"mensagens": _mensagens_da_sessao(sid)})
         elif rota == "/api/health":
             self._json({"ok": True, "porta": _PORTA})
+        elif rota == "/api/modelos":
+            self._json(_modelos(query.get("provedor", "")))
         else:
             self._json({"erro": "rota inexistente"}, 404)
 
     def do_POST(self):  # noqa: N802
+        try:
+            return self._do_post_seguro()
+        except Exception as exc:
+            try:
+                self._json({"erro": f"{type(exc).__name__}: {exc}"}, 500)
+            except Exception:
+                pass
+
+    def _do_post_seguro(self):
         rota = urlparse(self.path).path
         dados = self._corpo()
         if rota == "/api/chat":
