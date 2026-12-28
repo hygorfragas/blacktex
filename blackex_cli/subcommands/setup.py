@@ -14,13 +14,18 @@ def build_setup_parser(subparsers, *, cmd_setup: Callable) -> None:
         "blackex setup model|tts|terminal|gateway|tools|telemetry|agent")
     setup_parser.add_argument(
         "section", nargs="?",
-        choices=["model", "tts", "terminal", "gateway", "tools", "telemetry", "agent"],
+        choices=["model", "tts", "terminal", "gateway", "tools", "telemetry", "agent", "proton"],
         default=None, help="Run a specific setup section instead of the full wizard")
     setup_parser.add_argument(
         "--non-interactive", action="store_true",
         help="Non-interactive mode (use defaults/env vars)")
     setup_parser.add_argument(
         "--reset", action="store_true", help="Reset configuration to defaults")
+    setup_parser.add_argument(
+        "--defaults", action="store_true",
+        help="Padroes gratuitos sem perguntas: provedor gratuito por chave "
+        "existente (NVIDIA NIM), busca DuckDuckGo, navegador do sistema, "
+        "Proton VPN instalada quando ausente — o setup mais rapido")
     setup_parser.add_argument(
         "--reconfigure", action="store_true",
         help="(Default on existing installs.) Re-run the full wizard, "

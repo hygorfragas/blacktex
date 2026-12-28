@@ -53,11 +53,11 @@ def proton_instalado() -> tuple[bool, str]:
 COMANDO_INSTALL = {
     "linux_debian": (
         "curl -fsSL https://repo.protonvpn.com/debian/public_key.asc | "
-        "gpg --dearmor -o /usr/share/keyrings/protonvpn.gpg && "
+        "sudo gpg --dearmor -o /usr/share/keyrings/protonvpn.gpg && "
         "echo 'deb [signed-by=/usr/share/keyrings/protonvpn.gpg] "
-        "https://repo.protonvpn.com/debian stable main' > "
-        "/etc/apt/sources.list.d/protonvpn.list && apt update && "
-        "apt install -y proton-vpn-cli"),
+        "https://repo.protonvpn.com/debian stable main' | sudo tee "
+        "/etc/apt/sources.list.d/protonvpn.list >/dev/null && sudo apt update && "
+        "sudo apt install -y proton-vpn-gnome-desktop proton-vpn-cli"),
     "linux_fedora": (
         "dnf config-manager --add-repo "
         "https://repo.protonvpn.com/fedora-39 && dnf install -y proton-vpn-cli"),

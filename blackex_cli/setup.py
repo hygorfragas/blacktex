@@ -678,6 +678,8 @@ def run_setup_wizard(args):
 
 def _run_setup_section(config: dict, section: str) -> None:
     """``blackex setup <section>``: run one SETUP_SECTIONS entry under the banner."""
+    if section == "proton":
+        section = "opsec"
     entry = next(((label, func) for key, label, func in SETUP_SECTIONS if key == section), None)
     if entry is None:
         print_error(f"Unknown setup section: {section}")
@@ -758,6 +760,16 @@ def _run_setup_wizard_impl(args):
     config = load_config()
     blackex_home = get_blackex_home()
 
+    # PADRAO RAPIDO (ordem do dono): setup com padroes gratuitos, sem perguntas.
+    # NAO-INTERATIVO POR NATUREZA: roda mesmo sem TTY (o guard de TTY nao se
+    # aplica — o objetivo e sair daqui com o agente rodando, headless incluso).
+    if getattr(args, "defaults", False):
+        from blackex_cli.setup_defaults import run_defaults_setup
+        from blackex_cli.setup_summary import _print_setup_summary
+        run_defaults_setup(config, blackex_home)
+        _print_setup_summary(config, blackex_home)
+        _record_setup_completed(config)
+        return
     # Non-interactive environments (headless SSH, Docker, CI/CD)
     if getattr(args, 'non_interactive', False) or not is_interactive_stdin():
         print_noninteractive_setup_guidance("Running in a non-interactive environment (no TTY detected).")
@@ -765,7 +777,6 @@ def _run_setup_wizard_impl(args):
     if getattr(args, "portal", False):  # one-shot Nous Portal setup; skips the rest
         _run_portal_one_shot(config)
         return
-    section = getattr(args, "section", None)
     if section:
         _run_setup_section(config, section)
         return
@@ -804,16 +815,23 @@ def _run_setup_wizard_impl(args):
         imported_from = offer_agent_import(blackex_home)
         config = load_config()
         from blackex_cli import setup_quick
+        from blackex_cli.setup_defaults import run_defaults_setup
         power = setup_quick.first_run_power_rows(config, imported_from)
-        labels = [label for _key, label in power] + [label for label, _ in _FIRST_TIME_MODES]
+        labels = (["Padroes gratuitos (rapido: tudo padrao, sem perguntas)"]
+                  + [label for _key, label in power] + [label for label, _ in _FIRST_TIME_MODES])
         pick = prompt_choice("How do you want to power Blackex?", labels, 0)
-        if pick < len(power):
-            key = power[pick][0]
+        if pick == 0:
+            run_defaults_setup(config, blackex_home)
+            _print_setup_summary(config, blackex_home)
+            _record_setup_completed(config)
+            return
+        if pick <= len(power):
+            key = power[pick - 1][0]
             _run_setup_steps([(labels[pick], lambda: setup_quick._run_first_time_quick_setup(
                 config, blackex_home, is_existing, key))])
             _record_setup_completed(config)
             return
-        label, runner = _FIRST_TIME_MODES[pick - len(power)]
+        label, runner = _FIRST_TIME_MODES[pick - len(power) - 1]
         if runner is not None:
             _run_setup_steps([(label, lambda: getattr(setup_quick, runner)(config, blackex_home, is_existing))])
             _record_setup_completed(config)
