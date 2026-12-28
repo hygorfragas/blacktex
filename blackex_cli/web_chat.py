@@ -250,15 +250,21 @@ $("form-envia").addEventListener("submit", async (e) => {
       body: JSON.stringify({mensagem: texto})});
     const j = await r.json();
     if (!j.ok) { bolha.remove(); msg("Erro", j.erro || "falhou", "erro"); return; }
-    const es = new EventSource("/api/stream?turn=" + encodeURIComponent(j.turn));
-    es.onmessage = (ev) => {
+    turnoCorrente = j.turn;
+    anexaTurno(j.turn, 0, bolha, term);
+    return;
+
+function anexaTurno(tid, doIndice, bolhaRef, termRef) {
+  const es = new EventSource("/api/stream?turn=" + encodeURIComponent(tid) +
+    "&from=" + doIndice);
+  es.onmessage = (ev) => {
       const d = JSON.parse(ev.data);
       if (d.tipo === "linha") {
-        term.textContent += d.texto + "\n";
+        termRef.textContent += d.texto + "\n";
         term.scrollTop = term.scrollHeight;
         estado.textContent = "pensando… " + (d.texto || "").slice(0, 70);
       } else if (d.tipo === "fim") {
-        es.close(); bolha.remove();
+        es.close(); if (bolhaRef) bolhaRef.remove();
         msg("Blacktex", d.final || "(sem resposta)");
         btn.disabled = false; $("btn-parar").hidden = true;
         estado.textContent = "pronto"; editor.focus();
@@ -270,9 +276,15 @@ $("form-envia").addEventListener("submit", async (e) => {
         }
       }
     };
-    es.onerror = () => { es.close();
-      if (bolha.isConnected) { bolha.remove(); msg("Erro", "o stream caiu", "erro"); }
-      btn.disabled = false; estado.textContent = "pronto"; };
+    // o stream pode cair (proxy/timeout): RELIGA de onde parou em vez de morrer
+    es.onerror = () => {
+      es.close();
+      if (!turnoCorrente) return;
+      const cont = (termRef ? termRef.textContent.split("\n").length : 0) - 1;
+      estado.textContent = "religando o stream…";
+      setTimeout(() => anexaTurno(turnoCorrente, Math.max(0, cont), bolhaRef, termRef), 900);
+    };
+}
   } catch (err) { bolha.remove(); msg("Erro", String(err), "erro");
     btn.disabled = false; estado.textContent = "pronto"; }
 });
@@ -413,6 +425,23 @@ $("btn-parar").addEventListener("click", async () => {
 
 async function recarregaUltima() {
   try {
+    // o turno em EXECUCAO volta ao vivo no F5 (o stream religa de onde parou)
+    try {
+      const at = await (await fetch("/api/turno-atual")).json();
+      if (at.turn && !at.fim) {
+        turnoCorrente = at.turn;
+        btn.disabled = true; $("btn-parar").hidden = false;
+        estado.textContent = "agente executando… (reatachado após o F5)";
+        const bolha = msg("Blacktex", "executando…", "ag");
+        bolha.setAttribute("aria-busy", "true");
+        const term = document.createElement("pre");
+        term.className = "cli-saida"; term.setAttribute("aria-label", "Saída da CLI em tempo real");
+        bolha.appendChild(term);
+        (at.linhas || []).forEach(l => term.textContent += l + "\n");
+        anexaTurno(at.turn, (at.linhas || []).length, bolha, term);
+        return;
+      }
+    } catch (e2) {}
     const j = await (await fetch("/api/historico")).json();
     const ultima = (j.sessoes || [])[0];
     if (!ultima) return;
@@ -438,6 +467,7 @@ document.addEventListener("keydown", (e) => {
 
 _TURNOS: dict[str, dict] = {}
 _TURN_SEQ = [0]
+_ULTIMO_TURNO = [""]
 
 
 def _turno_iniciar(mensagem: str) -> str:
@@ -456,6 +486,7 @@ def _turno_iniciar(mensagem: str) -> str:
                             text=True, errors="replace", bufsize=1)
     _TURNOS[tid] = {"proc": proc, "linhas": [], "fim": False, "rc": None,
                     "final": ""}
+    _ULTIMO_TURNO[0] = tid
     def _leitor():
         try:
             for linha in proc.stdout:
@@ -784,18 +815,23 @@ class _Handler(BaseHTTPRequestHandler):
             t = _TURNOS.get(tid)
             if not t:
                 return self._json({"erro": "turno inexistente"}, 404)
+            try:
+                enviadas = max(0, int(query.get("from", "0")))
+            except Exception:
+                enviadas = 0
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Accel-Buffering", "no")
             self.end_headers()
-            enviadas = 0
+            ultimo_ping = time.time()
             try:
                 while True:
                     linhas = t["linhas"]
                     while enviadas < len(linhas):
                         for l in linhas[enviadas:]:
                             evento = ("data: " + json.dumps(
-                                {"tipo": "linha", "texto": l},
+                                {"tipo": "linha", "texto": l, "i": enviadas},
                                 ensure_ascii=False).replace("\n", " ")) + "\n\n"
                             self.wfile.write(evento.encode("utf-8"))
                         enviadas = len(linhas)
@@ -806,9 +842,21 @@ class _Handler(BaseHTTPRequestHandler):
                              "rc": t.get("rc")}, ensure_ascii=False)) + "\n\n"
                         self.wfile.write(evento.encode("utf-8"))
                         break
+                    # heartbeat: comentario SSE mantendo a conexao viva
+                    if time.time() - ultimo_ping > 8:
+                        self.wfile.write(b": ping\n\n")
+                        ultimo_ping = time.time()
+                    self.wfile.flush()
                     time.sleep(0.3)
             except Exception:
-                pass  # o cliente fechou (abort do fetch)
+                pass  # o cliente fechou (abort do fetch); ele religa com from=N
+        elif rota == "/api/turno-atual":
+            tid = _ULTIMO_TURNO[0]
+            t = _TURNOS.get(tid)
+            if not t:
+                return self._json({"turn": "", "fim": True, "linhas": []})
+            self._json({"turn": tid, "fim": t["fim"],
+                        "linhas": t["linhas"], "final": t["final"]})
         elif rota == "/api/health":
             self._json({"ok": True, "porta": _PORTA})
         elif rota == "/api/modelos":
