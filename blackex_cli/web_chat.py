@@ -235,6 +235,7 @@ editor.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form-envia").requestSubmit(); }
 });
 const fila = [];
+let turnoCorrente = "";  // o turno em execucao (o Parar e o reattach usam)
 $("form-envia").addEventListener("submit", async (e) => {
   e.preventDefault();
   const texto = editor.value.trim();
