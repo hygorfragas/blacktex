@@ -326,7 +326,10 @@ def _prompt_model_selection(
         print(title)
         for i, c in enumerate(choices):
             marca = "→" if i == start else " "
-            texto = " ".join(x for x in (c if isinstance(c, list) else [str(c)]))
+            # Model rows are ``(text, style)`` segments; join only their text. The
+            # previous loop treated each segment tuple as a string, which failed as
+            # soon as a priced/annotated catalog row had more than one segment.
+            texto = "".join(text for text, _style in c) if isinstance(c, list) else str(c)
             print(f"  {marca} {i + 1}) {texto}")
         bruto = input(f"  Escolha o numero (1-{len(choices)}), Enter = {start + 1}: ").strip()
         if not bruto:
