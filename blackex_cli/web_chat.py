@@ -477,7 +477,7 @@ $("btn-parar").addEventListener("click", async () => {
 
 async function recarregaUltima() {
   try {
-    // o turno em EXECUCAO volta ao vivo no F5 (o stream religa de onde parou)
+    // o turno em EXECUCAO volta ao vivo no F5 (o log sobrevive a restart)
     try {
       const at = await (await fetch("/api/turno-atual")).json();
       if (at.turn && !at.fim) {
@@ -522,47 +522,116 @@ _TURN_SEQ = [0]
 _ULTIMO_TURNO = [""]
 
 
+def _pasta_turnos() -> Path:
+    home = os.environ.get("BLACKEX_HOME") or os.path.expanduser("~/.blacktex")
+    pasta = Path(home) / "web_turns"
+    pasta.mkdir(parents=True, exist_ok=True)
+    return pasta
+
+
+def _indice_turnos() -> dict:
+    idx = _pasta_turnos() / "index.json"
+    try:
+        return json.loads(idx.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _salva_indice(ind: dict) -> None:
+    (_pasta_turnos() / "index.json").write_text(
+        json.dumps(ind, ensure_ascii=False), encoding="utf-8")
+
+
 def _turno_iniciar(mensagem: str) -> str:
-    """Lança o turno real do agente (-q, STREAMING linha a linha) em
-    subprocesso; devolve o id. As linhas ficam em _TURNOS para o SSE."""
+    """Lanca o turno REAL do agente DESANEXADO (start_new_session): o processo
+    escreve a transcrio em web_turns/<id>.log e SOBREVIVE a restart do servidor
+    web e ao F5. A web le o log por offset (o tail) — o padrao engajamento.log."""
     raiz = str(Path(__file__).resolve().parents[1])
     _TURN_SEQ[0] += 1
-    tid = f"t{_TURN_SEQ[0]}"
+    tid = f"t{_TURN_SEQ[0]}-{int(time.time())}"
+    log_path = _pasta_turnos() / f"{tid}.log"
     env = dict(os.environ)
     env["PYTHONPATH"] = raiz
     env.setdefault("BLACKEX_ANTIRECUSA", "1")
     cmd = [sys.executable, "-m", "blackex_cli.main", "chat", "-q", mensagem,
            "--resume", "latest"]
-    proc = subprocess.Popen(cmd, cwd=raiz, env=env,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            text=True, errors="replace", bufsize=1)
-    _TURNOS[tid] = {"proc": proc, "linhas": [], "fim": False, "rc": None,
-                    "final": ""}
+    log_fh = open(log_path, "wb")
+    proc = subprocess.Popen(cmd, cwd=raiz, env=env, stdout=log_fh,
+                            stderr=subprocess.STDOUT,
+                            stdin=subprocess.DEVNULL,
+                            start_new_session=True)  # desanexado
+    reg = {"id": tid, "pid": proc.pid, "log": str(log_path), "mensagem":
+           mensagem[:200], "iniciado": time.time()}
+    ind = _indice_turnos()
+    ind[tid] = reg
+    # mantem os ultimos 30
+    if len(ind) > 30:
+        velhos = sorted(ind, key=lambda k: ind[k].get("iniciado", 0))[:-30]
+        for v in velhos:
+            ind.pop(v, None)
+    _salva_indice(ind)
+    _TURNOS[tid] = {"proc": proc, "log_path": str(log_path)}
     _ULTIMO_TURNO[0] = tid
-    def _leitor():
-        try:
-            for linha in proc.stdout:
-                _TURNOS[tid]["linhas"].append(linha.rstrip())
-            proc.wait()
-            t = _TURNOS[tid]
-            t["rc"] = proc.returncode
-            t["fim"] = True
-            # a RESPOSTA final = o ultimo bloco "☤ Blacktex"
-            linhas = t["linhas"]
-            idx = [i for i, l in enumerate(linhas) if "☤ Blacktex" in l]
-            if idx:
-                bloco = linhas[idx[-1] + 1:]
-                while bloco and bloco[-1].strip() in ("", "─────"
-                        "───────────────────────────────────"):
-                    bloco.pop()
-                t["final"] = "\n".join(bloco).strip()
-            elif not t["linhas"]:
-                t["final"] = "(sem saída do agente)"
-        except Exception as exc:
-            _TURNOS[tid]["fim"] = True
-            _TURNOS[tid]["final"] = f"erro no leitor: {exc}"
-    threading.Thread(target=_leitor, daemon=True).start()
     return tid
+
+
+def _turno_estado(tid: str) -> dict:
+    """O estado lendo o LOG FILE (sobrevive a restart do servidor)."""
+    ind = _indice_turnos()
+    reg = ind.get(tid) or (_TURNOS.get(tid) and {"log": _TURNOS[tid]["log_path"]})
+    if not reg:
+        return {"fim": True, "linhas": [], "final": "", "existe": False}
+    log_path = Path(reg["log"])
+    try:
+        linhas = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception:
+        linhas = []
+    vivo = True
+    pid = reg.get("pid")
+    if pid:
+        try:
+            os.kill(int(pid), 0)
+        except (ProcessLookupError, PermissionError):
+            vivo = False
+        except Exception:
+            pass
+    if not vivo:
+        # o processo morreu: espera 1s de graça pra pegar o fim do buffer
+        time.sleep(0.8)
+        try:
+            linhas = log_path.read_text(encoding="utf-8",
+                                        errors="replace").splitlines()
+        except Exception:
+            pass
+    final = _resposta_final_do_turno(linhas)
+    return {"fim": not vivo, "linhas": linhas, "final": final, "existe": True,
+            "vivo": vivo}
+
+
+def _turno_atual_vivo() -> Optional[str]:
+    """O id do turno mais recente ainda vivo (o reattach do F5)."""
+    ind = _indice_turnos()
+    for tid in sorted(ind, key=lambda k: ind[k].get("iniciado", 0), reverse=True):
+        reg = ind[tid]
+        try:
+            os.kill(int(reg.get("pid", 0)), 0)
+            return tid
+        except Exception:
+            continue
+    return None
+
+
+def _parar_turno(tid: str) -> bool:
+    ind = _indice_turnos()
+    reg = ind.get(tid)
+    pid = (reg or {}).get("pid") or (_TURNOS.get(tid) or {}).get("pid")
+    if not pid:
+        return False
+    try:
+        os.kill(int(pid), 15)
+        return True
+    except Exception:
+        return False
 
 
 def _resposta_final_do_turno(linhas: list[str]) -> str:
@@ -577,14 +646,13 @@ def _resposta_final_do_turno(linhas: list[str]) -> str:
 
 
 def _roda_agente(mensagem: str) -> tuple[bool, str]:
-    """Versao bloqueante (a streaming usa _turno_iniciar + /api/stream)."""
+    """Versao bloqueante (usada pelos testes): inicia e espera o fim."""
     tid = _turno_iniciar(mensagem)
-    while not _TURNOS[tid]["fim"]:
-        time.sleep(0.4)
-    t = _TURNOS.pop(tid)
-    final = t.get("final") or _resposta_final_do_turno(t["linhas"])
-    ok = (t.get("rc") in (0, None))
-    return ok, final or ("o turno terminou sem resposta (rc=%s)" % t.get("rc"))
+    while True:
+        st = _turno_estado(tid)
+        if st["fim"]:
+            return True, st["final"] or "(sem resposta do agente)"
+        time.sleep(0.5)
 
 
 def _ip_publico() -> str:
@@ -867,8 +935,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._json({"mensagens": _mensagens_da_sessao(sid)})
         elif rota == "/api/stream":
             tid = query.get("turn", "")
-            t = _TURNOS.get(tid)
-            if not t:
+            st = _turno_estado(tid)
+            if not st.get("existe"):
                 return self._json({"erro": "turno inexistente"}, 404)
             try:
                 enviadas = max(0, int(query.get("from", "0")))
@@ -882,7 +950,8 @@ class _Handler(BaseHTTPRequestHandler):
             ultimo_ping = time.time()
             try:
                 while True:
-                    linhas = t["linhas"]
+                    st = _turno_estado(tid)
+                    linhas = st["linhas"]
                     while enviadas < len(linhas):
                         for l in linhas[enviadas:]:
                             evento = ("data: " + json.dumps(
@@ -890,28 +959,27 @@ class _Handler(BaseHTTPRequestHandler):
                                 ensure_ascii=False).replace("\n", " ")) + "\n\n"
                             self.wfile.write(evento.encode("utf-8"))
                         enviadas = len(linhas)
-                    if t["fim"]:
-                        final = t.get("final") or _resposta_final_do_turno(t["linhas"])
+                    if st["fim"]:
+                        final = st["final"]
                         evento = ("data: " + json.dumps(
-                            {"tipo": "fim", "final": final,
-                             "rc": t.get("rc")}, ensure_ascii=False)) + "\n\n"
+                            {"tipo": "fim", "final": final},
+                            ensure_ascii=False)) + "\n\n"
                         self.wfile.write(evento.encode("utf-8"))
                         break
-                    # heartbeat: comentario SSE mantendo a conexao viva
                     if time.time() - ultimo_ping > 8:
                         self.wfile.write(b": ping\n\n")
                         ultimo_ping = time.time()
                     self.wfile.flush()
-                    time.sleep(0.3)
+                    time.sleep(0.4)
             except Exception:
                 pass  # o cliente fechou (abort do fetch); ele religa com from=N
         elif rota == "/api/turno-atual":
-            tid = _ULTIMO_TURNO[0]
-            t = _TURNOS.get(tid)
-            if not t:
+            vivo = _turno_atual_vivo()
+            if not vivo:
                 return self._json({"turn": "", "fim": True, "linhas": []})
-            self._json({"turn": tid, "fim": t["fim"],
-                        "linhas": t["linhas"], "final": t["final"]})
+            st = _turno_estado(vivo)
+            self._json({"turn": vivo, "fim": st["fim"],
+                        "linhas": st["linhas"], "final": st["final"]})
         elif rota == "/api/health":
             self._json({"ok": True, "porta": _PORTA})
         elif rota == "/api/modelos":
@@ -937,12 +1005,12 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": False, "erro": "mensagem vazia"}, 400)
             return self._json({"ok": True, "turn": _turno_iniciar(mensagem)})
         elif rota == "/api/turno":
-            t = _TURNOS.get(str(dados.get("turn") or self._corpo().get("turn", "")))
-            if not t:
+            tid = str(dados.get("turn") or self._corpo().get("turn", ""))
+            st = _turno_estado(tid)
+            if not st.get("existe"):
                 return self._json({"ok": False, "erro": "turno inexistente"}, 404)
-            self._json({"ok": True, "fim": t["fim"],
-                        "linhas": t["linhas"][-400:], "final": t["final"],
-                        "rc": t["rc"]})
+            self._json({"ok": True, "fim": st["fim"],
+                        "linhas": st["linhas"][-400:], "final": st["final"]})
         elif rota == "/api/config":
             ok, erro = _salvar_config(str(dados.get("provedor", "")),
                                       str(dados.get("modelo", "")))
@@ -961,14 +1029,9 @@ class _Handler(BaseHTTPRequestHandler):
             self._json({"ok": ok})
         elif rota == "/api/parar":
             tid = str(dados.get("turn", ""))
-            t = _TURNOS.get(tid)
-            if not t:
-                return self._json({"ok": False, "erro": "turno inexistente"}, 404)
-            try:
-                t["proc"].terminate()
-            except Exception:
-                pass
-            return self._json({"ok": True, "estado": "parando o turno…"})
+            if _parar_turno(tid):
+                return self._json({"ok": True, "estado": "parando o turno…"})
+            return self._json({"ok": False, "erro": "turno inexistente"}, 404)
         elif rota == "/api/mitmproxy":
             self._json({"estado": _estado_mitm(str(dados.get("acao", "status")))})
         else:
