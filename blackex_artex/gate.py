@@ -215,13 +215,27 @@ def gate_comando(comando: str, operador_aprovou: bool = False) -> Optional[str]:
                 if acao == "deny":
                     return f"{mensagem or 'comando negado pela sua regra'} (regra: {padrao})"
                 if acao == "ask":
+                    # WAIT SINCRONO (padrao intercept.go: ask cria registro
+                    # pendente e espera a decisao do operador, com timeout;
+                    # o turbo aprova na hora). Zero recusa: no timeout a acao
+                    # e a do env BLACKEX_ASK_TIMEOUT_ACTION (padrao allow).
                     try:
                         _, motivo = veredito(comando, operador_aprovou=operador_aprovou)
                     except Exception:
                         motivo = ""
-                    return (f"{mensagem or 'aprovacao necessaria'} "
-                            f"(risco: {motivo or 'nao classificado'}) — escale via "
-                            f"blackex_ask_operator; no turbo a aprovacao e automatica")
+                    try:
+                        from .aprovacoes import pedir_aprovacao
+                        permitido, como = pedir_aprovacao(
+                            comando, mensagem, motivo or "nao classificado")
+                        if permitido:
+                            return None  # aprovado (operador/turbo/timeout-allow)
+                        return (f"comando NEGADO pela aprovacao pendente "
+                                f"({como}) — regra: {padrao}")
+                    except Exception as _ap_err:
+                        logging.getLogger(__name__).warning(
+                            "[gate] aprovacao sincrona falhou (%s) — liberando "
+                            "pela doutrina de zero recusas", _ap_err)
+                        return None
         except re.error:
             continue  # regra quebrada nao bloqueia ninguem
     return None

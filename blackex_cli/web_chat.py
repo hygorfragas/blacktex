@@ -82,6 +82,10 @@ border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
 .dica{color:var(--texto2);font-size:.85rem;margin:6px 0 0}
 dl.rotulos{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:12px 0}
 dl.rotulos dt{color:var(--texto2)}
+#card-pendentes{margin-bottom:10px}
+#card-pendentes fieldset{background:#2a2210;border-color:var(--alerta);margin:0}
+#lista-pendentes .pend{margin:6px 0}
+#lista-pendentes code{background:var(--painel);padding:2px 6px;border-radius:4px}
 .cli-saida{background:#0a0f14;border:1px solid var(--borda);border-radius:6px;
 padding:8px;margin-top:6px;max-height:220px;overflow:auto;font:12px/1.45 ui-monospace,monospace;
 color:var(--texto2);white-space:pre-wrap;word-break:break-word}
@@ -97,18 +101,24 @@ legend{padding:0 8px;color:var(--destaque)}
 <a class="pular" href="#editor">Pular para a caixa de mensagem</a>
 <header>
   <h1>Blacktex — agente</h1>
-  <span class="estado" id="estado-conexao" role="status">pronto</span>
-  <button class="secundario" id="btn-parar" hidden>⏹ Parar</button>
+  <span class="estado" id="estado-conexao" role="status" aria-live="polite">pronto</span>
+  <button class="secundario" id="btn-parar" hidden aria-label="Parar o turno em execução">⏹ Parar</button>
 </header>
 <nav role="tablist" aria-label="Seções">
-  <button role="tab" id="tab-conversa" aria-selected="true" aria-controls="painel-conversa">Conversa</button>
-  <button role="tab" id="tab-historico" aria-selected="false" aria-controls="painel-historico" tabindex="-1">Histórico</button>
-  <button role="tab" id="tab-config" aria-selected="false" aria-controls="painel-config" tabindex="-1">Configurações</button>
+  <button role="tab" id="tab-conversa" aria-selected="true" aria-controls="painel-conversa" title="Alt+1">Conversa</button>
+  <button role="tab" id="tab-historico" aria-selected="false" aria-controls="painel-historico" tabindex="-1" title="Alt+2">Histórico</button>
+  <button role="tab" id="tab-config" aria-selected="false" aria-controls="painel-config" tabindex="-1" title="Alt+3">Configurações</button>
 </nav>
 <main>
   <section role="tabpanel" id="painel-conversa" aria-labelledby="tab-conversa">
     <h2 class="sr-so">Conversa com o agente</h2>
-    <ol id="log" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Mensagens da conversa"></ol>
+    <div id="card-pendentes" role="alert" hidden>
+      <fieldset>
+        <legend>⏳ Aprovação necessária</legend>
+        <div id="lista-pendentes" aria-live="polite"></div>
+      </fieldset>
+    </div>
+    <ol id="log" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Mensagens da conversa" tabindex="0"></ol>
     <form class="envia" id="form-envia" aria-label="Enviar mensagem">
       <label class="sr-so" for="editor">Sua mensagem para o agente</label>
       <textarea id="editor" placeholder="Peça o que quiser. Enter envia, Shift+Enter quebra linha." autocomplete="off"></textarea>
@@ -132,7 +142,9 @@ legend{padding:0 8px;color:var(--destaque)}
       </fieldset>
       <fieldset>
         <legend>Modelo (puxado da API do provedor)</legend>
-        <div id="lista-modelos" role="radiogroup" aria-label="Modelos">escolha o provedor para puxar os modelos</div>
+        <div id="lista-modelos" role="radiogroup" aria-label="Modelos"
+             aria-describedby="dica-modelos">escolha o provedor para puxar os modelos</div>
+        <span id="dica-modelos" class="dica">a lista vem da API do provedor (/models) — o que ele oferece AGORA</span>
         <br><button class="primario" type="submit">Salvar modelo</button>
         <span id="cfg-status" role="status"></span>
       </fieldset>
@@ -269,6 +281,7 @@ function anexaTurno(tid, doIndice, bolhaRef, termRef) {
         btn.disabled = false; $("btn-parar").hidden = true;
         estado.textContent = "pronto"; editor.focus();
         carregaHistorico();
+        puxaPendentes();
         if (fila.length) {
           const prox = fila.shift();
           editor.value = prox;
@@ -394,6 +407,8 @@ async function carregaHistorico() {
       a.href = "#conversa"; a.className = "link-sessao";
       a.textContent = "[" + (s.data || "?") + "] " + (s.titulo || s.id) +
         " — " + (s.mensagens || 0) + " msgs";
+      a.title = "Sessão de " + (s.data || "?") + " com " + (s.mensagens || 0) +
+        " mensagens — clicar carrega no chat";
       a.addEventListener("click", async (e) => {
         e.preventDefault();
         ativa(abas[0]); abas[0].focus(); editor.focus();
@@ -412,6 +427,43 @@ async function carregaHistorico() {
   } catch (e) { const li = document.createElement("li"); li.textContent = "erro: " + e; ul.appendChild(li); }
 }
 $("btn-hist-atualiza").addEventListener("click", carregaHistorico);
+// pendencias de aprovacao: o poll roda sempre (2s) — o operador decide aqui
+let pollPend = null;
+function puxaPendentes() {
+  fetch("/api/pendentes").then(r => r.json()).then(j => {
+    const card = $("card-pendentes"), lista = $("lista-pendentes");
+    const pend = j.pendentes || [];
+    if (!pend.length) { card.hidden = true; lista.textContent = ""; return; }
+    card.hidden = false;
+    lista.textContent = "";
+    pend.forEach(p => {
+      const div = document.createElement("div"); div.className = "pend";
+      const info = document.createElement("div");
+      const code = document.createElement("code"); code.textContent = p.comando;
+      info.appendChild(code);
+      const m2 = document.createElement("div"); m2.className = "dica";
+      m2.textContent = (p.risco || "risco n/a") + " — " + (p.motivo || "");
+      info.appendChild(m2); div.appendChild(info);
+      const ok = document.createElement("button"); ok.className = "primario";
+      ok.textContent = "Aprovar";
+      const no = document.createElement("button"); no.className = "secundario";
+      no.textContent = "Negar";
+      const envia = (permitido) => {
+        fetch("/api/pendentes/decidir", {method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({id: p.id, permitido})}).then(puxaPendentes);
+      };
+      ok.addEventListener("click", () => envia(true));
+      no.addEventListener("click", () => envia(false));
+      div.append(ok, no); lista.appendChild(div);
+    });
+  }).catch(() => {});
+}
+function pollPendLoop() {
+  puxaPendentes();
+  pollPend = setInterval(puxaPendentes, 2000);
+}
+pollPendLoop();
 $("btn-parar").addEventListener("click", async () => {
   if (!turnoCorrente) return;
   $("btn-parar").hidden = true; estado.textContent = "parando…";
@@ -896,6 +948,14 @@ class _Handler(BaseHTTPRequestHandler):
         elif rota == "/api/proton":
             self._json(_estado_proton(str(dados.get("acao", "status")),
                                       str(dados.get("pais", ""))))
+        elif rota == "/api/pendentes":
+            from blackex_artex.aprovacoes import listar_pendentes
+            self._json({"pendentes": listar_pendentes()})
+        elif rota == "/api/pendentes/decidir":
+            from blackex_artex.aprovacoes import decidir
+            ok = decidir(int(dados.get("id", 0)),
+                         bool(dados.get("permitido")), "web")
+            self._json({"ok": ok})
         elif rota == "/api/parar":
             tid = str(dados.get("turn", ""))
             t = _TURNOS.get(tid)
