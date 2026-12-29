@@ -236,26 +236,36 @@ editor.addEventListener("keydown", (e) => {
 });
 const fila = [];
 let turnoCorrente = "";  // o turno em execucao (o Parar e o reattach usam)
+function iniciarTurnoCom(texto) {
+  editor.value = texto;
+  $("form-envia").dispatchEvent(new Event("submit", {cancelable: true}));
+}
+
 $("form-envia").addEventListener("submit", async (e) => {
   e.preventDefault();
   const texto = editor.value.trim();
   if (!texto) { editor.focus(); return; }
   editor.value = "";
   if (btn.disabled) {
-    // ocupado: INTERCEPTA o engagement em execucao (o padrao Hermes/ARTEX
-    // steer_work): a mensagem entra no engine VIVO pelo bx_steer e o agente
-    // redireciona — sem esperar o turno acabar.
+    msg("Você", texto, "op");
+    estado.textContent = "entregando ao agente…";
     fetch("/api/steer", {method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({mensagem: texto})})
       .then(r => r.json()).then(j => {
-        msg("Você", texto, "op");
-        msg("Blacktex", j.ok
-          ? "interceptado pelo engagement em execução — o agente redireciona agora (" +
-            (j.alvo || "engagement ativo") + ")"
-          : ("falhou o intercept: " + (j.erro || "?")), "ag", true);
+        if (!j.ok) { msg("Erro", j.erro || "falhou", "erro"); return; }
+        if (j.entregue === "engagement vivo") {
+          msg("Blacktex", "interceptado pelo engagement em execução (" +
+            (j.alvo || "engagement ativo") + ") — o agente redireciona AGORA. " +
+            "Acompanha no stream abaixo ou dá F5 que o turno reatacha.", "ag", true);
+          estado.textContent = "mensagem entregue ao engagement vivo";
+          // reatacha o stream do turno vivo pra acompanhar
+          return recarregaUltima();
+        }
+        // engagement encerrado: a mensagem vira turno novo normal
+        msg("Blacktex", "engagement anterior encerrado — abrindo turno novo com tua mensagem", "ag", true);
+        iniciarTurnoCom(texto);
       }).catch(e => msg("Erro", String(e), "erro"));
-    estado.textContent = "mensagem interceptada e entregue ao engagement";
     return;
   }
   msg("Você", texto); btn.disabled = true;
@@ -645,7 +655,7 @@ def _turno_iniciar(mensagem: str) -> str:
     # presas num bloco de 4-8KB e a interface "nao aparece executando")
     _matar_chats_stale()
     cmd = [sys.executable, "-u", "-m", "blackex_cli.main", "chat", "-q", mensagem,
-           "--resume", "latest"]
+           "--resume", "latest", "--no-restore-cwd"]
     log_fh = open(log_path, "wb")
     proc = subprocess.Popen(cmd, cwd=raiz, env=env, stdout=log_fh,
                             stderr=subprocess.STDOUT,
@@ -1137,6 +1147,23 @@ class _Handler(BaseHTTPRequestHandler):
                     "INSERT INTO bx_steer(comando, alvo, criado_em) VALUES(?,?,?)",
                     (mensagem[:2000], "", time.time()))
                 con.commit()
+                # O ENGAGEMENT ESTA VIVO? (goal aberto no grafo). Se nao, a
+                # mensagem vira um TURNO NOVO (o steer num engine morto perde
+                # a mensagem — visto 28/12: 'oche' interceptado por engagement
+                # encerrado, nunca consumido).
+                goal_aberto = con.execute(
+                    "SELECT 1 FROM bx_goals WHERE estado='aberto' LIMIT 1"
+                ).fetchone() is not None
+                daemon_vivo = False
+                r_daemon = con.execute(
+                    "SELECT COALESCE(pid,0) FROM bx_engajamentos "
+                    "ORDER BY rowid DESC LIMIT 1").fetchone()
+                if r_daemon and r_daemon[0]:
+                    try:
+                        os.kill(int(r_daemon[0]), 0)
+                        daemon_vivo = True
+                    except Exception:
+                        daemon_vivo = False
                 alvo = ""
                 try:
                     r = con.execute("SELECT alvo FROM bx_engajamentos "
@@ -1145,7 +1172,13 @@ class _Handler(BaseHTTPRequestHandler):
                 except Exception:
                     pass
                 con.close()
-                self._json({"ok": True, "alvo": alvo})
+                if goal_aberto and daemon_vivo:
+                    return self._json({"ok": True, "alvo": alvo,
+                                       "entregue": "engagement vivo"})
+                # engagement morto: o vira turno novo (resposta como mensagem
+                # normal do agente)
+                return self._json({"ok": True, "alvo": alvo,
+                                   "entregue": "engagement_encerrado"})
             except Exception as exc:
                 self._json({"ok": False,
                             "erro": f"{type(exc).__name__}: {exc}"}, 500)
