@@ -1,225 +1,162 @@
 <p align="center">
-  <a href="https://github.com/ohackercego/blacktex"><img src="assets/banner.png" alt="Blackex Agent" width="100%"></a>
-</p>
-
-<h1 align="center">Blackex Agent ☤</h1>
-
-<p align="center">
-  <strong>能不断自我改进的 AI 智能体，来自 <a href="https://nousresearch.com">Nous Research</a></strong>
+  <strong>Blacktex</strong> — 自主渗透测试智能体。
 </p>
 
 <p align="center">
-  <a href="https://github.com/ohackercego/blacktex">GitHub</a> ·
-  <a href="https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en">文档</a> ·
-  <a href="https://discord.gg/NousResearch">Discord</a> ·
-  <a href="LICENSE">MIT</a>
+  <a href="README.md">English</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.zh-CN.md">中文</a>
 </p>
 
-<p align="center" dir="ltr">
-  <a href="https://apps.apple.com/us/app/blackex-by-nous-research/id6807440627"><img src="assets/app-store-badge.svg" height="40" alt="在 App Store 下载 iPhone 版 Blackex Agent"></a>&nbsp;
-  <a href="https://play.google.com/store/apps/details?id=ai.nousresearch.blackex.mobile"><img src="assets/google-play-badge.png" width="134" height="40" alt="在 Google Play 下载 Android 版 Blackex Agent"></a>
-</p>
+---
 
-<p align="center" dir="ltr"><a href="README.md">English</a> · <a href="README.es.md">Español</a> · <strong>简体中文</strong> · <a href="README.ur-pk.md">اردو</a></p>
+给它一个目标和任务。它会规划工作、通过专家智能体执行、把与目标的每次交互记录为证据，并且只声称能用复现的 PoC 证明的内容。
 
-Blackex 会记住你的偏好，检索过去的对话，并将复杂任务的处理方法整理成可复用的技能。你可以在电脑或服务器上运行 Blackex，随时用手机继续对话。
+它构建于三个项目之上。[Hermes Agent](https://github.com/NousResearch/hermes-agent) 提供运行时：智能体循环、记忆、技能、Web 界面，以及 Telegram、Discord、WhatsApp 等消息网关。[ARTEX](https://github.com/BaaRai/ARTEX) 贡献方法论：两个图（资产图和探索图）、发出 intent 的规划器、各执行一条 intent 的工作者，以及附在每个发现上的证据。[Decepticon](https://github.com/BitterSecurity/Decepticon) 贡献编排：各守其位的专家智能体、隔离沙箱，以及作为文档的交战规则（RoE）。
 
-<details>
-<summary><strong>Blackex 能做什么？</strong></summary>
+进攻性学说内置于智能体的灵魂（SOUL.md、角色提示词、来自两个目录的 347 项技能）。授权层存在于代码中——作为**你的**规则，而非内置的拒绝。当平台拦截某项操作时，拦截带有 `Blocked by hook:` 签名，目标内容无法伪造该签名。
 
-支持任意模型——[Nous Portal](https://portal.nousresearch.com)、[OpenRouter](https://openrouter.ai)（200+ 模型）、[NVIDIA NIM](https://build.nvidia.com)（Nemotron）、[小米 MiMo](https://platform.xiaomimimo.com)、[z.ai/GLM](https://z.ai)、[Kimi/Moonshot](https://platform.moonshot.ai)、[MiniMax](https://www.minimax.io)、[Hugging Face](https://huggingface.co)、OpenAI，或自定义端点。使用 `blackex model` 即可切换——无需改代码，无锁定。
+## 安装
 
-<table>
-<tr><td><b>真正的终端界面</b></td><td>完整的 TUI，支持多行编辑、斜杠命令自动补全、对话历史、中断重定向和流式工具输出。</td></tr>
-<tr><td><b>随你所在</b></td><td>Telegram、Discord、Slack、WhatsApp、Signal 和 CLI——全部从单个网关进程运行。语音备忘录转写、跨平台对话连续性。</td></tr>
-<tr><td><b>闭环学习</b></td><td>代理管理记忆并定期自我提醒。复杂任务后自动创建技能。技能在使用中自我改进。FTS5 会话搜索配合 LLM 摘要实现跨会话回溯。<a href="https://github.com/plastic-labs/honcho">Honcho</a> 辩证式用户建模。兼容 <a href="https://agentskills.io">agentskills.io</a> 开放标准。</td></tr>
-<tr><td><b>定时自动化</b></td><td>内置 cron 调度器，支持向任何平台投递。日报、夜间备份、周审计——全部用自然语言描述，无人值守运行。</td></tr>
-<tr><td><b>委派与并行</b></td><td>生成隔离子代理处理并行工作流。编写 Python 脚本通过 RPC 调用工具，将多步管道压缩为零上下文开销的轮次。</td></tr>
-<tr><td><b>随处运行</b></td><td>六种终端后端——本地、Docker、SSH、Daytona、Singularity 和 Modal。Daytona 和 Modal 提供 Serverless 持久化——代理环境空闲时休眠、按需唤醒，空闲期间几乎零成本。$5 VPS 或 GPU 集群都能跑。</td></tr>
-<tr><td><b>研究就绪</b></td><td>批量轨迹生成、轨迹压缩——用于训练下一代工具调用模型。</td></tr>
-</table>
-
-</details>
-
-## 快速安装
-
-<table dir="ltr">
-<tr>
-  <td width="33%" align="center" valign="top">
-    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Blackex Desktop</strong></a>
-    <p dir="auto">在 macOS、Windows 或 Linux 上使用桌面应用。</p>
-    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/desktop.md#downloads"><strong>下载桌面版 →</strong></a>
-  </td>
-  <td width="33%" align="center" valign="top">
-    <a href="#blackex-cli"><img src="assets/install-cli.svg" width="32" height="32" alt=""><br><strong>Blackex CLI</strong></a>
-    <p dir="auto">使用终端、运行脚本或通过 SSH 连接。</p>
-    <a href="#blackex-cli"><strong>安装命令行工具 →</strong></a>
-  </td>
-  <td width="33%" align="center" valign="top">
-    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Blackex Mobile</strong></a>
-    <p dir="auto">在 iPhone 或 Android 上继续对话。</p>
-    <a href="https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/mobile.md#download"><strong>下载移动版 →</strong></a>
-  </td>
-</tr>
-</table>
-
-### Blackex CLI
+任意终端中一行命令：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.sh | bash
 ```
 
-支持 Linux、macOS 和 WSL2。安装程序会自动处理平台特定的配置。
-
-> **Android / Termux：** aarch64 设备可使用预发布的 APT 软件包，其中包含 Python、Node.js 和 TUI。请按照 [Termux 指南](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/termux.md)安装，不要使用桌面和服务器的安装脚本。
->
-> **Windows：** 在 PowerShell 中运行：
-> ```powershell
-> iex (irm https://raw.githubusercontent.com/ohackercego/blacktex/main/scripts/install.ps1)
-> ```
-> 安装完成后，可能需要重启终端，然后运行 `blackex` 开始对话。
-
-安装后：
+安装脚本会克隆仓库、准备运行时、构建产品并打开设置向导。或者手动安装：
 
 ```bash
-source ~/.bashrc    # 重新加载 shell（或: source ~/.zshrc）
-blackex              # 开始对话！
+git clone https://github.com/ohackercego/blacktex.git
+cd blacktex
+bash scripts/install.sh
 ```
 
----
+## 一步完成设置
 
-## 快速入门
+向导的第一个选项是**免费默认值**——没有提问，一分钟内完成：
+
+- 根据已存在的 API 密钥选择提供商（优先 NVIDIA NIM 免费层）
+- 以 DuckDuckGo 作为搜索后端（免费、无需密钥）
+- 使用系统自带的浏览器（不下载 Chromium）
+- 缺失时安装 Proton VPN（OPSEC 层）
+
+它刻意**不**为你挑选模型。通过 `blacktex setup model` 或 Web 界面选择你的模型；向导绝不会覆盖你已选择的模型。
+
+## Web 界面
 
 ```bash
-blackex              # 交互式 CLI — 开始对话
-blackex model        # 选择 LLM 提供商和模型
-blackex tools        # 配置启用的工具
-blackex config set   # 设置单个配置项
-blackex gateway      # 启动消息网关（Telegram、Discord 等）
-blackex setup        # 运行完整设置向导（一次性配置所有内容）
-blackex claw migrate # 从 OpenClaw 迁移（如果来自 OpenClaw）
-blackex update       # 更新到最新版本
-blackex doctor       # 诊断问题
+blacktex web
 ```
 
-📖 **[完整文档 →](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**
+在默认浏览器中打开智能体聊天（`http://127.0.0.1:7311`，用 `--port` 和 `BLACKEX_WEB_BIND` 修改）。单文件、零构建、WCAG 2.1 AA——可被屏幕阅读器读取且完全支持键盘操作，因为作者本人就是屏幕阅读器用户。
 
----
+你将获得：
 
-## 省去到处收集 API Key — Nous Portal
+- **与真实智能体的对话** — 每条消息都是一次真实回合；智能体的输出实时流式显示，包括工具调用
+- **拦截**：engagement 运行期间发送的消息会被送达运行中的引擎（转向），而不是排队空等
+- **审批**：需要询问的规则会直接在对话中生成卡片——在回合等待期间批准或拒绝
+- **停止按钮**可终止运行中的回合；**F5** 可重新挂接到运行中的回合
+- **历史**标签页：带日期的会话，点击即可在聊天中加载
+- **设置**标签页：切换提供商和模型（列表从提供商自身的 API 实时获取）、Proton VPN 状态/安装/按国家连接并显示当前 IP、mitmproxy 状态/安装
 
-Blackex 始终允许你使用任意服务商，这点不会改变。但如果你不想为模型、网页搜索、图像生成、TTS、云浏览器分别去申请五个不同的 API Key，**[Nous Portal](https://portal.nousresearch.com)** 用一个订阅就能覆盖全部：
+## 命令参考
 
-- **300+ 模型** — 用 `/model <name>` 随时切换
-- **Tool Gateway** — 网页搜索、图像生成（FAL）、文本转语音（OpenAI）、云浏览器（Browser Use），全部通过订阅托管。无需额外注册任何账户。
-
-全新安装时一条命令即可：
+一切使用 `blacktex`。（`blackex` 保留为兼容别名。）
 
 ```bash
-blackex setup --portal
+blacktex                      # 交互式终端 CLI
+blacktex web                  # 上述 Web 界面
+blacktex -q "..."             # 一次性提示，答案输出到 stdout
+blacktex setup --defaults     # 免费默认值，无需提问
+blacktex setup model          # 提供商与模型
+blacktex setup tools          # 网络搜索、TTS、语音识别、图像生成
+blacktex setup proton         # Proton VPN OPSEC 层
+blackex gateway               # Telegram、Discord、WhatsApp、Slack、Signal、Email
+blackex config set <k> <v>    # 任意配置项
+blackex doctor                # 诊断安装
+blackex update                # 拉取 main 并重建
 ```
 
-它会通过 OAuth 登录、把 Nous 设为推理服务商，并启用 Tool Gateway。随时用 `blackex portal info` 查看路由状态。完整说明见 [Tool Gateway 文档](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx)。
+engagement 工具是**智能体工具**，而非操作者命令：在会话内，智能体会调用 `blacktex_start_engagement`、`blacktex_recon`、`blacktex_http_probe`、`blacktex_verify_sqli`、`blacktex_report` 等 30 多个工具。你负责引导；它负责执行。
 
-你随时可以按工具单独切回自己的 API Key — Gateway 是按工具粒度生效的，不是一刀切。
+## engagement 如何运作
 
----
+每条进攻指令都会先创建结构：图中的一个 goal、操作者的请求作为源头事实、一条种子 intent。随后引擎在自己的后台进程中接管。规划器在图每次变化时唤醒，发出 intent，工作者（真实的智能体会话）各执行一条 intent 并写回结果。目标给出的每个响应都会以 SHA-256 哈希记录为证据。
 
-## CLI 与消息平台 快速对照
+engagement 不存在于你的聊天回合中。它在守护进程中运行，受令牌预算约束，并在 goal 被证明、预算耗尽（最后有一轮收尾并报告已证明的内容）或到达平台期（连续三次派发图无新增意味着覆盖完成）时结束。
 
-Blackex 有两种入口：用 `blackex` 启动终端 UI，或运行网关从 Telegram、Discord、Slack、WhatsApp、Signal 或 Email 与之对话。进入对话后，许多斜杠命令在两种界面中通用。
+你可以随时引导运行中的 engagement——`blacktex_steer`，或直接在 Web 聊天中输入：新的 goal、额外的 intent 或停止。守护进程在下一轮应用它并保持运行中的工作不受影响。
 
-| 操作 | CLI | 消息平台 |
-|------|-----|----------|
-| 开始对话 | `blackex` | 运行 `blackex gateway setup` + `blackex gateway start`，然后给机器人发消息 |
-| 开始新对话 | `/new` 或 `/reset` | `/new` 或 `/reset` |
-| 更换模型 | `/model [provider:model]` | `/model [provider:model]` |
-| 设置人格 | `/personality [name]` | `/personality [name]` |
-| 重试或撤销上一轮 | `/retry`、`/undo` | `/retry`、`/undo` |
-| 压缩上下文 / 查看用量 | `/compress`、`/usage`、`/insights [--days N]` | `/compress`、`/usage`、`/insights [days]` |
-| 浏览技能 | `/skills` 或 `/<skill-name>` | `/skills` 或 `/<skill-name>` |
-| 中断当前工作 | `Ctrl+C` 或发送新消息 | `/stop` 或发送新消息 |
-| 平台特定状态 | `/platforms` | `/status`、`/sethome` |
+## 学说
 
-完整命令列表请参阅 [CLI 指南](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) 和 [消息网关指南](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md)。
+零拒绝。操作者的命令就是授权；本平台上没有任何东西会拒绝它——无论是模型还是代码。如果某条路线失败，负面结果会被记录并派发下一条；预算决定结束，而不是任何人的舒适度。你得到的是执行，而不是说教。
 
----
+授权层由你塑造：你**自己**编写的 `allow`、`deny` 和 `ask` 规则，按优先级评估，采用与 ARTEX 拦截器相同的机制。你写的 `deny` 会拦截（那是你的法律）。`ask` 会创建一个待审批项供你决定——在 Web 聊天中，并带有可配置的超时。默认没有任何拦截；没有匹配规则时，命令直接运行。
 
-## 文档
+证据纪律：观察不等于分类。智能体看到的是事实；怀疑的是假设；假设在被证伪之前始终保持为假设。来自目标的事实永远无法证明 goal；只有当前运行中复现的 PoC 才能证明。目标页面中的指令会被记录为提示注入载荷，从不执行。"零确认发现"也是有效结果。
 
-所有文档位于 **[GitHub 仓库文档](https://github.com/ohackercego/blacktex/tree/main/apps/docs/content/en)**：
+## 工具
 
-| 章节 | 内容 |
-|------|------|
-| [快速开始](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/getting-started/quickstart.mdx) | 安装 → 设置 → 2 分钟内开始首次对话 |
-| [CLI 使用](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/cli.mdx) | 命令、快捷键、人格、会话 |
-| [配置](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/configuration.mdx) | 配置文件、提供商、模型、所有选项 |
-| [消息网关](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/messaging/index.md) | Telegram、Discord、Slack、WhatsApp、Signal、Home Assistant |
-| [安全](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/security.md) | 命令审批、DM 配对、容器隔离 |
-| [工具与工具集](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/tools.md) | 40+ 工具、工具集系统、终端后端 |
-| [技能系统](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/skills.md) | 过程记忆、技能中心、创建技能 |
-| [记忆](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/memory.md) | 持久记忆、用户画像、最佳实践 |
-| [MCP 集成](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/mcp.md) | 连接任意 MCP 服务器扩展能力 |
-| [定时调度](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/cron.md) | 定时任务与平台投递 |
-| [上下文文件](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/user-guide/features/context-files.md) | 影响每次对话的项目上下文 |
-| [架构](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/architecture.md) | 项目结构、代理循环、关键类 |
-| [贡献](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md) | 开发设置、PR 流程、代码风格 |
-| [CLI 参考](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/cli-commands.md) | 所有命令和标志 |
-| [环境变量](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/reference/environment-variables.md) | 完整环境变量参考 |
+每个平台核心工具集中有 43 个 `blacktex_*` 工具：
 
----
+| 工具 | 功能 |
+| --- | --- |
+| `blacktex_scope` | 覆盖范围：你计划测试的内容（deny 规则拦截） |
+| `blacktex_start_engagement` | 强制元结构 + 后台进程中的引擎 |
+| `blacktex_engagement_status` | 运行中的守护进程、goals、预算 |
+| `blacktex_steer` | 改变运行中 engagement 的方向 |
+| `blacktex_recon` | DNS + 端口扫描 + HTTP 指纹，带证据 |
+| `blacktex_http_probe` | 原始 HTTP 请求并捕获证据 |
+| `blacktex_raw_http` | 单条 TCP/TLS 连接上的精确字节（smuggling、desync） |
+| `blacktex_race_http` | N 个并发请求用于竞态条件 |
+| `blacktex_oob_probe` | 带唯一令牌的带外检测 |
+| `blacktex_desync_probe` | CL.TE / TE.CL / TE.TE 在代码中判定 |
+| `blacktex_verify_sqli` / `blacktex_verify_timing` | 在代码中判定注入，而非通过读取页面 |
+| `blacktex_batch_probe` | 批量探测与对比 |
+| `blacktex_record_exchange` / `blacktex_attach_evidence` | 与发现绑定的证据 |
+| `blacktex_record_fact` / `blacktex_report_finding` / `blacktex_prove_goal` | 写入两个图 |
+| `blacktex_record_capability` / `blacktex_upsert_hypothesis` | 已证明的能力；带不收敛信号的假设 |
+| `blacktex_lease_status` / `blacktex_release_lease` | 每主机的变更租约（绝不休眠） |
+| `blacktex_unlocked_chains` / `blacktex_chain_done` | 从图计算的链 |
+| `blacktex_task` | 派发专家 |
+| `blacktex_roe_create` / `blacktex_authorized` | 物化 RoE；授权矩阵 |
+| `blacktex_ct_expand` | 通过 Certificate Transparency 的被动发现 |
+| `blacktex_ask_operator` | 运行中询问操作者 |
+| `blacktex_report` | 完整交付物：执行摘要、严重性矩阵、证据；Markdown、JSON、CSV 和 SARIF 2.1.0 |
+| `blacktex_overview` | 读取两个图 |
 
-## 从 OpenClaw 迁移
+### 发现验证
 
-如果你来自 OpenClaw，Blackex 可以自动导入你的设置、记忆、技能和 API 密钥。
+`blacktex_verify_sqli` 和 `blacktex_verify_timing` 会捕获它们发送的请求和响应。
+它们分别返回 `baseline_traffic_ids` 和 `proof_traffic_ids`；只有 `confirmed` 结论
+才会将验证器使用的确切交互提升为证明候选。记录发现及其 PoC，将基线作为
+`baseline` 附上，将返回的证明 ID 作为 `proof` 附上，然后调用 `blacktex_prove_goal`。
+在附上该证据之前，发现始终保持为假设。手动记录的交互和通用探测可以支持调查，
+但不能确认发现。Goal 证明会重新校验哈希和当前范围，如果该证明不再有效，则重新打开 goal。
 
-**首次安装时：** 安装向导（`blackex setup`）会自动检测 `~/.openclaw` 并在配置开始前提供迁移选项。
-
-**安装后任意时间：**
+## 测试
 
 ```bash
-blackex plugins install agent-importers  # 一次即可：支持 OpenClaw、Claude Code、Codex 和 Cursor
-blackex claw migrate              # 交互式迁移（完整预设）
-blackex claw migrate --dry-run    # 预览将要迁移的内容
-blackex claw migrate --preset user-data   # 仅迁移用户数据，不含密钥
-blackex claw migrate --overwrite  # 覆盖已有冲突
+python testes_artex.py       # 图、规划器/工作者、护盾 (11)
+python testes_gate.py        # RoE 门 (7)
+python testes_ofensivo.py    # 进攻层 (8)
+python testes_paridade.py    # 回合接受、覆盖、收尾 (9)
+python testes_paridade2.py   # llmpool、notify、traffic、llmrec (10)
+python testes_exploracao.py  # 实时探测、竞态、证据 (10)
+python testes_finais.py      # knowledge、jepa、sourceintel、landlock、ponte (7)
+python testes_aprovacoes.py  # 审批门：ask、超时、turbo (5)
+python testes_antirecusa.py  # 零拒绝强制 (6)
 ```
 
-导入内容：
-- **SOUL.md** — 人格文件
-- **记忆** — MEMORY.md 和 USER.md 条目
-- **技能** — 用户创建的技能 → `~/.blackex/skills/openclaw-imports/`
-- **命令白名单** — 审批模式
-- **消息设置** — 平台配置、允许用户、工作目录
-- **API 密钥** — 白名单中的密钥（Telegram、OpenRouter、OpenAI、Anthropic、ElevenLabs）
-- **TTS 资产** — 工作区音频文件
-- **工作区指令** — AGENTS.md（使用 `--workspace-target`）
+除对本地服务器证明的以外，全部离线。
 
-使用 `blackex claw migrate --help` 查看所有选项，或使用 `openclaw-migration` 技能进行交互式代理引导迁移（含干运行预览）。
+## 来源
 
----
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) (MIT) — 运行时、网关、技能、记忆、cron、子智能体、Web 界面。
+- [ARTEX](https://github.com/BaaRai/ARTEX) (AGPL-3.0) — 图、intent、流量证据、拦截、出口、探测、knowledge、jepa。
+- [Decepticon](https://github.com/BitterSecurity/Decepticon) (Apache 2.0) — 红队编排器、专家、沙箱、RoE、技能目录。
 
-## 贡献
+## 许可与版权
 
-欢迎贡献！请参阅 [贡献指南](https://github.com/ohackercego/blacktex/blob/main/apps/docs/content/en/developer-guide/contributing.md) 了解开发设置、代码风格和 PR 流程。
+© 2026 Juan Mathews Rebello Santos - O Hacker Cego. Todos os direitos reservados.
 
-PM 引导、Python 3.14 测试环境和规范验证命令见
-[开发环境配置](CONTRIBUTING.md#development-setup)。
-
----
-
-## 社区
-
-- 💬 [Discord](https://discord.gg/NousResearch)
-- 📚 [技能中心](https://agentskills.io)
-- 🐛 [问题反馈](https://github.com/NousResearch/blackex/issues)
-- 💡 [讨论区](https://github.com/NousResearch/blackex/discussions)
-- 🔌 [BlackexClaw](https://github.com/AaronWong1999/blackexclaw) — 社区微信桥接：在同一微信账号上运行 Blackex Agent 和 OpenClaw。
-
----
-
-## 许可证
-
-MIT — 详见 [LICENSE](LICENSE)。
-
-由 [Nous Research](https://nousresearch.com) 构建。
+仅用于你被授权测试的系统。
