@@ -15,6 +15,7 @@ from contextlib import suppress
 import json
 import ntpath
 import os
+import re
 import shlex
 import sys
 from pathlib import Path
@@ -810,6 +811,26 @@ def _owns_launcher(target: Path, root: Path) -> bool:
     return False
 
 
+def _launcher_alvo_morto(target: Path) -> bool:
+    """O alvo do launcher sumiu? Symlink: o resolve. Script: o primeiro
+    `exec <caminho>`. True = instalacao removida: o launcher e lixo
+    resgatavel (visto 28/12: o installer fresh deixou ~/.local/bin/blackex
+    apontando pro clone removido de ~/Projetos e o comando morreu — o guard
+    anti-tomada estava protegendo um launcher apontando pra nada)."""
+    import os as _os
+    try:
+        if target.is_symlink():
+            return not target.resolve().exists()
+        texto = target.read_text(encoding="utf-8-sig")
+        m = re.search(r"^exec\s+(\S+)", texto, re.M)
+        if not m:
+            return False
+        alvo = m.group(1).strip('"').strip("'")
+        return not _os.path.exists(alvo)
+    except OSError:
+        return False
+
+
 def _publish_conveniences(root: Path, out_dir: Path, names, *, create: bool = True) -> dict[Path, bool]:
     """User-bin commands forward to durable local launchers, not a Python pin."""
     if create:
@@ -819,7 +840,7 @@ def _publish_conveniences(root: Path, out_dir: Path, names, *, create: bool = Tr
     published = {}
     for name in names:
         target = out_dir / name
-        if (not create or target.exists() or target.is_symlink()) and not _owns_launcher(target, root):
+        if (not create or target.exists() or target.is_symlink()) and not _owns_launcher(target, root) and not _launcher_alvo_morto(target):
             continue
         before = target.lstat().st_mtime_ns if target.exists() or target.is_symlink() else None
         command = ([str(root / ".blacktex/bin/blacktex")]
