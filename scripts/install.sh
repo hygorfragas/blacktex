@@ -26,6 +26,13 @@ INSTALL_COMMIT=""
 # The update channel to install: stable (the latest published release, the default for the
 # official repository's main line) or main (every commit). An explicit choice is persisted.
 CHANNEL="${BLACKEX_INSTALL_CHANNEL:-}"
+# curl|bash: o stdin e o PIPE — as perguntas do wizard morreriam com EOF
+# (visto 28/12: "nao consigo digitar a opcao"). Reabre o stdin no terminal
+# real quando disponivel; sem terminal, o wizard cai no modo headless dele.
+if ! [ -t 0 ] && [ -e /dev/tty ]; then
+    exec 0</dev/tty
+fi
+
 INSTALL_DIR="${BLACKEX_INSTALL_DIR:-}"
 BLACKEX_HOME="${BLACKEX_HOME:-$HOME/.blacktex}"
 STAGE=""
