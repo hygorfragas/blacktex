@@ -159,6 +159,8 @@ All offline except those proving against local servers.
 
 ## License and copyright
 
+Blacktex is created by Juan Mathews Rebello Santos, O Hacker Cego.
+
 © 2026 Juan Mathews Rebello Santos - O Hacker Cego. Todos os direitos reservados.
 
 Use it only against systems you are authorized to test.

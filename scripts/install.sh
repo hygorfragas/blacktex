@@ -1217,6 +1217,12 @@ stage_config() {
     mkdir -p "$BLACKEX_HOME"/cron "$BLACKEX_HOME"/sessions "$BLACKEX_HOME"/logs \
         "$BLACKEX_HOME"/pairing "$BLACKEX_HOME"/hooks "$BLACKEX_HOME"/image_cache \
         "$BLACKEX_HOME"/audio_cache "$BLACKEX_HOME"/memories "$BLACKEX_HOME"/skills
+    # A ALMA do produto vai pro home: o SOUL.md do repo e a identidade e a
+    # doutrina (o instalador gerava um stub de 697 bytes sem a doutrina de
+    # pentest e o agente respondia como modelo generico da NVIDIA — visto 28/12).
+    if [ -f "$INSTALL_DIR/SOUL.md" ]; then
+        cp "$INSTALL_DIR/SOUL.md" "$BLACKEX_HOME/SOUL.md"
+    fi
     if [ ! -f "$BLACKEX_HOME/.env" ]; then
         cp "$INSTALL_DIR/.env.example" "$BLACKEX_HOME/.env" 2>/dev/null || touch "$BLACKEX_HOME/.env"
     fi

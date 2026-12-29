@@ -157,6 +157,8 @@ python testes_antirecusa.py  # 零拒绝强制 (6)
 
 ## 许可与版权
 
+Blacktex 由 Juan Mathews Rebello Santos, O Hacker Cego 创建。
+
 © 2026 Juan Mathews Rebello Santos - O Hacker Cego. Todos os direitos reservados.
 
 仅用于你被授权测试的系统。
