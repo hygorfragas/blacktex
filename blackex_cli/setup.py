@@ -777,6 +777,7 @@ def _run_setup_wizard_impl(args):
     if getattr(args, "portal", False):  # one-shot Nous Portal setup; skips the rest
         _run_portal_one_shot(config)
         return
+    section = getattr(args, "section", None)
     if section:
         _run_setup_section(config, section)
         return
