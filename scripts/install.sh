@@ -26,22 +26,6 @@ INSTALL_COMMIT=""
 # The update channel to install: stable (the latest published release, the default for the
 # official repository's main line) or main (every commit). An explicit choice is persisted.
 CHANNEL="${BLACKEX_INSTALL_CHANNEL:-}"
-# curl|bash: o PROPRIO SCRIPT vem pelo stdin — reabrir o stdin no tty mataria
-# a leitura do script (o curl 23 do usuario, visto 28/12). Drena o resto do
-# script pra arquivo e re-executa: o stdin fica livre pro wizard (as perguntas
-# leem o terminal do usuario) e o script roda de arquivo.
-if ! [ -t 0 ]; then
-    SCRIPT_REEXEC=$(mktemp /tmp/blacktex-install-XXXXXX.sh)
-    cat > "$SCRIPT_REEXEC"
-    # a tentativa com /dev/tty pode FALHAR (sem controlling terminal o /dev/tty
-    # existe mas nao abre) — o fallback roda headless; com tty, as perguntas
-    # do wizard leem o terminal do usuario
-    if { exec bash "$SCRIPT_REEXEC" < /dev/tty; } 2>/dev/null; then
-        exit 0
-    fi
-    exec bash "$SCRIPT_REEXEC"
-fi
-
 INSTALL_DIR="${BLACKEX_INSTALL_DIR:-}"
 BLACKEX_HOME="${BLACKEX_HOME:-$HOME/.blacktex}"
 STAGE=""
