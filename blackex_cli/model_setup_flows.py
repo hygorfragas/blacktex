@@ -716,7 +716,17 @@ def _api_key_provider_model_list(provider_id: str, pconfig, existing_key: str, k
     special = _SPECIAL_MODEL_LISTS.get(provider_id)
     if special is not None:
         return special(pconfig, curated, api_key_for_probe, effective_base)
-    # models.dev first (tool-capable, noise-filtered), merged with curated so newly added
+    # LIVE FIRST (a verdade do endpoint): o catalogo models.dev ATRASA —
+    # modelos mortos seguem anunciados (visto 28/12: glm-5.3 e kimi-k2.6 davam
+    # 410 Gone no NIM com o picker oferecendo-os). O /models do provider com a
+    # chave e o catalogo real; models.dev fica como fallback quando o
+    # endpoint nao responde ou lista pouco.
+    if api_key_for_probe and effective_base:
+        live_models = fetch_api_models(api_key_for_probe, effective_base)
+        if live_models and len(live_models) >= 3:
+            _report_live_models(live_models, f"{pconfig.name} API (ao vivo)")
+            return live_models
+    # models.dev next (tool-capable, noise-filtered), merged with curated so newly added
     # models still appear.
     model_list = _models_dev_merged(provider_id, curated)
     if model_list:
