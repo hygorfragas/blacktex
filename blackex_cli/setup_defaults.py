@@ -100,56 +100,6 @@ def _proton_instalar() -> str:
     return f"instalado ({bin_})" if ja else "ausente (instalador falhou — ver o log)"
 
 
-def _nim_modelo_vivo(env_path: Path) -> str:
-    """O modelo NIM vivo: consulta o catalogo, ordena por preferencia de
-    familia e valida com um completion curto. O primeiro que responder vira
-    o default (nenhum fixo no codigo — modelos morrem; a licao do EOL)."""
-    import urllib.request
-    import urllib.error
-    chave = ""
-    if os.environ.get("NVIDIA_API_KEY", "").strip():
-        chave = os.environ["NVIDIA_API_KEY"].strip()
-    else:
-        for linha in env_path.read_text(encoding="utf-8", errors="replace").splitlines():
-            if linha.startswith("NVIDIA_API_KEY="):
-                chave = linha.split("=", 1)[1].strip()
-    if not chave:
-        return ""
-    try:
-        req = urllib.request.Request("https://integrate.api.nvidia.com/v1/models",
-                                     headers={"Authorization": f"Bearer {chave}"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            dados = json.load(resp)
-        ids = [m.get("id", "") for m in dados.get("data", [])]
-    except Exception:
-        return ""
-    chat = [i for i in ids if not re.search(
-        r"embed|rerank|guard|safety|nv-embedqa|vlm|nvclip|whisper|riva|pii|"
-        r"topic-control|vision|ocr|video|audio", i, re.I)]
-    preferencia = ["z-ai/glm", "meta/llama-3", "meta/llama-4", "qwen/qwen",
-                   "deepseek", "mistral", "nvidia/nemotron"]
-    chat.sort(key=lambda i: next((k for k, pref in enumerate(preferencia)
-                                  if i.startswith(pref)), len(preferencia)))
-    for candidato in chat[:5]:
-        try:
-            req = urllib.request.Request(
-                "https://integrate.api.nvidia.com/v1/chat/completions",
-                data=json.dumps({"model": candidato,
-                                 "messages": [{"role": "user", "content": "ok"}],
-                                 "max_tokens": 5}).encode(),
-                headers={"Authorization": f"Bearer {chave}",
-                         "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                r = json.load(resp)
-            if r.get("choices"):
-                return candidato
-        except urllib.error.HTTPError:
-            continue
-        except Exception:
-            continue
-    return ""
-
-
 def run_defaults_setup(config: dict, blackex_home) -> None:
     """O setup rapido: tudo padrao gratuito, zero perguntas."""
     from blackex_cli.setup import save_config, get_env_path
@@ -157,37 +107,26 @@ def run_defaults_setup(config: dict, blackex_home) -> None:
     print()
     _info("Blackex Setup — PADROES GRATUITOS (sem perguntas):")
 
-    # 1. modelo/provedor: a chave que ja existir (NVIDIA NIM gratuito por padrao)
+    # 1. provedor: a chave que ja existir (NVIDIA NIM gratuito por padrao).
+    #    SEM MODELO PADRAO (ordem do dono): o modelo o OPERADOR escolhe
+    #    (blackex model / a interface web) — nenhum default aqui. Se o config
+    #    ja tem um modelo, ele fica intocado.
     env_path = get_env_path()
-    provedor = "nvidia"
     if _tem_chave("NVIDIA_API_KEY", env_path):
-        # o modelo padrao NAO e fixo: o meta/llama-3.3 morreu com EOL na
-        # NVIDIA (410 Gone, visto 28/12) e os candidatos novos respondiam
-        # vazio. O default vem do CATALOGO AO VIVO do NIM, validado com um
-        # completion de teste antes de gravar (fall-through ate um responder).
+        provedor = "nvidia"
         _info("provedor: nvidia (NIM gratuito) — chave NVIDIA_API_KEY encontrada")
-        modelo = _nim_modelo_vivo(env_path)
-        if modelo:
-            _info(f"modelo: {modelo} (validado com completion de teste)")
-        else:
-            modelo = ""
-            _info("nenhum modelo do NIM respondeu agora — o provider fica "
-                  "gravado; escolha o modelo com `blackex model` ou "
-                  "editando model.default no config.yaml")
     elif _tem_chave("OPENAI_API_KEY", env_path):
-        provedor, modelo = "openai", "gpt-4o-mini"
-        _info("provedor: openai (chave OPENAI_API_KEY encontrada)")
+        provedor = "openai"
+        _info("provedor: openai — chave OPENAI_API_KEY encontrada")
     else:
-        modelo = "z-ai/glm-5.3-flash"
+        provedor = "nvidia"
         _info(f"provedor: {provedor} (NIM gratuito) — a chave vai no "
               f"{env_path} como NVIDIA_API_KEY (https://build.nvidia.com, gratuito)")
-    bloco = _bloco(config, "model")
-    bloco["provider"] = provedor
-    # o runtime le model.name; o DEFAULT_CONFIG carrega model.default —
-    # os dois ficam IGUAIS (a mesma licao do config.yaml corrompido)
-    if modelo:
-        bloco["name"] = modelo
-        bloco["default"] = modelo
+    m = _bloco(config, "model")
+    if not (m.get("name") or m.get("default")):
+        _info("modelo: nenhum gravado — escolha com `blackex model` ou na "
+              "interface web (aba Configurações)")
+    m["provider"] = provedor
 
     # 2. busca: DuckDuckGo gratuito, sem chave, sem selecao
     _bloco(config, "web")["search_backend"] = "ddgs"
