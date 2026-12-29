@@ -765,9 +765,13 @@ def _run_setup_wizard_impl(args):
     # aplica — o objetivo e sair daqui com o agente rodando, headless incluso).
     if getattr(args, "defaults", False):
         from blackex_cli.setup_defaults import run_defaults_setup
-        from blackex_cli.setup_summary import _print_setup_summary
+        # ALIAS no import: um import local SOMBRIA o import do topo da funcao
+        # e as outras rotas do wizard morriam com UnboundLocalError (visto no
+        # instalador do usuario: "cannot access local variable
+        # '_print_setup_summary'").
+        from blackex_cli.setup_summary import _print_setup_summary as _resumo_padroes
         run_defaults_setup(config, blackex_home)
-        _print_setup_summary(config, blackex_home)
+        _resumo_padroes(config, blackex_home)
         _record_setup_completed(config)
         return
     # Non-interactive environments (headless SSH, Docker, CI/CD)
