@@ -84,9 +84,16 @@ def blackex_start_engagement(args: dict) -> str:
            str(ledger.segundos_max or 0), alvo]
     # o PYTHONPATH tem de apontar para a RAIZ DO PROJETO (onde mora o
     # blackex_artex), nao para o cwd do chat (que pode ser qualquer diretorio)
+    # MAIS: as DEPENDENCIAS (pydantic etc.) vivem no site-packages do venv da
+    # instalacao — o sys.executable do chamador pode ser o python da tools/
+    # (sem pydantic: ModuleNotFoundError no boot do daemon, visto 28/12 no
+    # engajamento.log). O PYTHONPATH do daemon carrega o path do CHAMADOR:
+    # a raiz + os site-packages que o processo atual resolve.
     _env = served_profile_child_env(
         target_home=get_blackex_home(), inherit_credentials=True)
-    _env["PYTHONPATH"] = _raiz_projeto()
+    _site = [p for p in sys.path if ("site-packages" in p or "installs" in p
+                                     or "venv" in p)]
+    _env["PYTHONPATH"] = os.pathsep.join([_raiz_projeto()] + _site)
     _log = str(Path(_db()).with_name("engajamento.log"))
     proc = None
     try:
