@@ -379,3 +379,8 @@ plugin-catalog/
 apps/desktop/
 __pycache__/
 *.pyc
+
+# products built no checkout (o updater reescreve; nunca rastrear — o stash eterno do update vinha daqui)
+.blacktex/bin/
+.blacktex-bootstrap-complete
+blackex_cli/web_dist/
