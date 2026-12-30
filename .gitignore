@@ -371,7 +371,7 @@ tests/*
 !tests/fixtures/
 !tests/fixtures/prompt_surface/
 !tests/fixtures/prompt_surface/**
-locales/
+
 tests-js/
 evals/
 contributors/
