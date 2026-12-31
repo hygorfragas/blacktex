@@ -1,6 +1,6 @@
 #!/command/with-contenv /bin/sh
 # shellcheck shell=sh
-# Main hermes service.
+# Main blackex service.
 #
 # IMPORTANT — this is NOT how the user's CMD runs.
 #
@@ -16,18 +16,18 @@
 # So why does this service exist at all? Two reasons:
 #   1. s6-rc requires at least one user service for the "user" bundle
 #      to be valid. We can't ship an empty bundle.
-#   2. Future work may want to supervise a long-lived hermes process
+#   2. Future work may want to supervise a long-lived blackex process
 #      (e.g. for gateway-server containers); having the slot already
 #      wired in keeps that change small.
 #
-# For now this service is a no-op: it sleeps forever, as hermes, doing nothing.
+# For now this service is a no-op: it sleeps forever, as blackex, doing nothing.
 # The dashboard runs as a real s6 service alongside it (see
 # ../dashboard/run) and per-profile gateways register dynamically via
-# /run/hermes-service/ at runtime (Phase 4; see ../profile-gateways/run).
+# /run/blackex-service/ at runtime (Phase 4; see ../profile-gateways/run).
 
 # Runs as root: resolve commands from system directories only, and drop to
-# hermes like every other service (skip the drop when already non-root).
+# blackex like every other service (skip the drop when already non-root).
 PATH=/command:/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
 [ "$(/usr/bin/id -u)" = 0 ] || exec /bin/sleep infinity
-exec /command/s6-setuidgid hermes /bin/sleep infinity
+exec /command/s6-setuidgid blackex /bin/sleep infinity
